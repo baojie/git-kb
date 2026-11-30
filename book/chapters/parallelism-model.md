@@ -96,3 +96,9 @@ description: "Git's core code is full of global state, so its parallelism is mai
 - [[hooks]]: the parallel configuration of hooks and their serial default.
 - [[content-filters-streaming]]: why files with filters cannot be checked out in parallel.
 - [[background-maintenance-scheduling]]: background maintenance that detaches from the terminal after a foreground command.
+
+## See also in other codebases
+
+- [ZeroMQ: Lock-Free Queue and Yqueue](https://zeromq.memify.wiki/#/wiki/lock-free-queue-and-yqueue) — ZeroMQ gets parallelism from lock-free queues between threads instead of Git's process-per-task model.
+- [ZeroMQ: Context and Thread Safety](https://zeromq.memify.wiki/#/wiki/context-and-thread-safety) — the rules that make those queues safe across threads, contrasted with Git's process isolation.
+

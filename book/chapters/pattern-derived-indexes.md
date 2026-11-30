@@ -103,3 +103,8 @@ The key here is that the slow path must remain available and be covered by tests
 - [[pattern-causal-history-dag]]: how generations prune graph queries.
 - [[multi-pack-index]]: a clean sample of a derived index: deletable, rebuildable, and only a performance loss when behind.
 - Redis code-level dossier: [Pattern: Append-Only Log Plus Compaction](https://redis.memify.wiki/#/wiki/pattern-append-only-log-compaction) — the base-plus-increment form in AOF rewrite and RDB snapshots.
+
+## See also in other codebases
+
+- [SQLAlchemy: Query Loading Strategies](https://sqlalchemy.memify.wiki/#/wiki/query-loading-strategies) — SQLAlchemy chooses among derived loading shapes (joined, select-in, subquery) the way Git chooses among derived indexes, both rebuildable and both a performance-only choice.
+

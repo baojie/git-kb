@@ -102,3 +102,8 @@ update(txn):                          # txn = [(name, expected_old, new)]
 - [[pattern-format-as-contract]]: the trust boundary of quarantine and hooks.
 - [[hooks]]: ref transaction hooks.
 - [[undo-safety-net]]: the recoverability this pattern brings.
+
+## See also in other codebases
+
+- [SQLAlchemy: Pattern: Identity Map and Unit of Work](https://sqlalchemy.memify.wiki/#/wiki/pattern-identity-map-and-unit-of-work) — SQLAlchemy keeps mutable object state in a session identity map and flushes it as a unit, an object-level analogue of mutable refs pointing at immutable rows.
+

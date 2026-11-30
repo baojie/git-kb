@@ -98,3 +98,15 @@ When designing a contract for a new system, it is advisable to write the followi
 - [[pattern-content-addressed-store]]: algorithm prefixes and canonical encoding.
 - [[pattern-set-reconciliation-sync]]: where capability negotiation sits in the sync protocol.
 - Redis code-level dossier: [Pattern: The Stored Format Is a Contract](https://redis.memify.wiki/#/wiki/pattern-format-as-contract) — the same contract pattern applied to RDB, AOF, RESP, and module data.
+
+## See also in other codebases
+
+- [nginx: Configuration Parsing and Inheritance](https://nginx.memify.wiki/#/wiki/config-parsing-and-inheritance) — nginx treats its configuration syntax and inheritance rules as a stable contract that modules and operators both depend on.
+- [SQLite: B-tree Page Format and Cursors](https://sqlite.memify.wiki/#/wiki/btree-page-format-and-cursors) — SQLite treats the B-tree page header as a format contract with a versioned header and checksum discipline.
+- [SQLite: Dynamic Types and Affinity](https://sqlite.memify.wiki/#/wiki/dynamic-types-and-affinity) — the record serial type is a second contract, one that fixes how values are encoded rather than how they are typed.
+- [SQLite: Pattern: Compile to a Register Machine](https://sqlite.memify.wiki/#/wiki/pattern-compile-to-a-register-machine) — VdbeOp applies the same discipline to an internal instruction record.
+- [ZeroMQ: Wire Protocol and Handshake](https://zeromq.memify.wiki/#/wiki/wire-protocol-and-handshake) — ZeroMQ freezes a binary framing and handshake so independently versioned peers can interoperate.
+- [ZeroMQ: Pattern: Negotiated Wire Protocol](https://zeromq.memify.wiki/#/wiki/pattern-negotiated-wire-protocol) — the generalization: capabilities are negotiated before either side commits to an encoding.
+- [SQLAlchemy: SQL Expression Language](https://sqlalchemy.memify.wiki/#/wiki/sql-expression-language) — the expression tree is a contract between application code and many SQL dialects.
+- [SQLAlchemy: Schema DDL and Migrations](https://sqlalchemy.memify.wiki/#/wiki/schema-ddl-and-migrations) — DDL and migration metadata form a second contract that outlives a single application version.
+
