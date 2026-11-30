@@ -110,3 +110,8 @@ Good engineering practice is to write invariants as executable checks rather tha
 - [[pattern-format-as-contract]]: the evolution of format versions and algorithm identifiers.
 - [[hash-function-transition]]: migration design for when the hash algorithm must be changed.
 - [[design-question-index]]: choose a reading path by the type of system you are designing.
+
+## See also in other codebases
+
+- [LLVM: Pattern: The Program Is a Typed Graph Under a Verifier](https://llvm.memify.wiki/#/wiki/pattern-typed-graph-as-contract) — LLVM makes a program self-checking through a typed def-use graph plus a verifier, a different route to the integrity that content hashes give Git's records.
+

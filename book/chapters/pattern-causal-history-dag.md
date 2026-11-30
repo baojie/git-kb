@@ -99,3 +99,8 @@ The core rule of three-way merging can be written as a table: all three the same
 - [[pattern-content-addressed-store]]: why parent pointers are tamper-evident.
 - [[pattern-immutable-core-mutable-pointers]]: how a merge result takes effect through CAS.
 - [[pattern-derived-indexes]]: where generations are stored and what to do when they expire.
+
+## See also in other codebases
+
+- [PyTorch: Pattern: Record-by-Run Graph, Traverse by Dependency](https://pytorch.memify.wiki/#/wiki/pattern-define-by-run-graph) — autograd records immutable edges as operations execute, the same causal-graph shape Git builds from parent pointers, minus content addressing.
+

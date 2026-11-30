@@ -106,4 +106,5 @@ update(txn):                          # txn = [(name, expected_old, new)]
 ## See also in other codebases
 
 - [SQLAlchemy: Pattern: Identity Map and Unit of Work](https://sqlalchemy.memify.wiki/#/wiki/pattern-identity-map-and-unit-of-work) — SQLAlchemy keeps mutable object state in a session identity map and flushes it as a unit, an object-level analogue of mutable refs pointing at immutable rows.
+- [React: The Fiber Reconciler](https://react.memify.wiki/#/wiki/fiber-reconciler) — React keeps a mutable tree of fiber nodes and swaps between current and work-in-progress trees, a UI-side analogue of mutable pointers over immutable records.
 

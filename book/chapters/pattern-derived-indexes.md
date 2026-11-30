@@ -107,4 +107,7 @@ The key here is that the slow path must remain available and be covered by tests
 ## See also in other codebases
 
 - [SQLAlchemy: Query Loading Strategies](https://sqlalchemy.memify.wiki/#/wiki/query-loading-strategies) — SQLAlchemy chooses among derived loading shapes (joined, select-in, subquery) the way Git chooses among derived indexes, both rebuildable and both a performance-only choice.
+- [LLVM: Pattern: Derived Facts Under an Explicit Invalidation Contract](https://llvm.memify.wiki/#/wiki/pattern-derived-facts-with-invalidation) — LLVM caches analyses and generated tables but attaches an explicit invalidation contract to each, the staleness discipline Git's derived indexes also need.
+- [Kubernetes: Informers and the Local Cache](https://k8s.memify.wiki/#/wiki/informer-and-cache) — an informer keeps a derived local copy of server state, rebuilt from a list plus a watch, much as Git rebuilds pack indexes from immutable objects.
+- [Kubernetes: Pattern: List-Watch and a Local Cache](https://k8s.memify.wiki/#/wiki/pattern-list-watch-local-cache) — the baseline-plus-cursor recipe for a derived read model, the same "rebuildable, never authoritative" stance as Git's indexes.
 

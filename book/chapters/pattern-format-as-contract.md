@@ -109,4 +109,6 @@ When designing a contract for a new system, it is advisable to write the followi
 - [ZeroMQ: Pattern: Negotiated Wire Protocol](https://zeromq.memify.wiki/#/wiki/pattern-negotiated-wire-protocol) — the generalization: capabilities are negotiated before either side commits to an encoding.
 - [SQLAlchemy: SQL Expression Language](https://sqlalchemy.memify.wiki/#/wiki/sql-expression-language) — the expression tree is a contract between application code and many SQL dialects.
 - [SQLAlchemy: Schema DDL and Migrations](https://sqlalchemy.memify.wiki/#/wiki/schema-ddl-and-migrations) — DDL and migration metadata form a second contract that outlives a single application version.
+- [React: Pattern: Streaming Row Protocol](https://react.memify.wiki/#/wiki/pattern-streaming-row-protocol) — React Flight streams self-describing rows with ids and references, a live wire contract rather than Git's on-disk format.
+- [PyTorch: Operator Definitions and Code Generation](https://pytorch.memify.wiki/#/wiki/aten-operator-codegen) — a YAML operator schema is the single source of truth that generated code must obey, a build-time contract between schema and implementation.
 

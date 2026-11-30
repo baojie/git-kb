@@ -110,3 +110,9 @@ The sender's "difference" = the set of objects reachable from the wants but not 
 - [[pattern-derived-indexes]]: how bitmaps speed up difference computation.
 - [[pattern-format-as-contract]]: capability negotiation and format evolution.
 - [[push-concurrency-control]]: the full rules of the receiver's last compare-and-swap step.
+
+## See also in other codebases
+
+- [Kubernetes: Declarative Reconciliation](https://k8s.memify.wiki/#/wiki/declarative-reconciliation) — a Kubernetes controller compares observed against desired state instead of replaying events; Git's sync is the same set-difference move applied to a record graph rather than to declared resources.
+- [Kubernetes: Pattern: Level-Triggered Reconciliation](https://k8s.memify.wiki/#/wiki/pattern-level-triggered-reconciliation) — level-triggered convergence tolerates lost and duplicated events, the same reason Git's want/have negotiation works over a lossy, stateless transport.
+
