@@ -1,8 +1,8 @@
 ---
 id: attributes-per-path-policy
 type: practice
-kb_id: GIT-CFG-003
 topic: CFG
+genes: [GIT-CFG-002]
 label: "Declaring Policy per Path: The gitattributes Rule Stack"
 description: "config answers where a setting is made; gitattributes answers which paths it applies to: a set of pattern-plus-attribute lines decide whether each path counts as text, which merge driver it uses, which filter it goes through, and whether export ignores it. An attribute has four states (set, unset, value, unspecified), and several rules merge attribute by attribute with the later line overriding the earlier and the nearer file preferred; rule files are layered by directory, the closer to the path the higher the priority; macros can be defined only at the top level, and the built-in macro binary is equivalent to -diff -merge -text; attribute files inside the repository do not follow symlinks, and overlong lines and oversized files are ignored; at checkout the version in the index (staging area) is read first, and a bare repository reads only the index (staging area) or a specified tree."
 ---

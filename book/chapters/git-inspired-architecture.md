@@ -1,8 +1,8 @@
 ---
 id: git-inspired-architecture
 type: guide
-kb_id: GIT-GUID-001
 topic: GUID
+genes: []
 label: "An Architect's Guide: Designing Ledgers and Versioned Systems Inspired by Git"
 description: "The six-layer architecture and six invariants extracted from the Git v2.56.1 source, plus a design review checklist, the prices Git paid afterward, and which parts to keep and which to change when mapping to ledgers, event sourcing, data versioning, and configuration systems."
 ---

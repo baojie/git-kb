@@ -1,18 +1,39 @@
-# CDX: Methods for distilling reusable design knowledge from source code
+# Genes
 
-CDX is a group of general methods for turning an open-source project's source code into reusable design knowledge. Each gene states a procedure that a person or an agent can follow on a different codebase: how to pin the source version, how to locate evidence, how to verify citations, how to write a decision card, how to make conclusions transferable, how to compare against a narrative baseline, how to run the page pipeline, and how to lift a dossier into architecture patterns.
+A *gene* is one reusable design decision from Git, written for an agent that has to design a ledger, a versioned store, an auditable event log, or a configuration system. There are 59 genes, one per row of the review checklist in [`book/chapters/git-inspired-architecture.md`](../book/chapters/git-inspired-architecture.md).
 
-Per-project knowledge entries use a different scheme from the general CDX methods: `<software>-<topic>-<sequence>`, for example `GIT-ARCH-001`. The shared topic-code table and the boundary rules are reproduced in [`TOPIC-CODES.md`](TOPIC-CODES.md).
+Each gene answers six questions:
 
-| id | One sentence |
-|---|---|
-| [CDX1](CDX1-pin-source.md) | Pin the version: pick a tag with ls-remote, shallow-clone it, record the hash in SOURCE.md |
-| [CDX2](CDX2-locate-evidence.md) | Locate evidence: constants → structures → thresholds → function tables → gates → comments → design documents |
-| [CDX3](CDX3-verify-refs.md) | Verify citations: expand refs with a script and an out-of-range check, then eyeball the start and end lines |
-| [CDX4](CDX4-decision-card.md) | Decision card: practice → evidence → why → cost; keep speculation apart from fact and mark pending verification |
-| [CDX5](CDX5-reuse-and-counterexample.md) | Make conclusions reusable; a conclusion must still hold after the project name is removed, and counterexamples derive from costs |
-| [CDX6](CDX6-narrative-baseline.md) | Compare with the narrative baseline: paragraph number plus one sentence, and evolution after the book |
-| [CDX7](CDX7-page-pipeline.md) | Single-page pipeline: draft → verify → add/edit page → full registry rebuild → check for HTTP 200 |
-| [CDX8](CDX8-lift-to-patterns.md) | Lift from dossier to architecture patterns: layering → invariants → review checklist → hindsight costs → one pattern page per layer (recipe + required tests) |
+- **The design question** — what decision is being made, and what tension forces it.
+- **Git's answer** — the mechanism Git uses, named at the level of functions and files.
+- **Evidence** — exact citations of the form `git@03b4152:path#Lx-Ly`, valid only at commit `03b4152` (Git v2.56.1).
+- **Cost** — what Git pays for this choice.
+- **When not to** — where the advice does not apply.
+- **Related genes** — the neighbours worth reading next.
 
-Helper scripts are in `tools/`: `verify_code_refs.py` (CDX3) expands and checks code references.
+## Numbering
+
+A gene ID has the form `GIT-<topic>-<sequence>`: the software segment `GIT`, one topic code from a shared topic-code scheme (22 codes such as `ARCH`, `DATA`, `SEC`, `EVOL`), and a zero-padded sequence counted within that topic and never reused. The file name is `GIT-<topic>-<sequence>-<slug>.md` and repeat the ID's prefix.
+
+The topic codes and their boundary rules are defined by that shared topic-code scheme, not by this repository; `README` and `book/INDEX.md` only use the codes.
+
+## Chapters and genes
+
+Chapters do not own IDs. Each chapter in `book/chapters/` lists the genes that draw on it in its frontmatter:
+
+```yaml
+topic: DATA
+genes: [GIT-DATA-001, GIT-DATA-002]
+```
+
+[`book/INDEX.md`](../book/INDEX.md) is the reverse index: genes grouped by topic, each linked to its chapters.
+
+## Checking the set
+
+```bash
+python3 gene/tools/gene_map.py map     # chapter -> gene IDs
+python3 gene/tools/gene_map.py lint    # IDs, topics, coverage, chapters, English, citations
+python3 gene/tools/gene_map.py todo    # checklist rows still without a gene
+```
+
+`lint --src-root /path/to/git-at-03b4152` also checks every cited file and line range against a checkout of the pinned tree.

@@ -1,8 +1,8 @@
 ---
 id: hash-function-transition
 type: storage
-kb_id: GIT-DATA-002
 topic: DATA
+genes: [GIT-EVOL-001, GIT-EVOL-004]
 label: "Replacing the identity algorithm: a migration design from SHA-1 to SHA-256"
 description: "A content-addressed system bakes its hash algorithm into every ID, every reference, and every signature, so the algorithm cannot be swapped out simply; Git's migration design lays out a step-by-step path: first abstract the hash into a function table in code and eliminate hard-coded lengths; use one algorithm per repository and make old versions refuse rather than misread through a repository format extension; maintain a locally generated, verifiable two-way mapping between old and new names, with object content convertible back and forth between the two forms, so repositories can migrate one at a time and keep talking to old ones; give signatures a separate field; switch input and output in four stages; and write down explicitly what will not be done and which alternatives were rejected."
 ---

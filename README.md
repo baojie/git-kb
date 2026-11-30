@@ -17,10 +17,9 @@ The dossier is written for people who need to design a ledger, a versioned store
 │   ├── git-design-dossier.zh.pdf   # Chinese edition (the only non-English file)
 │   └── git-design-dossier.en.html
 ├── gene/
-│   ├── README.md            # index of the CDX methods
-│   ├── CDX1..CDX8*.md       # methods for distilling design knowledge from source code
-│   ├── TOPIC-CODES.md       # shared topic codes for per-project knowledge entries
-│   └── tools/               # helper scripts (code-reference checker)
+│   ├── README.md            # what a gene is and how the IDs are numbered
+│   ├── GIT-<TOPIC>-<NNN>-<slug>.md   # 59 design genes, one per checklist row
+│   └── tools/gene_map.py    # chapter to gene map, and a self-check
 ├── LICENSE                  # CC BY 4.0 for the text and the book
 └── LICENSE-MIT              # MIT for the scripts
 ```
@@ -36,19 +35,17 @@ The book has a fixed shape: a prologue and reading guide, six cross-cutting patt
 
 Every code reference has the form `git@03b4152:path#Lx-Ly` and links to the exact lines in the pinned Git tree. The pin matters: line numbers are valid only for that commit.
 
-## Knowledge entry IDs
+## Gene IDs
 
-Every chapter carries a knowledge-entry ID of the form `GIT-<topic>-<sequence>` and a `topic` code. The prefix is the software segment (`GIT`); the topic code comes from the 22-code table in `gene/TOPIC-CODES.md`; the sequence is zero-padded and counted within the topic. For example, `GIT-ARCH-001` is the first architecture entry and `GIT-DATA-004` is the fourth data-model entry.
+Every design question in the review checklist has one agent-readable *gene*, with an ID of the form `GIT-<topic>-<sequence>`. The prefix is the software segment (`GIT`); the topic code comes from a shared topic-code scheme; the sequence is zero-padded and counted within the topic. For example, `GIT-DATA-001` is the first data-model gene and `GIT-SEC-008` the eighth security gene.
 
-In the chapter frontmatter the fields are `kb_id` and `topic`. The `id` field remains the chapter slug because the wiki tooling that maintains the source pages requires `id` to match the file name. `book/INDEX.md` lists all 72 entries grouped by topic code.
+Chapters do not own these IDs. Each chapter frontmatter has a `genes:` list naming the genes that draw on it, plus the navigation `topic` code inherited from the earlier edition. `book/INDEX.md` groups all 59 genes by topic and links each gene to its chapters.
 
 ## What is `gene/`
 
-`gene` is the method layer. Building the book meant repeatedly asking *how* to turn source code into design knowledge, and recording the reusable answers. The `CDX` files are those methods, from pinning a source version and locating evidence, through verifying references and writing decision cards, to lifting a dossier into architecture patterns.
+`gene` holds Git's own design knowledge in the form an agent can reuse: 59 files, one per row of the review checklist. Each gene states the design question, Git's answer, the exact code evidence, the price Git paid, when not to copy it, and the related genes. They are also the map between the book's chapters and the reusable decisions.
 
-They are written for both people and agents: an agent that has to produce the same kind of dossier on another codebase can follow them as a procedure.
-
-Per-project knowledge entries use a separate scheme, `<software>-<topic>-<sequence>` (for example `GIT-ARCH-001`). `gene/TOPIC-CODES.md` reproduces the shared topic-code table and the boundary rules; the CDX methods keep their own `CDX<N>` numbering.
+The IDs use a shared topic-code scheme maintained outside this repository. `gene/tools/gene_map.py` maps chapters to genes and lints the set (ID and file name agree, topic codes are legal, every checklist row is covered, chapters exist, the body is English, citations are well-formed).
 
 ## Building the book yourself
 

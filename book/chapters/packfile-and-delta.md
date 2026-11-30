@@ -1,8 +1,8 @@
 ---
 id: packfile-and-delta
 type: storage
-kb_id: GIT-STOR-003
 topic: STOR
+genes: [GIT-ARCH-002]
 label: "Packfile, delta chains, bitmap, and gc"
 description: "The object model stores snapshots, and the storage layer then heuristically finds similar objects to delta against: after sorting by type, path tail and size it tries bases in a sliding window, with a cap on chain depth; the read side keeps delta bases in an LRU cache; and gc triggers automatically when there are too many loose objects or packs."
 ---

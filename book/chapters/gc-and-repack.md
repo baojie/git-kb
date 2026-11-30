@@ -1,8 +1,8 @@
 ---
 id: gc-and-repack
 type: storage
-kb_id: GIT-STOR-004
 topic: STOR
+genes: [GIT-STOR-001]
 label: "gc, repack, and maintenance: reclaiming and reorganizing immutable storage"
 description: "[[packfile-and-delta]] covers how a pack is built; this chapter covers when to build one, which ones, and how to delete safely: geometric repacking keeps the pack count logarithmic, promisor packs are grouped separately, unreachable objects go into a cruft pack with per-object timestamps kept in .mtimes, gc excludes itself with a pid file containing the hostname, and the whole body of work is split into a table of maintenance tasks that can be scheduled by policy."
 ---

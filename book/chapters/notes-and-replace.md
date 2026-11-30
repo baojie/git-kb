@@ -1,8 +1,8 @@
 ---
 id: notes-and-replace
 type: history
-kb_id: GIT-VER-005
 topic: VER
+genes: [GIT-VER-003]
 label: "notes and replace: attaching mutable metadata to immutable history"
 description: "Once an object is written it cannot change, but afterwards there is always information to add (review conclusions, build results, errata) and history to correct (a wrong parent commit, bad data). Git offers two ways that do not change object IDs: notes stores an 'object ID -> note' mapping as a tree with its own history, synchronized separately and mergeable; replace uses refs/replace/<old ID> to transparently swap one object for another at the read layer, and can be disabled per command."
 ---

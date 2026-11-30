@@ -1,8 +1,8 @@
 ---
 id: hooks
 type: practice
-kb_id: GIT-EXT-002
 topic: EXT
+genes: [GIT-SEC-001, GIT-SEC-002]
 label: "Hooks: Lifecycle Callbacks, Isolation, and the Trust Boundary"
 description: "Git calls external programs at fixed moments: a hook votes with its exit code and receives batch data on standard input; a pre- hook can veto, and a post- hook can only watch. In v2.56.1 a hook can be an executable file in the hooks/ directory or be declared in configuration; when the repository owner is not the current user, Git does not even read the configuration, let alone run hooks."
 ---

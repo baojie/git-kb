@@ -1,8 +1,8 @@
 ---
 id: parallelism-model
 type: scale
-kb_id: GIT-CONC-003
 topic: CONC
+genes: [GIT-CONC-002]
 label: "Parallelism Model: Processes First, Threads Only in Hot Spots"
 description: "Git's core code is full of global state, so its parallelism is mainly process-based: a general parallel process pool runs batch work such as hooks and submodules and keeps the output from interleaving; parallel checkout hands file writing to `checkout--worker` child processes over pkt-line, with eligibility rules and an enablement threshold; threads are used only in a few hot spots, for example pack-objects delta search uses work stealing split at name boundaries, and object reads take one recursive big lock that is released only during zlib decompression."
 ---

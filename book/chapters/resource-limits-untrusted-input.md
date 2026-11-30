@@ -1,8 +1,8 @@
 ---
 id: resource-limits-untrusted-input
 type: security
-kb_id: GIT-SEC-003
 topic: SEC
+genes: [GIT-SEC-008]
 label: "Resource ceilings: syntactically valid input can still bring you down"
 description: "Validating the format of input only answers \"is it legal\", not \"how much will it cost to process\". A perfectly legal input can have thousands of levels of nesting, tens of gigabytes of volume, or references that include each other. Git sets ceilings on \"quantity\" in many places: received packs have a configurable byte limit checked cumulatively during reading; tree traversal depth has a limit whose defaults are determined by measuring the stack on each platform; configuration includes, object database borrowing chains, and bundle listings each have a fixed depth limit; the server can restrict which filter kinds and depths a client may request; keepalive packets are sent during long silent phases; and whether an over-limit input is aborted or skipped depends on whether that input is necessary to complete the task."
 ---

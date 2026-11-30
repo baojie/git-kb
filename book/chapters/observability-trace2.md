@@ -1,8 +1,8 @@
 ---
 id: observability-trace2
 type: practice
-kb_id: GIT-OBS-001
 topic: OBS
+genes: [GIT-OBS-001]
 label: "Observability: trace2's event model, session lineage, and privacy boundary"
 description: "Git replaces printf-style logging with a structured event API: the event types are fixed (start, exit, child, region, data, timer, counter), and the output format is supplied by pluggable targets (normal, perf, event JSON); every process has a session ID, and a child process prefixes its parent's ID, so a cross-process call chain can be reconstructed; configuration is read only from the system and global layers, configuration values and environment variables are emitted only by allowlist, passwords in URLs are redacted by default, and writing to a directory has a file-count cap and a sentinel file."
 ---

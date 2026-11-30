@@ -1,8 +1,8 @@
 ---
 id: path-and-input-security
 type: security
-kb_id: GIT-SEC-002
 topic: SEC
+genes: [GIT-DATA-002, GIT-SEC-001, GIT-SEC-004]
 label: "Untrusted input: pathnames, protocols, and strings that \"look like options\""
 description: "Cloning a repository means writing a tree someone else wrote onto your own disk; Git validates every path on the one road every entry takes into the index (staging area), rejecting `.` and `..`, `.git` in any case, and the `.git` aliases produced by NTFS short names, trailing spaces and dots, alternate data streams, and characters HFS ignores; checkout does not follow symbolic links in the path; transport protocols are allowed in three tiers (always, only when invoked directly by the user, never); and URLs or paths that come from data and start with `-` are rejected as option injection."
 ---

@@ -1,8 +1,8 @@
 ---
 id: archive-reproducible-export
 type: sync
-kb_id: GIT-DATA-007
 topic: DATA
+genes: [GIT-DATA-004]
 label: "Export: turning one version into a reproducible artifact without history"
 description: "What is released downstream is usually not the repository but a snapshot of one version. git archive writes a tree as tar or zip, and by design aims for \"the same version exports to the same bytes every time\": entry times come from the commit time rather than the current time, ownership is fixed, permission bits keep only executability and are normalized by a fixed mask, and the order is the order of the tree; export rules (which files to omit, which placeholders to expand) are declared in attributes that travel with the version, and the attributes are read from the version being exported itself; the source commit ID goes into the archive's global header so the artifact can be traced back to history; remote export by default allows only ref names, and the usable formats must be enabled separately."
 ---

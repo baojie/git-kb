@@ -1,8 +1,8 @@
 ---
 id: scalar-opinionated-defaults
 type: scale
-kb_id: GIT-CFG-001
 topic: CFG
+genes: [GIT-CFG-001]
 label: "scalar: Packaging the Best Practices for Large Repositories into One Tool"
 description: "scalar fixes a whole set of practices for very large repositories: a table of recommended configuration (each value written out explicitly, and the `feature.*` feature groups explicitly turned off), written only where the user has not set anything, updated in bulk after an upgrade with `reconfigure` and with individual entries marked as overridable; automatic gc is turned off and a system scheduler runs background maintenance instead; a clone defaults to a partial clone plus cone-mode sparse checkout, falling back to a full clone if that fails; every managed repository is registered in the global configuration so it can be reconfigured and diagnosed together."
 ---

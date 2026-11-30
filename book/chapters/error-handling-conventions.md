@@ -1,8 +1,8 @@
 ---
 id: error-handling-conventions
 type: practice
-kb_id: GIT-PRAC-002
 topic: PRAC
+genes: [GIT-PRAC-001]
 label: "Error-handling conventions: whose fault it is, who decides, what the exit code says"
 description: "Git sorts anything that goes wrong into several qualitatively different cases, each with one function, one prefix, and a fixed outcome: BUG is a defect in the program itself (abort and leave a file and line number); die is an application error it cannot continue past (exit code 128); usage is a command-line mistake (129); error is a non-fatal error reported by a library function (print and return -1, the caller decides); warning is an anomaly that can be worked around; advice is a hint that can be turned off one by one. Every report goes out through the same exit point, which filters control characters and also records into trace2, and the handler can be replaced wholesale; library functions are gradually moving to writing the error message into a caller-supplied buffer, leaving the caller to decide whether to print it and whether to exit."
 ---

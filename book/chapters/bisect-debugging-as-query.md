@@ -1,8 +1,8 @@
 ---
 id: bisect-debugging-as-query
 type: query
-kb_id: GIT-QRY-006
 topic: QRY
+genes: [GIT-QRY-002]
 label: "bisect: which change introduced the problem, as a binary search over history"
 description: "With an immutable, replayable history, which change introduced a problem is no longer a guess but a query that can be executed mechanically: given one bad version and several good ones, bisect repeatedly picks a commit that halves the candidate set on the graph between them for a person or a script to test; it reuses the general history traversal for the candidate set, finds the midpoint on the DAG by the number of reachable ancestors rather than by linear position, first checks the premise that the good versions really are ancestors of the bad one, allows marking a version as undecidable and offsets past it with a pseudo-random shift, stores state as a per-worktree private ref plus a replayable log, and its automated mode talks to any test script through an exit-code protocol."
 ---

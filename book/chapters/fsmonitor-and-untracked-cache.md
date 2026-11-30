@@ -1,8 +1,8 @@
 ---
 id: fsmonitor-and-untracked-cache
 type: scale
-kb_id: GIT-PERF-002
 topic: PERF
+genes: [GIT-PERF-002]
 label: "Ask what changed instead of scanning everything: fsmonitor, the untracked cache, and racy git"
 description: "`git status` must answer \"how does the working area differ from the index (staging area)\", and the most naive way is to lstat every file and read every directory one by one. Git turns this into an incremental query with three cache layers: the index caches each file's stat information, with \"re-compare content if the timestamp equals the index file's\" solving racy git; the untracked cache stores the previous scan result per directory, invalidated by machine and path identity, the source of ignore rules, and display options; and fsmonitor asks an external monitor \"which paths changed since last time\" with an opaque token, where the monitor may answer \"I don't know\" (a single `/`), and any failure or unknown answer falls back to a full check."
 ---

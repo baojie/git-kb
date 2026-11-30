@@ -1,8 +1,8 @@
 ---
 id: push-concurrency-control
 type: sync
-kb_id: GIT-DIST-001
 topic: DIST
+genes: [GIT-DIST-002]
 label: "Push concurrency control: compare-and-swap across the network"
 description: "A push writes my side's new state onto a pointer shared by many people. Git has three layers of rules against overwriting each other: by default only fast-forwards are allowed (the new value must be a descendant of the old), and the client checks this before sending with clearly classified rejection reasons; every update command carries the old value I believe in, and the server compares and swaps inside a ref transaction; when history must be rewritten, force-with-lease turns an unconditional overwrite into overwrite only if the remote is still what I last saw, and force-if-includes plugs the hole opened by background fetches; several refs can be made all-or-nothing; the server has policy switches the client cannot override; and results are reported per ref."
 ---

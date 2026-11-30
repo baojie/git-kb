@@ -1,8 +1,8 @@
 ---
 id: content-filters-streaming
 type: sync
-kb_id: GIT-DATA-008
 topic: DATA
+genes: [GIT-DATA-006]
 label: "Stored representation and working representation: conversion pipelines, long-running filter processes, and streaming large files"
 description: "The object database stores a \"canonical representation\" and the working tree holds a \"local representation\"; Git connects the two with a symmetric conversion pipeline: on the way in it applies filters, encoding, line endings, and ident in that order, and on the way out it runs them back in reverse; an external filter can be one process per invocation, or a process protocol that stays resident after a handshake, can answer late, and has three levels of error semantics; content that can be converted as a stream never enters memory, and files over 512 MiB are streamed into the object database and skipped for delta when packing."
 ---

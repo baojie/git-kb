@@ -1,8 +1,8 @@
 ---
 id: revision-walk-and-pathspec
 type: query
-kb_id: GIT-QRY-003
 topic: QRY
+genes: [GIT-MEM-001, GIT-QRY-001]
 label: "The history query engine: one traversal mechanism serving every command"
 description: "'Reachable from these commits but not from those' is the common shape of almost every read operation in Git: log, the objects to send when packing, garbage collection, binary search, rebase. They all share one traversal engine: the caller fills a structure describing the query (starting points, exclusion points, path limits, ordering), the engine uses flags on objects for set operations, chooses 'streaming' or 'compute the whole set first and then output' as needed, and emits one commit at a time; the boundary of the exclusion set is decided by a date heuristic plus a small margin, a known approximation; when pruning history by path, commits that 'did not touch these paths' are marked TREESAME; path limiting itself is a small language with magic prefixes; flag bits are registered and allocated project-wide."
 ---

@@ -1,8 +1,8 @@
 ---
 id: ledger-design-playbook
 type: guide
-kb_id: GIT-PRAC-005
 topic: PRAC
+genes: []
 label: "Ledger design playbook: reading Git's lessons through the ledger's own process"
 description: "Every page on this dossier ends with a section on using it for a ledger; this chapter rearranges those sections by the ledger's own process: how a record takes shape, how it is ingested, where the current state lives, how to reconcile and sync, how to correct, how to close the books and publish, how to archive and organize, how to migrate from an old system and interoperate with external ones, and how to operate and troubleshoot; each step has three columns: practices that can be copied from Git as is, things that must change, and things Git does not provide that the ledger must add itself, with links to the chapters that expand them."
 ---

@@ -1,8 +1,8 @@
 ---
 id: design-question-index
 type: guide
-kb_id: GIT-PRAC-001
 topic: PRAC
+genes: []
 label: "Design Question Navigator: I Want to Build X, Which Pages Should I Read"
 description: "The site's sixty chapters are organized by Git subsystem; this chapter reorganizes them by the system you are designing: audit ledgers, configuration centers, data and model version repositories, artifact repositories and build caches, offline collaboration, multitenant platforms, and migration from old systems, plus a common engineering foundation, each with a reading order, the questions that must be answered, and the most common copy-and-paste traps; it ends by explaining each chapter's fixed structure and what the markers \"verified against this source, not run\", \"inferred, not measured\", \"inferred from the code\", and \"outside this codebase\" mean, so that agents can use the site correctly."
 ---

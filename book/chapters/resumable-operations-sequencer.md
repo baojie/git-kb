@@ -1,8 +1,8 @@
 ---
 id: resumable-operations-sequencer
 type: history
-kb_id: GIT-TXN-002
 topic: TXN
+genes: [GIT-TXN-001]
 label: "Interruptible, resumable multi-step operations: the sequencer's on-disk state machine"
 description: "rebase, multi-commit cherry-pick, and revert are all long operations that 'execute a series of steps and may stop midway for a human to resolve something'. Git makes such an operation an on-disk state machine: the plan is a human-readable, editable todo text; before executing each step it first moves the step from todo to done and rewrites todo with a lock file; all options are stored as files in the state directory; the process can exit at any time, and the next --continue restores from disk; --abort confirms that HEAD has not been moved before rolling back; starting a new operation is refused when the state directory exists."
 ---

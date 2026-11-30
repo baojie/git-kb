@@ -1,8 +1,8 @@
 ---
 id: mailmap-identity-normalization
 type: history
-kb_id: GIT-VER-007
 topic: VER
+genes: [GIT-VER-006]
 label: "mailmap: normalizing identities without changing history"
 description: "The same person may have used several names and email addresses over years of history, and the author fields in commits are written into immutable objects. Git does not rewrite history; instead it maintains an 'identity appearing in commits -> canonical identity' mapping table, .mailmap: it is versioned with the repository (a bare repository reads the copy in HEAD), and another copy can be layered locally; matching is by email primarily, optionally with a name, case-insensitively; the mapping is applied only at display time, log enables it by default, %aN and %an give the canonical and original values respectively, and neither objects nor signatures are affected; the in-repository mapping file is opened without following symbolic links."
 ---

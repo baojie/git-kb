@@ -1,8 +1,8 @@
 ---
 id: trailers-structured-metadata
 type: history
-kb_id: GIT-VER-006
 topic: VER
+genes: [GIT-VER-004]
 label: "trailer: structured metadata inside an immutable record"
 description: "Git adds no structured fields to the commit; instead it agrees by convention that if the last paragraph of the commit message consists of 'key: value' lines, they are trailers. Recognition is heuristic: the title paragraph is never a trailer; scanning back from the end, the paragraph after the last blank line is a trailer block if all its lines are trailer-shaped, or if it contains a Git-generated trailer and trailers make up at least a quarter; when adding, the position and the 'when already present'/'when missing' policies are configurable, and values can be computed by external commands; a sign-off line is appended only when not already present, cherry-pick records its source as a trailer; log formats can extract trailers."
 ---

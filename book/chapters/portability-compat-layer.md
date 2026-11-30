@@ -1,8 +1,8 @@
 ---
 id: portability-compat-layer
 type: practice
-kb_id: GIT-PRAC-004
 topic: PRAC
+genes: [GIT-PRAC-002]
 label: "Portability: fencing platform differences into one layer, and writing \"support\" as a reciprocal commitment"
 description: "Git runs on Linux, macOS, Windows, and a batch of obscure systems, yet it requires that platform conditionals almost never appear in application code: the first include in every C file must be the same umbrella header, which hides the ordering of system headers and the feature macros, and application code does not include system headers directly; functions a platform lacks or implements badly get a same-named stand-in from the compat/ directory, renamed in one place with a macro; platform differences are expressed at build time by a set of NO_* / HAVE_* switches rather than guessed at run time; a feature that needs an entirely different implementation first gets a platform-independent interface, then one backend per platform; and \"supporting a platform\" is written as a tiered policy: the project promises as much as the platform's side provides in testing capability, and compatibility tests must be labeled and carry an expiry date."
 ---

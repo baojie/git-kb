@@ -1,8 +1,8 @@
 ---
 id: commit-graph-reachability
 type: storage
-kb_id: GIT-QRY-002
 topic: QRY
+genes: [GIT-ARCH-002]
 label: "commit-graph: a derived index for reachability queries"
 description: "Parsing commits from the object database is too slow; commit-graph pre-stores each commit's tree, parent pointers, generation number and changed-path Bloom filter in a chunked binary file, uses OID sequence numbers instead of OIDs for parent edges, and writes increments as a chain of files merged by the 2x rule; if it is corrupt or missing, things only get slower, never wrong."
 ---

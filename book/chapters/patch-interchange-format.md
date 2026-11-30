@@ -1,8 +1,8 @@
 ---
 id: patch-interchange-format
 type: sync
-kb_id: GIT-DATA-006
 topic: DATA
+genes: [GIT-DATA-005]
 label: "Patches as an interchange format: making a change human-readable, mailable, and machine-replayable"
 description: "Git's earliest way of collaborating was not push and pull but turning commits into individual emails. format-patch writes a commit as a block of text with author, date, message, and diff, its first line carrying a fixed magic timestamp that marks it as generated; it can note at the end which commit it is based on and which not-yet-merged patches it depends on. On the receiving side, mailinfo separates metadata, message, and diff from the mail and tolerates discussion text wrapped around them; am applies patches one by one, writes progress to disk so it can resume after interruption, and when a patch does not apply, reconstructs a \"fake ancestor\" from the content IDs recorded in the patch, degrading an exact application into a three-way merge; on abort it checks the current state before rolling back."
 ---

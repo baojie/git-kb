@@ -1,8 +1,8 @@
 ---
 id: durability-fsync
 type: storage
-kb_id: GIT-STOR-002
 topic: STOR
+genes: [GIT-STOR-002]
 label: "Durability: per-component fsync, batched flushing, and 'flush first, then visible'"
 description: "Git turns 'which data must still be there after a power cut' into a bitmap of components (loose objects, packs, pack metadata, commit-graph, index (staging area), refs) that users select via levels such as committed, added, and all; flushing comes in three modes, fsync, writeout-only (page cache only), and batch; in batch mode each object only gets a writeback request and, at the end, one temporary file gets a real hardware flush as a barrier before the objects are renamed into their final locations; the default level skips loose objects for performance, and tests turn fsync off entirely by default."
 ---
