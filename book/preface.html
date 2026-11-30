@@ -1,0 +1,40 @@
+<p>This book answers one question: <strong>if you are designing a system that needs a ledger or
+version control, what can you learn from Git's design?</strong> It is neither a Git tutorial nor a
+source-code walkthrough. It takes Git's design decisions apart one by one and explains the problem
+each one solves, why it was made that way, what it cost, and when you should not copy it.</p>
+
+<p><strong>Evidence boundary.</strong> Every conclusion in the book is supported by the Git source or
+by documentation inside the source tree. All code references point to the same version: Git v2.56.1
+(commit 03b4152). A marker of the form <code>path#L10-L20</code> in the text is a clickable link to
+the corresponding lines of that version. The source for the mechanism chapters is a shallow clone, so historical questions such
+as "when was a mechanism introduced" are outside their scope. Part IX, "Evolution", is the
+exception: it uses a separate full-history clone of the same repository, and every commit
+citation there is checked to be an ancestor of the pinned commit. Where Git does not provide
+something a ledger may need — trusted time, a total order, compliant deletion — the book names the
+boundary instead of inventing a design.</p>
+
+<p><strong>Every chapter has the same structure:</strong> an introduction; the problem it solves; a
+code map; key design decisions (each split into approach, why, and cost); reusable conclusions and
+"when not to copy this"; in most chapters, a section on using the idea in a ledger; a comparison with
+AOSA (the Git chapter of <em>Architecture of Open Source Applications</em>); and related chapters.
+Readers in a hurry can read only "Reusable conclusions", "When not to copy this", and "For ledger
+systems" in each chapter.</p>
+
+<p><strong>What the markers mean.</strong> "verified against this source, not run" means the
+conclusion was derived step by step from the source, with a reference at every step, but was not
+confirmed by compiling and running it. "inferred, not measured" means it follows from an algorithm or
+definition and would need a benchmark to confirm. "inferred from the code" means a motive read out of
+the code, not a motive stated in the source. "outside this codebase" marks an analogy or common
+knowledge from beyond this source tree.</p>
+
+<p><strong>How to read it.</strong> The prologue gives the six-layer structure and a review checklist.
+The six patterns in Part I are the skeleton of the whole book. Parts II through VIII supply evidence
+and detail and can be read on demand. The epilogue, "Ledger Design Playbook", walks through one
+record from creation to archive and sorts the conclusions into three columns: copy as is, change, and
+add yourself. Ledger designers can read the prologue and the epilogue first, then follow the
+epilogue's pointers back into the relevant chapters.</p>
+
+<p><strong>About this edition.</strong> This is an English translation of a preview assembled directly
+from the chapter sources in book order, before a full editorial pass. The chapters were originally
+written to be read independently, so adjacent chapters occasionally repeat a point. Terminology has
+been unified against <code>GLOSSARY.md</code>.</p>
