@@ -1,6 +1,6 @@
 # Glossary and Translation Terms
 
-This glossary fixes the English wording used across the 72 chapters so that the same Git concept always reads the same way. Command names and configuration keys stay in their original form and in `code` font.
+This glossary fixes the English wording used across the 86 chapters so that the same Git concept always reads the same way. Command names and configuration keys stay in their original form and in `code` font.
 
 ## Core Git terms
 

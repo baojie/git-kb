@@ -1,6 +1,6 @@
 # Genes
 
-A *gene* is one reusable design decision from Git, written for an agent that has to design a ledger, a versioned store, an auditable event log, or a configuration system. There are 59 genes, one per row of the review checklist in [`book/chapters/git-inspired-architecture.md`](../book/chapters/git-inspired-architecture.md).
+A *gene* is one reusable design decision from Git, written for an agent that has to design a ledger, a versioned store, an auditable event log, or a configuration system. There are 60 genes, one per row of the review checklist in [`book/chapters/git-inspired-architecture.md`](../book/chapters/git-inspired-architecture.md).
 
 Each gene answers six questions:
 

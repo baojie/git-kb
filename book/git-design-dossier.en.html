@@ -74,7 +74,7 @@ a.gene-ref::after { content: " (p. " target-counter(attr(href), page) ")"; color
 </style></head><body>
 <section class="cover"><h1>Git: The Design of a Chained Ledger</h1><div class="rule"></div>
 <div class="sub">Architectural lessons distilled from the Git source,<br>for people designing ledgers and versioned systems</div>
-<div class="meta">Evidence version: Git v2.56.1 (03b4152)<br>72 chapters &middot; 59 genes &middot; English edition &middot; 2026-11-30</div></section>
+<div class="meta">Evidence version: Git v2.56.1 (03b4152)<br>86 chapters &middot; 60 genes &middot; English edition &middot; 2026-11-30</div></section>
 <section class="front"><h1>Preface</h1>
 <p>This book answers one question: <strong>if you are designing a system that needs a ledger or
 version control, what can you learn from Git's design?</strong> It is neither a Git tutorial nor a
@@ -84,8 +84,10 @@ each one solves, why it was made that way, what it cost, and when you should not
 <p><strong>Evidence boundary.</strong> Every conclusion in the book is supported by the Git source or
 by documentation inside the source tree. All code references point to the same version: Git v2.56.1
 (commit 03b4152). A marker of the form <code>path#L10-L20</code> in the text is a clickable link to
-the corresponding lines of that version. The source is a shallow clone, so historical questions such
-as "when was a mechanism introduced" are outside this book's scope. Where Git does not provide
+the corresponding lines of that version. The source for the mechanism chapters is a shallow clone, so historical questions such
+as "when was a mechanism introduced" are outside their scope. Part IX, "Evolution", is the
+exception: it uses a separate full-history clone of the same repository, and every commit
+citation there is checked to be an ancestor of the pinned commit. Where Git does not provide
 something a ledger may need — trusted time, a total order, compliant deletion — the book names the
 boundary instead of inventing a design.</p>
 
@@ -115,7 +117,7 @@ from the chapter sources in book order, before a full editorial pass. The chapte
 written to be read independently, so adjacent chapters occasionally repeat a point. Terminology has
 been unified against <code>GLOSSARY.md</code>.</p>
 </section>
-<section class="front toc"><h1>Contents</h1><div class="toc-part">Prologue and Reading Guide</div><ol><li><span class="num">1</span><a href="#ch-git-inspired-architecture">An Architect&#x27;s Guide: Designing Ledgers and Versioned Systems Inspired by Git</a></li><li><span class="num">2</span><a href="#ch-design-question-index">Design Question Navigator: I Want to Build X, Which Pages Should I Read</a></li></ol><div class="toc-part">Part I. Six Patterns</div><ol><li><span class="num">3</span><a href="#ch-pattern-content-addressed-store">Pattern: Content-Addressed Immutable Storage</a></li><li><span class="num">4</span><a href="#ch-pattern-causal-history-dag">Pattern: Causal History DAG and Compute-Then-Apply Merging</a></li><li><span class="num">5</span><a href="#ch-pattern-immutable-core-mutable-pointers">Pattern: Immutable Core + Mutable Pointers (CAS and Append-Only Journal)</a></li><li><span class="num">6</span><a href="#ch-pattern-derived-indexes">Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)</a></li><li><span class="num">7</span><a href="#ch-pattern-set-reconciliation-sync">Pattern: Replica Sync by Set-Difference Negotiation</a></li><li><span class="num">8</span><a href="#ch-pattern-format-as-contract">Pattern: Format as Contract (Evolution, Layered Interfaces, and Trust Boundaries)</a></li></ol><div class="toc-part">Part II. Storage and Data Model</div><ol><li><span class="num">9</span><a href="#ch-object-model">Object Model and Object Database</a></li><li><span class="num">10</span><a href="#ch-hash-function-transition">Replacing the identity algorithm: a migration design from SHA-1 to SHA-256</a></li><li><span class="num">11</span><a href="#ch-human-friendly-ids">Making hash IDs usable by people: adaptive abbreviation, ambiguity hints, and readable names</a></li><li><span class="num">12</span><a href="#ch-repository-layout">Repository layout: the .git directory, configuration layering, alternates, and shallow/partial clones</a></li><li><span class="num">13</span><a href="#ch-refs-and-index">Refs, HEAD, and the staging area</a></li><li><span class="num">14</span><a href="#ch-refs-reftable-transactions">reftable: ref transactions on an immutable stack of tables</a></li><li><span class="num">15</span><a href="#ch-index-and-worktree">Index extensions, safe checkout, and multiple worktrees</a></li><li><span class="num">16</span><a href="#ch-lockfile-discipline">Lockfile discipline: one update protocol for all mutable files</a></li><li><span class="num">17</span><a href="#ch-durability-fsync">Durability: per-component fsync, batched flushing, and &#x27;flush first, then visible&#x27;</a></li><li><span class="num">18</span><a href="#ch-packfile-and-delta">Packfile, delta chains, bitmap, and gc</a></li><li><span class="num">19</span><a href="#ch-multi-pack-index">Multi-pack index: merge the catalog, not the data</a></li><li><span class="num">20</span><a href="#ch-commit-graph-reachability">commit-graph: a derived index for reachability queries</a></li><li><span class="num">21</span><a href="#ch-gc-and-repack">gc, repack, and maintenance: reclaiming and reorganizing immutable storage</a></li><li><span class="num">22</span><a href="#ch-side-tables-commit-slab">Objects in memory: unique instances, side tables, and shared flag bits</a></li></ol><div class="toc-part">Part III. History and Change Semantics</div><ol><li><span class="num">23</span><a href="#ch-dag-and-merge">The commit DAG, merge bases, and ort merging</a></li><li><span class="num">24</span><a href="#ch-merge-and-conflict-resolution">Merge drivers, conflict classification, and rerere</a></li><li><span class="num">25</span><a href="#ch-ident-and-time-recording">Recording &quot;who, when&quot;: two identities, time plus zone, and refusing to guess</a></li><li><span class="num">26</span><a href="#ch-tags-as-release-records">Tags: giving a moment a name that no longer moves</a></li><li><span class="num">27</span><a href="#ch-notes-and-replace">notes and replace: attaching mutable metadata to immutable history</a></li><li><span class="num">28</span><a href="#ch-trailers-structured-metadata">trailer: structured metadata inside an immutable record</a></li><li><span class="num">29</span><a href="#ch-mailmap-identity-normalization">mailmap: normalizing identities without changing history</a></li><li><span class="num">30</span><a href="#ch-resumable-operations-sequencer">Interruptible, resumable multi-step operations: the sequencer&#x27;s on-disk state machine</a></li><li><span class="num">31</span><a href="#ch-submodules-composition">Submodules: composing repositories and pinning versions</a></li></ol><div class="toc-part">Part IV. Querying History and Tools</div><ol><li><span class="num">32</span><a href="#ch-revision-walk-and-pathspec">The history query engine: one traversal mechanism serving every command</a></li><li><span class="num">33</span><a href="#ch-rename-detection">Rename detection: not stored, inferred afterwards, with limits on the inference</a></li><li><span class="num">34</span><a href="#ch-patch-id-change-identity">Change identity: patch-id and range-diff</a></li><li><span class="num">35</span><a href="#ch-blame-line-attribution">blame: line-by-line attribution is computed, not stored</a></li><li><span class="num">36</span><a href="#ch-bisect-debugging-as-query">bisect: which change introduced the problem, as a binary search over history</a></li><li><span class="num">37</span><a href="#ch-undo-safety-net">The safety net: why almost everything in Git can be recovered</a></li></ol><div class="toc-part">Part V. Synchronization and Interoperability</div><ol><li><span class="num">38</span><a href="#ch-transport-protocol">Transport protocol: pkt-line, capability negotiation, and have/want</a></li><li><span class="num">39</span><a href="#ch-push-concurrency-control">Push concurrency control: compare-and-swap across the network</a></li><li><span class="num">40</span><a href="#ch-partial-clone-promisor">Partial clone: promisor and on-demand backfill</a></li><li><span class="num">41</span><a href="#ch-bundles-offline-transport">bundle and bundle-uri: turning synchronization into files that can be carried offline and put on a CDN</a></li><li><span class="num">42</span><a href="#ch-patch-interchange-format">Patches as an interchange format: making a change human-readable, mailable, and machine-replayable</a></li><li><span class="num">43</span><a href="#ch-archive-reproducible-export">Export: turning one version into a reproducible artifact without history</a></li><li><span class="num">44</span><a href="#ch-content-filters-streaming">Stored representation and working representation: conversion pipelines, long-running filter processes, and streaming large files</a></li><li><span class="num">45</span><a href="#ch-fast-import-interop">Moving history between systems: the fast-import / fast-export stream format</a></li><li><span class="num">46</span><a href="#ch-remote-helpers">remote helper: plug in any remote through a process protocol</a></li></ol><div class="toc-part">Part VI. Security and Trust</div><ol><li><span class="num">47</span><a href="#ch-repository-discovery-trust">&quot;Which repository am I in&quot; is also a trust decision</a></li><li><span class="num">48</span><a href="#ch-path-and-input-security">Untrusted input: pathnames, protocols, and strings that &quot;look like options&quot;</a></li><li><span class="num">49</span><a href="#ch-resource-limits-untrusted-input">Resource ceilings: syntactically valid input can still bring you down</a></li><li><span class="num">50</span><a href="#ch-signatures-and-trust">Signatures and trust: adding &quot;who wrote it&quot; to immutable records</a></li><li><span class="num">51</span><a href="#ch-credential-helpers">Credential helpers: hand the secret to an external process over a line protocol</a></li><li><span class="num">52</span><a href="#ch-ref-namespaces-multitenancy">Multitenancy: ref namespaces, hidden refs, and the security boundary of a shared object database</a></li></ol><div class="toc-part">Part VII. Scale and Performance</div><ol><li><span class="num">53</span><a href="#ch-sparse-checkout-and-cone">Materialize only part: sparse-checkout&#x27;s cone mode and the sparse index</a></li><li><span class="num">54</span><a href="#ch-fsmonitor-and-untracked-cache">Ask what changed instead of scanning everything: fsmonitor, the untracked cache, and racy git</a></li><li><span class="num">55</span><a href="#ch-worktrees-shared-repo">One repository, many working sessions: the shared and private boundary of worktrees</a></li><li><span class="num">56</span><a href="#ch-parallelism-model">Parallelism Model: Processes First, Threads Only in Hot Spots</a></li><li><span class="num">57</span><a href="#ch-background-maintenance-scheduling">Who Triggers Background Maintenance: Do It Opportunistically, Borrow the System Scheduler, Never Stay Resident</a></li><li><span class="num">58</span><a href="#ch-scalar-opinionated-defaults">scalar: Packaging the Best Practices for Large Repositories into One Tool</a></li></ol><div class="toc-part">Part VIII. Engineering Practice and Conventions</div><ol><li><span class="num">59</span><a href="#ch-plumbing-porcelain">Plumbing and Porcelain: Command Layering and the Library Boundary</a></li><li><span class="num">60</span><a href="#ch-batch-interfaces-for-machines">Batch Interfaces for Machines: One Process, a Stream of Commands, Explicit Transaction Verbs</a></li><li><span class="num">61</span><a href="#ch-config-system">The Configuration System: Layering, Conditional Includes, and Protected Configuration</a></li><li><span class="num">62</span><a href="#ch-attributes-per-path-policy">Declaring Policy per Path: The gitattributes Rule Stack</a></li><li><span class="num">63</span><a href="#ch-hooks">Hooks: Lifecycle Callbacks, Isolation, and the Trust Boundary</a></li><li><span class="num">64</span><a href="#ch-error-handling-conventions">Error-handling conventions: whose fault it is, who decides, what the exit code says</a></li><li><span class="num">65</span><a href="#ch-c-api-hygiene">Coding discipline: turning &quot;don&#x27;t write it that way&quot; into compile errors and CI checks</a></li><li><span class="num">66</span><a href="#ch-portability-compat-layer">Portability: fencing platform differences into one layer, and writing &quot;support&quot; as a reciprocal commitment</a></li><li><span class="num">67</span><a href="#ch-test-harness">The test system: reproducible sandboxes, a switch matrix, and checks on the tests themselves</a></li><li><span class="num">68</span><a href="#ch-observability-trace2">Observability: trace2&#x27;s event model, session lineage, and privacy boundary</a></li><li><span class="num">69</span><a href="#ch-diagnostics-supportability">Supportability: collecting diagnostic information without leaking content</a></li><li><span class="num">70</span><a href="#ch-evolution-and-deprecation">Evolution and deprecation: how a long-lived system changes defaults and retires old interfaces</a></li></ol><div class="toc-part">Epilogue and Appendix</div><ol><li><span class="num">71</span><a href="#ch-ledger-design-playbook">Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process</a></li><li><span class="num">72</span><a href="#ch-auditability-checklist">Auditable ledger checklist: what Git provides and what it lacks</a></li></ol><div class="toc-part">Appendix</div><ol><li><a href="#appendix-genes">Git Design Genes (59)</a></li></ol></section>
+<section class="front toc"><h1>Contents</h1><div class="toc-part">Prologue and Reading Guide</div><ol><li><span class="num">1</span><a href="#ch-git-inspired-architecture">An Architect&#x27;s Guide: Designing Ledgers and Versioned Systems Inspired by Git</a></li><li><span class="num">2</span><a href="#ch-design-question-index">Design Question Navigator: I Want to Build X, Which Pages Should I Read</a></li></ol><div class="toc-part">Part I. Six Patterns</div><ol><li><span class="num">3</span><a href="#ch-pattern-content-addressed-store">Pattern: Content-Addressed Immutable Storage</a></li><li><span class="num">4</span><a href="#ch-pattern-causal-history-dag">Pattern: Causal History DAG and Compute-Then-Apply Merging</a></li><li><span class="num">5</span><a href="#ch-pattern-immutable-core-mutable-pointers">Pattern: Immutable Core + Mutable Pointers (CAS and Append-Only Journal)</a></li><li><span class="num">6</span><a href="#ch-pattern-derived-indexes">Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)</a></li><li><span class="num">7</span><a href="#ch-pattern-set-reconciliation-sync">Pattern: Replica Sync by Set-Difference Negotiation</a></li><li><span class="num">8</span><a href="#ch-pattern-format-as-contract">Pattern: Format as Contract (Evolution, Layered Interfaces, and Trust Boundaries)</a></li></ol><div class="toc-part">Part II. Storage and Data Model</div><ol><li><span class="num">9</span><a href="#ch-object-model">Object Model and Object Database</a></li><li><span class="num">10</span><a href="#ch-hash-function-transition">Replacing the identity algorithm: a migration design from SHA-1 to SHA-256</a></li><li><span class="num">11</span><a href="#ch-human-friendly-ids">Making hash IDs usable by people: adaptive abbreviation, ambiguity hints, and readable names</a></li><li><span class="num">12</span><a href="#ch-repository-layout">Repository layout: the .git directory, configuration layering, alternates, and shallow/partial clones</a></li><li><span class="num">13</span><a href="#ch-refs-and-index">Refs, HEAD, and the staging area</a></li><li><span class="num">14</span><a href="#ch-refs-reftable-transactions">reftable: ref transactions on an immutable stack of tables</a></li><li><span class="num">15</span><a href="#ch-index-and-worktree">Index extensions, safe checkout, and multiple worktrees</a></li><li><span class="num">16</span><a href="#ch-lockfile-discipline">Lockfile discipline: one update protocol for all mutable files</a></li><li><span class="num">17</span><a href="#ch-durability-fsync">Durability: per-component fsync, batched flushing, and &#x27;flush first, then visible&#x27;</a></li><li><span class="num">18</span><a href="#ch-packfile-and-delta">Packfile, delta chains, bitmap, and gc</a></li><li><span class="num">19</span><a href="#ch-multi-pack-index">Multi-pack index: merge the catalog, not the data</a></li><li><span class="num">20</span><a href="#ch-commit-graph-reachability">commit-graph: a derived index for reachability queries</a></li><li><span class="num">21</span><a href="#ch-gc-and-repack">gc, repack, and maintenance: reclaiming and reorganizing immutable storage</a></li><li><span class="num">22</span><a href="#ch-side-tables-commit-slab">Objects in memory: unique instances, side tables, and shared flag bits</a></li></ol><div class="toc-part">Part III. History and Change Semantics</div><ol><li><span class="num">23</span><a href="#ch-dag-and-merge">The commit DAG, merge bases, and ort merging</a></li><li><span class="num">24</span><a href="#ch-merge-and-conflict-resolution">Merge drivers, conflict classification, and rerere</a></li><li><span class="num">25</span><a href="#ch-ident-and-time-recording">Recording &quot;who, when&quot;: two identities, time plus zone, and refusing to guess</a></li><li><span class="num">26</span><a href="#ch-tags-as-release-records">Tags: giving a moment a name that no longer moves</a></li><li><span class="num">27</span><a href="#ch-notes-and-replace">notes and replace: attaching mutable metadata to immutable history</a></li><li><span class="num">28</span><a href="#ch-trailers-structured-metadata">trailer: structured metadata inside an immutable record</a></li><li><span class="num">29</span><a href="#ch-mailmap-identity-normalization">mailmap: normalizing identities without changing history</a></li><li><span class="num">30</span><a href="#ch-resumable-operations-sequencer">Interruptible, resumable multi-step operations: the sequencer&#x27;s on-disk state machine</a></li><li><span class="num">31</span><a href="#ch-submodules-composition">Submodules: composing repositories and pinning versions</a></li></ol><div class="toc-part">Part IV. Querying History and Tools</div><ol><li><span class="num">32</span><a href="#ch-revision-walk-and-pathspec">The history query engine: one traversal mechanism serving every command</a></li><li><span class="num">33</span><a href="#ch-rename-detection">Rename detection: not stored, inferred afterwards, with limits on the inference</a></li><li><span class="num">34</span><a href="#ch-patch-id-change-identity">Change identity: patch-id and range-diff</a></li><li><span class="num">35</span><a href="#ch-blame-line-attribution">blame: line-by-line attribution is computed, not stored</a></li><li><span class="num">36</span><a href="#ch-bisect-debugging-as-query">bisect: which change introduced the problem, as a binary search over history</a></li><li><span class="num">37</span><a href="#ch-undo-safety-net">The safety net: why almost everything in Git can be recovered</a></li></ol><div class="toc-part">Part V. Synchronization and Interoperability</div><ol><li><span class="num">38</span><a href="#ch-transport-protocol">Transport protocol: pkt-line, capability negotiation, and have/want</a></li><li><span class="num">39</span><a href="#ch-push-concurrency-control">Push concurrency control: compare-and-swap across the network</a></li><li><span class="num">40</span><a href="#ch-partial-clone-promisor">Partial clone: promisor and on-demand backfill</a></li><li><span class="num">41</span><a href="#ch-bundles-offline-transport">bundle and bundle-uri: turning synchronization into files that can be carried offline and put on a CDN</a></li><li><span class="num">42</span><a href="#ch-patch-interchange-format">Patches as an interchange format: making a change human-readable, mailable, and machine-replayable</a></li><li><span class="num">43</span><a href="#ch-archive-reproducible-export">Export: turning one version into a reproducible artifact without history</a></li><li><span class="num">44</span><a href="#ch-content-filters-streaming">Stored representation and working representation: conversion pipelines, long-running filter processes, and streaming large files</a></li><li><span class="num">45</span><a href="#ch-fast-import-interop">Moving history between systems: the fast-import / fast-export stream format</a></li><li><span class="num">46</span><a href="#ch-remote-helpers">remote helper: plug in any remote through a process protocol</a></li></ol><div class="toc-part">Part VI. Security and Trust</div><ol><li><span class="num">47</span><a href="#ch-repository-discovery-trust">&quot;Which repository am I in&quot; is also a trust decision</a></li><li><span class="num">48</span><a href="#ch-path-and-input-security">Untrusted input: pathnames, protocols, and strings that &quot;look like options&quot;</a></li><li><span class="num">49</span><a href="#ch-resource-limits-untrusted-input">Resource ceilings: syntactically valid input can still bring you down</a></li><li><span class="num">50</span><a href="#ch-signatures-and-trust">Signatures and trust: adding &quot;who wrote it&quot; to immutable records</a></li><li><span class="num">51</span><a href="#ch-credential-helpers">Credential helpers: hand the secret to an external process over a line protocol</a></li><li><span class="num">52</span><a href="#ch-ref-namespaces-multitenancy">Multitenancy: ref namespaces, hidden refs, and the security boundary of a shared object database</a></li></ol><div class="toc-part">Part VII. Scale and Performance</div><ol><li><span class="num">53</span><a href="#ch-sparse-checkout-and-cone">Materialize only part: sparse-checkout&#x27;s cone mode and the sparse index</a></li><li><span class="num">54</span><a href="#ch-fsmonitor-and-untracked-cache">Ask what changed instead of scanning everything: fsmonitor, the untracked cache, and racy git</a></li><li><span class="num">55</span><a href="#ch-worktrees-shared-repo">One repository, many working sessions: the shared and private boundary of worktrees</a></li><li><span class="num">56</span><a href="#ch-parallelism-model">Parallelism Model: Processes First, Threads Only in Hot Spots</a></li><li><span class="num">57</span><a href="#ch-background-maintenance-scheduling">Who Triggers Background Maintenance: Do It Opportunistically, Borrow the System Scheduler, Never Stay Resident</a></li><li><span class="num">58</span><a href="#ch-scalar-opinionated-defaults">scalar: Packaging the Best Practices for Large Repositories into One Tool</a></li></ol><div class="toc-part">Part VIII. Engineering Practice and Conventions</div><ol><li><span class="num">59</span><a href="#ch-plumbing-porcelain">Plumbing and Porcelain: Command Layering and the Library Boundary</a></li><li><span class="num">60</span><a href="#ch-batch-interfaces-for-machines">Batch Interfaces for Machines: One Process, a Stream of Commands, Explicit Transaction Verbs</a></li><li><span class="num">61</span><a href="#ch-config-system">The Configuration System: Layering, Conditional Includes, and Protected Configuration</a></li><li><span class="num">62</span><a href="#ch-attributes-per-path-policy">Declaring Policy per Path: The gitattributes Rule Stack</a></li><li><span class="num">63</span><a href="#ch-hooks">Hooks: Lifecycle Callbacks, Isolation, and the Trust Boundary</a></li><li><span class="num">64</span><a href="#ch-error-handling-conventions">Error-handling conventions: whose fault it is, who decides, what the exit code says</a></li><li><span class="num">65</span><a href="#ch-c-api-hygiene">Coding discipline: turning &quot;don&#x27;t write it that way&quot; into compile errors and CI checks</a></li><li><span class="num">66</span><a href="#ch-portability-compat-layer">Portability: fencing platform differences into one layer, and writing &quot;support&quot; as a reciprocal commitment</a></li><li><span class="num">67</span><a href="#ch-test-harness">The test system: reproducible sandboxes, a switch matrix, and checks on the tests themselves</a></li><li><span class="num">68</span><a href="#ch-observability-trace2">Observability: trace2&#x27;s event model, session lineage, and privacy boundary</a></li><li><span class="num">69</span><a href="#ch-diagnostics-supportability">Supportability: collecting diagnostic information without leaking content</a></li><li><span class="num">70</span><a href="#ch-evolution-and-deprecation">Evolution and deprecation: how a long-lived system changes defaults and retires old interfaces</a></li></ol><div class="toc-part">Part IX. Evolution</div><ol><li><span class="num">71</span><a href="#ch-evolution-overview">Evolution: how Git&#x27;s parts changed over twenty years</a></li><li><span class="num">72</span><a href="#ch-evolution-object-store">Evolution of the object model and object database</a></li><li><span class="num">73</span><a href="#ch-evolution-refs">Evolution of refs, reflog, and reftable</a></li><li><span class="num">74</span><a href="#ch-evolution-index-worktree">Evolution of the index, working tree, and sparse checkout</a></li><li><span class="num">75</span><a href="#ch-evolution-dag-merge">Evolution of the commit DAG, merge, and sequencer</a></li><li><span class="num">76</span><a href="#ch-evolution-pack-gc">Evolution of packfiles, delta, and garbage collection</a></li><li><span class="num">77</span><a href="#ch-evolution-derived-indexes">Evolution of derived indexes and reachability accelerators</a></li><li><span class="num">78</span><a href="#ch-evolution-transport-interop">Evolution of transport, protocol, bundles, and interop</a></li><li><span class="num">79</span><a href="#ch-evolution-layout-config">Evolution of repository layout, config, discovery, and attributes</a></li><li><span class="num">80</span><a href="#ch-evolution-history-query">Evolution of history query: walk, bisect, blame, rename, patch-id</a></li><li><span class="num">81</span><a href="#ch-evolution-history-records">Evolution of history records: identity, notes, replace, tags, trailers</a></li><li><span class="num">82</span><a href="#ch-evolution-hooks-extensions">Evolution of hooks, run-command, and credential helpers</a></li><li><span class="num">83</span><a href="#ch-evolution-security">Evolution of security and trust boundaries</a></li><li><span class="num">84</span><a href="#ch-evolution-practice">Evolution of engineering practice: portability, build, tests, tracing</a></li></ol><div class="toc-part">Epilogue and Appendix</div><ol><li><span class="num">85</span><a href="#ch-ledger-design-playbook">Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process</a></li><li><span class="num">86</span><a href="#ch-auditability-checklist">Auditable ledger checklist: what Git provides and what it lacks</a></li></ol><div class="toc-part">Appendix</div><ol><li><a href="#appendix-genes">Git Design Genes (60)</a></li></ol></section>
 <section class="part"><div class="part-title">Prologue and Reading Guide</div><div class="part-why">The skeleton and the reading path: six layers, six invariants, and which chapters to read first for the system you are designing.</div><ol><li>Chapter 1. An Architect&#x27;s Guide: Designing Ledgers and Versioned Systems Inspired by Git</li><li>Chapter 2. Design Question Navigator: I Want to Build X, Which Pages Should I Read</li></ol></section><section class="chapter" id="ch-git-inspired-architecture"><h1 data-run="Chapter 1. An Architect&#x27;s Guide: Designing Ledgers and Versioned Systems Inspired by Git"><span class="cn">Chapter 1</span>An Architect&#x27;s Guide: Designing Ledgers and Versioned Systems Inspired by Git</h1><div class="abstract">The six-layer architecture and six invariants extracted from the Git v2.56.1 source, plus a design review checklist, the prices Git paid afterward, and which parts to keep and which to change when mapping to ledgers, event sourcing, data versioning, and configuration systems.</div><p>Many systems are reinventing one part of Git: a ledger that needs auditable history, a configuration center that needs rollback-capable configuration, a data and model repository that needs reproducible experiments, a document tool that needs offline collaboration. What they really want to borrow is not the <code>git</code> command but a set of structural decisions that make "history is trustworthy, state is controllable, replication is cheap, and evolution is safe" hold at the same time. This chapter compresses the code evidence of the first eight chapters into one architecture diagram: six layers, six invariants, one review checklist, plus the decisions Git itself later paid a price for. Each layer has its own pattern chapter, written for people who will design such systems and for the agents who read the material on their behalf.</p>
 <h2>The problem it solves</h2>
 <p>Systems that need a "ledger" or "versioning" mostly face five requirements at once:</p>
@@ -563,6 +565,12 @@ been unified against <code>GLOSSARY.md</code>.</p>
 <td>Where do temporary data that must ride on a record during an algorithm run go?</td>
 <td>Keep the core structures minimal and put attached data in side tables indexed by object sequence number; shared flag bits have one registry (<a class="xref" href="#ch-side-tables-commit-slab">Objects in memory</a>, <a class="xref" href="#ch-revision-walk-and-pathspec">The history query engine</a>)</td>
 <td>Long-running or multithreaded services should put this state in an explicitly passed context</td>
+</tr>
+<tr>
+<td>60</td>
+<td>How do you replace a core algorithm or storage backend without a flag day?</td>
+<td>Bring the new implementation up behind the old interface, switch the default as a separate reversible step, keep the old path through a shadow period, then delete it; register the eventual break instead of surprising users (<a class="xref" href="#ch-evolution-dag-merge">Evolution of the commit DAG, merge, and sequencer</a>, <a class="xref" href="#ch-evolution-refs">Evolution of refs, reflog, and reftable</a>, <a class="xref" href="#ch-evolution-pack-gc">Evolution of packfiles, delta, and garbage collection</a>)</td>
+<td>Two implementations forever double the test surface; a flag-day switch makes every user a beta tester</td>
 </tr>
 </tbody>
 </table>
@@ -5783,7 +5791,1416 @@ cas_update(pointers, expected_old, new)      # see the pointer pattern
 <li><a class="xref" href="#ch-test-harness">The test system</a>: another use of the switch matrix in CI.</li>
 <li><a class="xref" href="#ch-notes-and-replace">notes and replace</a>: the concrete mechanism by which grafts were replaced by replace.</li>
 <li><a class="xref" href="#ch-repository-layout">Repository layout</a>: the change in bare-repository discovery policy.</li>
-</ul></section><section class="part"><div class="part-title">Epilogue and Appendix</div><div class="part-why">Bring the book back to the reader&#x27;s actions: the ledger design playbook as the epilogue and the audit checklist as the appendix.</div><ol><li>Chapter 71. Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process</li><li>Chapter 72. Auditable ledger checklist: what Git provides and what it lacks</li></ol></section><section class="chapter" id="ch-ledger-design-playbook"><h1 data-run="Chapter 71. Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process"><span class="cn">Chapter 71</span>Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process</h1><div class="abstract">Every page on this dossier ends with a section on using it for a ledger; this chapter rearranges those sections by the ledger&#x27;s own process: how a record takes shape, how it is ingested, where the current state lives, how to reconcile and sync, how to correct, how to close the books and publish, how to archive and organize, how to migrate from an old system and interoperate with external ones, and how to operate and troubleshoot; each step has three columns: practices that can be copied from Git as is, things that must change, and things Git does not provide that the ledger must add itself, with links to the chapters that expand them.</div><p>Git is a chain ledger that has been used for twenty years: records are immutable, named by content, and each record writes the hash of the previous one. But it was designed for source-code collaboration, and many of its choices do not suit financial transaction flows, operation logs, or compliance records. <a class="xref" href="#ch-git-inspired-architecture">An Architect&#x27;s Guide</a> summarizes the lessons by Git's layers, <a class="xref" href="#ch-design-question-index">Design Question Navigator</a> gives reading paths by target system, and <a class="xref" href="#ch-auditability-checklist">Auditable ledger checklist</a> starts from the auditor's questions; this chapter switches to <strong>the bookkeeper's and ledger designer's point of view</strong>, walking through the whole process of one record from creation to archiving. Each step has three columns: <strong>copy as is</strong> (Git's approach can be used directly), <strong>needs change</strong> (the idea works but the rules must be tightened), <strong>add yourself</strong> (Git does not provide it). It is an index; the evidence and cost of every conclusion live in the linked pages.</p>
+</ul></section><section class="part"><div class="part-title">Part IX. Evolution</div><div class="part-why">How Git&#x27;s own parts changed over twenty years: the timeline of each subsystem, the turning points with commit evidence, and the lessons about replacing a core design without a flag day.</div><ol><li>Chapter 71. Evolution: how Git&#x27;s parts changed over twenty years</li><li>Chapter 72. Evolution of the object model and object database</li><li>Chapter 73. Evolution of refs, reflog, and reftable</li><li>Chapter 74. Evolution of the index, working tree, and sparse checkout</li><li>Chapter 75. Evolution of the commit DAG, merge, and sequencer</li><li>Chapter 76. Evolution of packfiles, delta, and garbage collection</li><li>Chapter 77. Evolution of derived indexes and reachability accelerators</li><li>Chapter 78. Evolution of transport, protocol, bundles, and interop</li><li>Chapter 79. Evolution of repository layout, config, discovery, and attributes</li><li>Chapter 80. Evolution of history query: walk, bisect, blame, rename, patch-id</li><li>Chapter 81. Evolution of history records: identity, notes, replace, tags, trailers</li><li>Chapter 82. Evolution of hooks, run-command, and credential helpers</li><li>Chapter 83. Evolution of security and trust boundaries</li><li>Chapter 84. Evolution of engineering practice: portability, build, tests, tracing</li></ol></section><section class="chapter" id="ch-evolution-overview"><h1 data-run="Chapter 71. Evolution: how Git&#x27;s parts changed over twenty years"><span class="cn">Chapter 71</span>Evolution: how Git&#x27;s parts changed over twenty years</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-EVOL-001">GIT-EVOL-001</a> · <a class="gene-ref" href="#gene-GIT-EVOL-002">GIT-EVOL-002</a> · <a class="gene-ref" href="#gene-GIT-EVOL-003">GIT-EVOL-003</a> · <a class="gene-ref" href="#gene-GIT-EVOL-004">GIT-EVOL-004</a> · <a class="gene-ref" href="#gene-GIT-EVOL-005">GIT-EVOL-005</a> · <a class="gene-ref" href="#gene-GIT-ARCH-002">GIT-ARCH-002</a> · <a class="gene-ref" href="#gene-GIT-API-001">GIT-API-001</a></p><div class="abstract">The rest of this book reads one pinned snapshot; this chapter reads the 82,454 commits behind it. It divides Git into thirteen functional parts, gives each part a timeline of births, rewrites, format and protocol changes, performance turns, and retirements, and asks what the evolution teaches about replacing a core design without a flag day.</div><p>Every other chapter in this book reads the same snapshot: Git v2.56.1 at commit <code>03b4152</code>. That snapshot shows what Git does now; it does not show what Git tried, what it replaced, or how long a change took to become the default. Those answers are in the repository's own history. This chapter reads that history: 82,454 commits from 2005-04-07 to 2026-10-17, grouped into the thirteen functional parts the rest of the book already uses.</p>
+<p>The chapter has one overview page, this one, and one page per part. Each part page has the same shape: a short statement of the design problem, a timeline table with commit evidence, a few turning points grouped by the kind of state change, and a section on what the evolution teaches. The lessons are written to be reusable outside Git; the boundaries say when they are not.</p>
+<h2>The problem this part solves</h2>
+<p>A design decision is easier to trust when you can see its history. The current code tells you that <code>merge-ort</code> is the default merge strategy; the history tells you that it began as an empty implementation behind the old interface in 2020, became the default in 2021, and the old <code>merge-recursive</code> implementation was deleted in 2025. That sequence is a reusable pattern: build the replacement behind the interface, switch the default as a separate step, keep the old path through a shadow period, then remove it.</p>
+<p>The same question applies to every part of a long-lived system. When did the storage format change, and what compatibility layer paid for it? When did a performance feature arrive, and what validity protocol did it add? When was an old design retired, and what replaced it? A snapshot cannot answer these; a commit history can, if it is read with discipline.</p>
+<h2>Method and evidence</h2>
+<p>The analysis uses a full-history clone of <code>git/git</code> at the pinned commit, with blobs fetched lazily. The source tree used by the rest of the book is a shallow clone; this chapter deliberately uses a second, full clone so that "the first commit that introduced this" is a real boundary, not the edge of a shallow fetch.</p>
+<p>The thirteen parts are the dossier's subsystems, not source directories. A part is a set of paths that may span several directories and several historical file names. One commit can belong to more than one part; overlap affects counts, not conclusions.</p>
+<p>The quantitative pass counts commits, authors, and per-year activity for each part, plus file counts at selected release tags. The counts are a map of attention, not a measure of importance: the engineering-practice part has 35,640 commits because it includes the test suite and the portability layer, not because it is the most important design area.</p>
+<p>Turning points are chosen by state change, not by commit count. Six kinds qualify: a subsystem is born; a key refactor replaces an implementation behind the same interface; a format or protocol version changes; an old design is deleted; a performance turn changes the complexity or the stored representation; a feature is deprecated. Every turning point names a commit, its author date, and its subject. The hash is linked to <code>github.com/git/git/commit/&lt;hash&gt;</code>, and every hash in this chapter was checked to be an ancestor of the pinned commit.</p>
+<p>For the proposed software-PN scheme, the history layer treats a release as a chapter and a commit as a paragraph. This chapter preserves that compatibility by recording the full commit hash, the author date, and the author for every turning point; the display form is the short hash, and it expands mechanically to the full hash.</p>
+<h2>The thirteen parts at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Span</th>
+<th>Commits / authors</th>
+<th>Defining turn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="#ch-evolution-object-store">Evolution of the object model and object database</a></td>
+<td>2005–2026</td>
+<td>2,575 / 165</td>
+<td>Content-addressed core; SHA-256 designed in 2017, still a migration; object store split into <code>odb/</code> in 2025</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-refs">Evolution of refs, reflog, and reftable</a></td>
+<td>2005–2026</td>
+<td>2,878 / 152</td>
+<td>Loose refs → packed-refs (2006) → transactions (2014) → reftable backend (2024)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-index-worktree">Evolution of the index, working tree, and sparse checkout</a></td>
+<td>2005–2026</td>
+<td>4,100 / 253</td>
+<td>Index as staging area; sparse checkout (2009) → cone mode (2019) → sparse-index (2021)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-dag-merge">Evolution of the commit DAG, merge, and sequencer</a></td>
+<td>2005–2026</td>
+<td>5,112 / 298</td>
+<td><code>merge-recursive</code> in C (2006) → <code>merge-ort</code> (2020) → default (2021) → old code deleted (2025)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-pack-gc">Evolution of packfiles, delta, and garbage collection</a></td>
+<td>2005–2026</td>
+<td>2,858 / 171</td>
+<td>Delta and pack (2005); cruft packs (2022) and default (2023); geometric repacking (2026 default)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-derived-indexes">Evolution of derived indexes and reachability accelerators</a></td>
+<td>2013–2026</td>
+<td>1,482 / 69</td>
+<td>Bitmap (2013), commit-graph and MIDX (2018), bloom (2020), incremental MIDX (2024–2025)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-transport-interop">Evolution of transport, protocol, bundles, and interop</a></td>
+<td>2005–2026</td>
+<td>11,274 / 600</td>
+<td>Protocol v2 (2018, default 2020); partial clone (2017) and promisor remotes (2019)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-layout-config">Evolution of repository layout, config, discovery, and attributes</a></td>
+<td>2005–2026</td>
+<td>3,410 / 260</td>
+<td>Config and repository format (2005); conditional includes (2017); ownership and <code>safe.directory</code> (2022)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-history-query">Evolution of history query</a></td>
+<td>2005–2026</td>
+<td>4,107 / 289</td>
+<td>Revwalk libified (2006); blame (2006); bisect (2009); ref-filter (2015)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-history-records">Evolution of history records</a></td>
+<td>2005–2026</td>
+<td>1,681 / 157</td>
+<td>Tags and ident (2005); mailmap (2007), notes (2008), replace (2009), trailers (2014)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-hooks-extensions">Evolution of hooks, run-command, and credential helpers</a></td>
+<td>2005–2026</td>
+<td>783 / 113</td>
+<td>First hook (2005); credential API (2011); <code>git hook run</code> (2021); config-based hooks (2022)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-security">Evolution of security and trust boundaries</a></td>
+<td>2005–2026</td>
+<td>1,899 / 154</td>
+<td>SHA-1 collision response (2017); <code>safe.directory</code> (2022); CVE-driven hardening (2024–2025)</td>
+</tr>
+<tr>
+<td><a class="xref" href="#ch-evolution-practice">Evolution of engineering practice</a></td>
+<td>2005–2026</td>
+<td>35,640 / 1,481</td>
+<td>Test harness (2005); trace2 (2019); CMake (2020); Meson (2024); Rust (2025)</td>
+</tr>
+</tbody>
+</table>
+<h2>Cross-cutting phases</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Years</th>
+<th>What changed</th>
+<th>Representative evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bootstrap</td>
+<td>2005–2006</td>
+<td>Object store, index, refs, pack, receive/upload-pack, first tests</td>
+<td><a href="https://github.com/git/git/commit/e83c516331">git@e83c516331</a> 2005-04-07 Initial revision</td>
+</tr>
+<tr>
+<td>Plumbing stabilization</td>
+<td>2006–2010</td>
+<td>packed-refs, merge-recursive in C, fast-import, bundle, smart HTTP, attributes, notes and replace</td>
+<td><a href="https://github.com/git/git/commit/434cd0cd30">git@434cd0cd30</a> 2006-09-14 Enable the packed refs file format</td>
+</tr>
+<tr>
+<td>Caches and local scale</td>
+<td>2011–2015</td>
+<td>Credentials, sequencer, bitmaps, split index, ref transactions, untracked cache, worktrees</td>
+<td><a href="https://github.com/git/git/commit/fff42755e">git@fff42755e</a> 2013-12-21 pack-bitmap</td>
+</tr>
+<tr>
+<td>Protocol and derived data</td>
+<td>2016–2020</td>
+<td>Partial clone, protocol v2, commit-graph, MIDX, sparse checkout, reftable design, SHA-256 base</td>
+<td><a href="https://github.com/git/git/commit/ed10cb952">git@ed10cb952</a> 2018-03-15 protocol v2</td>
+</tr>
+<tr>
+<td>Rewrites and new backends</td>
+<td>2021–2026</td>
+<td>merge-ort default, sparse-index, reftable backend, cruft packs, incremental MIDX, <code>odb/</code> split, Meson and Rust</td>
+<td><a href="https://github.com/git/git/commit/57db2a094">git@57db2a094</a> 2024-02-07 reftable backend</td>
+</tr>
+</tbody>
+</table>
+<h2>What the whole timeline teaches</h2>
+<ul>
+<li><strong>Stable core, replaceable edges.</strong> Object identity, the commit DAG, and ref names stayed stable while storage, indexes, transports, and merge implementations were replaced around them.</li>
+<li><strong>Big changes are staged as opt-in, then default, then old-path deletion.</strong> merge-ort (2020 → 2021 → 2025), protocol v2 (2018 → 2020), reftable (2020 → 2024), cruft packs (2022 → 2023), and sparse-index (2021 onward) follow the same shape.</li>
+<li><strong>Every performance feature buys speed with a validity protocol.</strong> Split index, untracked cache, fsmonitor, sparse-index, commit-graph, and MIDX each answer "when is this cache stale?", and each answer is a new source of bugs.</li>
+<li><strong>Formats are contracts; add layers instead of rewriting them.</strong> Pack v2, index extensions, commit-graph chunks, and reftable extended the ecosystem without a flag-day break.</li>
+<li><strong>Security is a sequence of boundary discoveries.</strong> Repository ownership, hooks, credentials, bundle-URI, and path handling each became an explicit trust boundary after an incident.</li>
+<li><strong>The test harness and the portability layer are what make the rewrites possible.</strong> The least glamorous part has the most commits.</li>
+</ul>
+<h2>How to read a part page</h2>
+<p>Each part page is self-contained. If you are designing a system, start with the part whose problem you share, read its timeline once, then read "What the evolution teaches" and "Design lessons and boundaries". The timeline is evidence; the lessons are the transferable part. If you are reviewing a claim, follow the commit link and read the diff: the subject line is a pointer, not the proof.</p>
+<p>The pages cross-reference the mechanism chapters. For example, the refs evolution page points to <a class="xref" href="#ch-refs-and-index">Refs, HEAD, and the staging area</a> and <a class="xref" href="#ch-refs-reftable-transactions">reftable</a> for how the current design works; the evolution page explains when and why that design arrived.</p>
+<h2>Boundaries and counterexamples</h2>
+<ul>
+<li><strong>Commit counts are attention, not importance.</strong> The engineering-practice part is 43% of the history because tests and portability are touched by almost every change. Do not rank parts by commit count.</li>
+<li><strong>A first commit is not a motive.</strong> It proves when a mechanism entered the tree. The motive comes from a design document, a release note, or the diff; where none exists, the part page says so instead of inventing one.</li>
+<li><strong>A timeline is not a causal claim.</strong> Two mechanisms appearing in the same year does not mean one caused the other. The pages say "in the same period" when the evidence is only chronological.</li>
+<li><strong>This chapter is the exception to the book's shallow-clone boundary.</strong> The rest of the book cannot answer historical questions; this chapter can, because it uses a separate full clone. The evidence standard is the same: every commit hash is checked against the pinned endpoint.</li>
+<li><strong>The method has been validated on Git only.</strong> Git has a twenty-year history, stable releases, a mailing-list culture, and an unusually strong compatibility constraint. Whether the same turning-point criteria fit a shorter-lived or differently governed project is an open question; the method gene records this as pending validation on Redis.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-git-inspired-architecture">An Architect&#x27;s Guide</a> — the six-layer architecture and the review checklist; row 60 is the staged-replacement lesson from this chapter.</li>
+<li><a class="xref" href="#ch-evolution-and-deprecation">Evolution and deprecation</a> — the mechanism chapter for breaking changes, <code>WITH_BREAKING_CHANGES</code>, and <code>--i-still-use-this</code>.</li>
+<li><a class="xref" href="#ch-pattern-format-as-contract">Pattern: Format as Contract (Evolution, Layered Interfaces, and Trust Boundaries)</a> — why formats and protocols evolve compatibly.</li>
+<li><a class="xref" href="#ch-pattern-derived-indexes">Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)</a> — why the derived layer can be replaced without touching facts.</li>
+<li><a class="xref" href="#ch-design-question-index">Design Question Navigator</a> — where to start if you have a design question rather than a part in mind.</li>
+</ul></section><section class="chapter" id="ch-evolution-object-store"><h1 data-run="Chapter 72. Evolution of the object model and object database"><span class="cn">Chapter 72</span>Evolution of the object model and object database</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-DATA-001">GIT-DATA-001</a> · <a class="gene-ref" href="#gene-GIT-DATA-002">GIT-DATA-002</a> · <a class="gene-ref" href="#gene-GIT-EVOL-001">GIT-EVOL-001</a> · <a class="gene-ref" href="#gene-GIT-EVOL-004">GIT-EVOL-004</a> · <a class="gene-ref" href="#gene-GIT-ARCH-002">GIT-ARCH-002</a></p><div class="abstract">Git&#x27;s immutable content-addressed core was born with the first commit in 2005 and has never changed its identity rule; everything around it changed instead: alternates, packed objects, a runtime hash algorithm, the SHA-256 migration, and a late physical split into an odb/ subsystem. The evolution shows how to keep identity stable while storage and algorithms move.</div><p>The object store is Git's oldest part and its most stable contract. A blob, tree, commit, or tag is named by a hash of its type and content, and that name never changes once the object is written. Everything else in this part changed around that rule: where objects live, how they are packed, which hash computes the name, and which layer owns the lookup. The current code shows the endpoint; the history shows how many different storage arrangements the same identity rule survived.</p>
+<h2>The problem this part solves</h2>
+<p>A versioned system needs a name for a piece of content that every copy can compute independently and verify without trusting a server. Git's answer is content addressing: the name is the hash of the canonical bytes, so equal content has one name, different content has a different name, and a reader can recompute the name to detect corruption. The hard part is not the first version of that rule; it is keeping the rule while the storage layout, the hash algorithm, and the object sources change underneath it.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-04-07</td>
+<td><a href="https://github.com/git/git/commit/e83c516331">git@e83c516331</a></td>
+<td>Initial revision: blobs, trees, commits, tags, and the object database are the first data model.</td>
+</tr>
+<tr>
+<td>2005-04-18</td>
+<td><a href="https://github.com/git/git/commit/0fcfd160b">git@0fcfd160b</a></td>
+<td><code>read-cache.c</code> is split; <code>sha1_file.c</code> becomes the object-store file. The name tracks the hash, not the abstraction.</td>
+</tr>
+<tr>
+<td>2005-05-07</td>
+<td><a href="https://github.com/git/git/commit/ace1534d6">git@ace1534d6</a></td>
+<td><code>SHA1_FILE_DIRECTORIES</code>: multiple object databases (alternates), so "the object store" is a search path, not one directory.</td>
+</tr>
+<tr>
+<td>2005-06-27</td>
+<td><a href="https://github.com/git/git/commit/1f688557c0">git@1f688557c0</a></td>
+<td>Read objects from packs: loose and packed objects become two sources behind one read API.</td>
+</tr>
+<tr>
+<td>2017-09-27</td>
+<td><a href="https://github.com/git/git/commit/752414ae4">git@752414ae4</a></td>
+<td>Design doc for a hash-function transition; migration is planned as a decade-scale project, not a flag.</td>
+</tr>
+<tr>
+<td>2017-11-12</td>
+<td><a href="https://github.com/git/git/commit/f50e766b7b">git@f50e766b7b</a></td>
+<td><code>struct git_hash_algo</code>: the hash becomes a runtime object, not a compile-time assumption.</td>
+</tr>
+<tr>
+<td>2018-08-04</td>
+<td><a href="https://github.com/git/git/commit/0ed8d8da37">git@0ed8d8da37</a></td>
+<td>SHA-256 is picked as the new hash.</td>
+</tr>
+<tr>
+<td>2018-11-14</td>
+<td><a href="https://github.com/git/git/commit/13eeedb5d">git@13eeedb5d</a></td>
+<td>Base SHA-256 implementation lands; dual-hash code paths begin.</td>
+</tr>
+<tr>
+<td>2020-12-31</td>
+<td><a href="https://github.com/git/git/commit/e5afd4449">git@e5afd4449</a></td>
+<td><code>sha1-file.c</code> becomes <code>object-file.c</code>: the file name finally stops naming the hash.</td>
+</tr>
+<tr>
+<td>2025-11-23</td>
+<td><a href="https://github.com/git/git/commit/1599b68d5">git@1599b68d5</a></td>
+<td>Streaming moves into an <code>odb/</code> subsystem: object sources become an explicit layer.</td>
+</tr>
+<tr>
+<td>2026-01-09</td>
+<td><a href="https://github.com/git/git/commit/84f0e60b2">git@84f0e60b2</a></td>
+<td>The packfile store moves under the object source; packs are one source among several.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>The core arrives whole (2005)</h3>
+<p>The initial revision already contains the four object types and the content-addressed identity rule. Two weeks later the storage code is split out of <code>read-cache.c</code> into <code>sha1_file.c</code>, and the name of the file is tied to the hash. Within two months, alternates (<code>SHA1_FILE_DIRECTORIES</code>) and packed objects arrive. The important point is the order: identity first, then multiple storage sources. The object store is a search path over sources from very early, even though the interface looks like a single database.</p>
+<h3>Alternates make "one store" false (2005)</h3>
+<p><code>SHA1_FILE_DIRECTORIES</code> lets a repository read objects from another directory. From that commit onward, an object lookup is a search across a list of object databases, not a read of one directory. The later <code>odb/</code> split (2025–2026) is the explicit form of a distinction that was implicit for twenty years. The cost is that every operation which assumes "the object is here" has to be audited: fsck, repack, pruning, and connectivity checks all need to understand multiple sources.</p>
+<h3>The hash becomes a runtime object (2017–2018)</h3>
+<p>The hash transition design doc (2017) does not add SHA-256; it adds a plan. The runtime <code>struct git_hash_algo</code> (2017) makes the algorithm a value that can be passed and compared, instead of a compile-time type. The base SHA-256 implementation (2018) follows. This sequence is the reusable move: first make the algorithm an explicit parameter, then add a second algorithm, then migrate repositories one at a time. The migration is still not a free switch: repositories do not interoperate across hashes, and the transition remains an opt-in repository format.</p>
+<h3>The abstraction catches up with the name (2020–2026)</h3>
+<p><code>sha1-file.c</code> was renamed to <code>object-file.c</code> in 2020, fifteen years after packed objects made the name inaccurate. The rename is not a functional change; it is a signal that the file is about objects, not about SHA-1. Five years later, the object store is split into <code>odb/</code>, and the packfile store moves under it. The naming lag is a useful warning: a file name can outlive the assumption it encodes, and the eventual rename is usually a cleanup, not a design event.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Identity is the stable contract; storage is replaceable.</strong> Loose objects, packs, alternates, and the <code>odb/</code> layer changed without changing an object name.</li>
+<li><strong>Multiple sources need one read API.</strong> Alternates forced the object store to be a search path in 2005; <code>odb/</code> is the late, explicit version of the same idea.</li>
+<li><strong>A hash migration is a compatibility program, not a feature.</strong> It needs a design doc, a runtime algorithm object, a base implementation, and a repository format extension, and it still does not make repositories interoperable across hashes.</li>
+<li><strong>Names lag abstractions.</strong> Renaming <code>sha1_file.c</code> took fifteen years; expect the same lag in any long-lived codebase, and treat the rename as a cleanup rather than a milestone.</li>
+<li><strong>The physical layout follows the conceptual layer, not the other way around.</strong> The <code>odb/</code> split came after the object-source abstraction was already real in the code.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Put the algorithm identifier in the format from day one.</strong> If the object format does not say which hash produced the name, a later migration has to infer it from repository metadata and cannot be staged per repository.</li>
+<li><strong>Make the storage source list explicit before you need alternates or packs.</strong> A single-directory assumption is cheap now and expensive to remove later.</li>
+<li><strong>Do not make the object format pluggable unless every reader, writer, wire capability, and on-disk format can carry the algorithm.</strong> Git's transition took years and still does not give cross-hash interoperability.</li>
+<li><strong>When not to copy the full migration:</strong> a young system with one hash and one storage backend should keep one hash and one backend. The cost of a dual-hash code path is only justified when the installed base cannot be rewritten.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-object-model">Object Model and Object Database</a> — the current design: four object types and the content-addressed name.</li>
+<li><a class="xref" href="#ch-hash-function-transition">Replacing the identity algorithm</a> — the mechanism chapter for SHA-1 to SHA-256.</li>
+<li><a class="xref" href="#ch-pattern-content-addressed-store">Pattern: Content-Addressed Immutable Storage</a> — the reusable pattern.</li>
+<li><a class="xref" href="#ch-repository-layout">Repository layout</a> — where loose objects, packs, and alternates live.</li>
+<li><a class="xref" href="#ch-evolution-refs">Evolution of refs, reflog, and reftable</a> — the mutable pointer layer that sits on top of this immutable store.</li>
+</ul></section><section class="chapter" id="ch-evolution-refs"><h1 data-run="Chapter 73. Evolution of refs, reflog, and reftable"><span class="cn">Chapter 73</span>Evolution of refs, reflog, and reftable</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-ARCH-001">GIT-ARCH-001</a> · <a class="gene-ref" href="#gene-GIT-CONC-001">GIT-CONC-001</a> · <a class="gene-ref" href="#gene-GIT-CONC-003">GIT-CONC-003</a> · <a class="gene-ref" href="#gene-GIT-CONC-004">GIT-CONC-004</a> · <a class="gene-ref" href="#gene-GIT-STOR-001">GIT-STOR-001</a> · <a class="gene-ref" href="#gene-GIT-EVOL-002">GIT-EVOL-002</a> · <a class="gene-ref" href="#gene-GIT-EVOL-005">GIT-EVOL-005</a></p><div class="abstract">Refs began as loose files, gained a packed format in 2006, atomic transactions in 2014, and a pluggable files backend in 2015; reftable was designed in 2020 and shipped as an optional backend in 2024. The evolution shows how to separate a namespace and transaction API from the storage backend that implements it, and how long a storage-format change takes.</div><p>Refs are the mutable layer of Git: names such as <code>refs/heads/main</code> or <code>HEAD</code> point to immutable object IDs, and moving a ref is how history advances. The current design has a namespace API, a transaction API, and two storage backends (files and reftable). The history explains why the backend boundary exists and why reftable took four years from design document to usable backend.</p>
+<h2>The problem this part solves</h2>
+<p>A versioned system needs a small number of mutable names that can be read quickly, updated atomically, and shared between processes. The names must support symbolic indirection (<code>HEAD</code>), per-worktree values, and a log of past values (the reflog). The storage must handle repositories with millions of refs without making every update rewrite the world. The design problem is to keep the namespace and transaction semantics stable while the storage format changes underneath.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-06-06</td>
+<td><a href="https://github.com/git/git/commit/95fc75129">git@95fc75129</a></td>
+<td>Refs become an API: names point to object IDs.</td>
+</tr>
+<tr>
+<td>2005-09-25</td>
+<td><a href="https://github.com/git/git/commit/ca8db1424">git@ca8db1424</a></td>
+<td>Symbolic refs: a ref can point to another ref, enabling <code>HEAD</code>.</td>
+</tr>
+<tr>
+<td>2006-09-14</td>
+<td><a href="https://github.com/git/git/commit/434cd0cd30">git@434cd0cd30</a></td>
+<td>Packed-refs file format: many refs in one file, trading write cost for read speed.</td>
+</tr>
+<tr>
+<td>2006-11-19</td>
+<td><a href="https://github.com/git/git/commit/cf0adba78">git@cf0adba78</a></td>
+<td>Peeled refs stored in packed-refs: annotated tags no longer need an object lookup per read.</td>
+</tr>
+<tr>
+<td>2014-07-21</td>
+<td><a href="https://github.com/git/git/commit/19a249ba8">git@19a249ba8</a></td>
+<td>Ref transactions merged: multi-ref updates become atomic and lockable.</td>
+</tr>
+<tr>
+<td>2015-08-31</td>
+<td><a href="https://github.com/git/git/commit/ce414b33e">git@ce414b33e</a></td>
+<td>Per-worktree refs (<code>refs/bisect/*</code>), the first crack in "one ref namespace per repository".</td>
+</tr>
+<tr>
+<td>2015-11-09</td>
+<td><a href="https://github.com/git/git/commit/7bd9bcf37">git@7bd9bcf37</a></td>
+<td>Filesystem ref code splits into its own file; a backend boundary appears.</td>
+</tr>
+<tr>
+<td>2016-04-07</td>
+<td><a href="https://github.com/git/git/commit/7048653a7">git@7048653a7</a></td>
+<td><code>files-backend</code> breaks out ref reading: the ref API and its storage backend are now separable.</td>
+</tr>
+<tr>
+<td>2020-05-20</td>
+<td><a href="https://github.com/git/git/commit/35e6c4740">git@35e6c4740</a></td>
+<td>Reftable file-format design doc.</td>
+</tr>
+<tr>
+<td>2020-07-30</td>
+<td><a href="https://github.com/git/git/commit/3161cc6e6">git@3161cc6e6</a></td>
+<td>Reftable library merged into master, still without a ref backend.</td>
+</tr>
+<tr>
+<td>2024-02-07</td>
+<td><a href="https://github.com/git/git/commit/57db2a094">git@57db2a094</a></td>
+<td><code>refs: introduce reftable backend</code>; <code>--ref-format=reftable</code> becomes usable.</td>
+</tr>
+<tr>
+<td>2024-03-25</td>
+<td><a href="https://github.com/git/git/commit/6dcffc68f">git@6dcffc68f</a></td>
+<td><code>pack-refs --auto</code>: the backend gets a maintenance hook.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Loose files and symbolic indirection (2005)</h3>
+<p>The first refs API is a set of files under <code>.git/refs</code>, plus <code>HEAD</code> as a symbolic ref. The design is simple and human-inspectable: each ref is a file whose content is an object ID, and a symbolic ref is a file whose content is <code>ref: &lt;other-ref&gt;</code>. This is enough for small repositories and remains the default backend. The cost appears at scale: reading all refs means walking a directory tree, and updating one ref means creating a lock file and renaming.</p>
+<h3>Packed refs trade write cost for read speed (2006)</h3>
+<p>The packed-refs file puts many refs in one sorted file and stores peeled values for annotated tags. A read of one ref can now consult a single file; a bulk ref advertisement does not walk thousands of directories. The cost is update amplification: changing one ref may require rewriting the packed file or creating a loose override, and the two representations must be reconciled. The packed format is the first clear example in Git of a derived, compact representation layered over a simpler mutable one.</p>
+<h3>Transactions and per-worktree refs (2014–2015)</h3>
+<p>Ref transactions make a set of ref updates atomic: either all succeed or none do, and the transaction fires prepare/commit/abort hooks. This is the API that <code>git push --atomic</code> and multi-ref updates need. Per-worktree refs then split the namespace: <code>refs/bisect/*</code> and similar refs belong to one working tree, while most refs are shared. The split is a namespace problem, not a storage problem, and it complicates both backends.</p>
+<h3>The backend boundary (2015–2016)</h3>
+<p>Splitting the filesystem code into <code>refs/files-backend.c</code> is the structural prerequisite for reftable. The ref API now has a storage-independent layer, and a second backend can be written without changing every caller. The boundary took a year of refactoring and was not a user-visible feature, which is exactly why it is easy to miss in a timeline.</p>
+<h3>Reftable: design, library, backend (2020–2024)</h3>
+<p>The reftable design document (2020) describes an immutable table stack with compaction and a log-structured update model, motivated by repositories with hundreds of thousands of refs. The library is merged in 2020, but the ref backend does not arrive until 2024. The four-year gap is the cost of a storage-format change: the format, the library, the integration, the tests, and the migration path all have to be ready before users can opt in. The backend is selected by a repository extension, so old repositories keep the files backend.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Separate the namespace and transaction layer from the storage backend.</strong> Git could add reftable only after <code>files-backend</code> made the boundary real.</li>
+<li><strong>Storage-format changes need a long runway.</strong> Reftable's format document is 2020; the backend is 2024; adoption is still opt-in.</li>
+<li><strong>Packed storage is a read/write trade.</strong> It optimizes reads and bulk operations at the cost of update amplification; reftable is the next step in that trade, not a free improvement.</li>
+<li><strong>Some refs are per-worktree.</strong> Once multiple working trees exist, "the ref namespace" is no longer one namespace; the design must say which refs are shared and which are private.</li>
+<li><strong>A backend boundary is invisible until you need it.</strong> The 2015–2016 refactor looks like cleanup in the history, but it is what made the 2024 backend possible.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Give the storage format its own version and opt-in.</strong> A repository should choose its ref backend explicitly, not be migrated by the binary alone.</li>
+<li><strong>Keep the transaction API independent of the backend.</strong> Atomic multi-ref updates, hooks, and compare-and-swap semantics should not be reimplemented per backend.</li>
+<li><strong>Do not adopt reftable for a small repository.</strong> The files backend is simpler, inspectable, and remains the default; reftable pays off at a scale most repositories never reach.</li>
+<li><strong>Do not change the ref storage format without a migration and fallback path.</strong> A repository that cannot be read by the previous version is a compatibility break, and refs are too central to break casually.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-refs-and-index">Refs, HEAD, and the staging area</a> — the current ref namespace, <code>HEAD</code>, and the index.</li>
+<li><a class="xref" href="#ch-refs-reftable-transactions">reftable</a> — how the reftable backend implements transactions.</li>
+<li><a class="xref" href="#ch-repository-layout">Repository layout</a> — where refs live on disk.</li>
+<li><a class="xref" href="#ch-lockfile-discipline">Lockfile discipline</a> — the atomic-update protocol used by the files backend.</li>
+<li><a class="xref" href="#ch-evolution-object-store">Evolution of the object model and object database</a> — the immutable layer that refs point into.</li>
+</ul></section><section class="chapter" id="ch-evolution-index-worktree"><h1 data-run="Chapter 74. Evolution of the index, working tree, and sparse checkout"><span class="cn">Chapter 74</span>Evolution of the index, working tree, and sparse checkout</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-DATA-006">GIT-DATA-006</a> · <a class="gene-ref" href="#gene-GIT-DATA-007">GIT-DATA-007</a> · <a class="gene-ref" href="#gene-GIT-PERF-001">GIT-PERF-001</a> · <a class="gene-ref" href="#gene-GIT-PERF-002">GIT-PERF-002</a> · <a class="gene-ref" href="#gene-GIT-CONC-003">GIT-CONC-003</a> · <a class="gene-ref" href="#gene-GIT-DATA-003">GIT-DATA-003</a></p><div class="abstract">The index began as the staging area in 2005 and accumulated caches: split index, untracked cache, fsmonitor, and sparse-index. Sparse checkout moved from a general pattern file to a builtin, then to cone mode, then to a sparse index; non-cone mode was deprecated. The evolution is a case study in performance features that each add a validity protocol.</div><p>The index is the buffer between the immutable object store and the mutable working tree. It records what is staged, what is checked out, and what is unchanged, so that <code>status</code>, <code>diff</code>, <code>commit</code>, and <code>checkout</code> do not have to rescan everything. Over twenty years the index stayed a staging area, but the caches around it multiplied. The working tree also multiplied: <code>git worktree</code> turned one repository into many checkouts. The history of this part is mostly the history of cache validity.</p>
+<h2>The problem this part solves</h2>
+<p>A versioned system needs a fast answer to "what changed?" without reading every file and every object. It also needs to materialize only part of the tree when the repository is huge. Both goals are cache problems: the system stores a summary and then has to decide when the summary is stale. The design problem is to add caches without letting a stale cache produce a wrong answer.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-04-07</td>
+<td><a href="https://github.com/git/git/commit/e83c516331">git@e83c516331</a></td>
+<td>The index is born with the initial revision: a staging area between worktree and objects.</td>
+</tr>
+<tr>
+<td>2009-08-20</td>
+<td><a href="https://github.com/git/git/commit/9e1afb167">git@9e1afb167</a></td>
+<td>Sparse checkout: a pattern file can limit the materialized worktree.</td>
+</tr>
+<tr>
+<td>2014-06-13</td>
+<td><a href="https://github.com/git/git/commit/5fc2fc8fa">git@5fc2fc8fa</a></td>
+<td>Split-index mode: share unchanged index entries across writes.</td>
+</tr>
+<tr>
+<td>2015-03-08</td>
+<td><a href="https://github.com/git/git/commit/0dcb8d7fe">git@0dcb8d7fe</a></td>
+<td>Untracked cache: remember directory and <code>.gitignore</code> state to speed up status.</td>
+</tr>
+<tr>
+<td>2015-07-06</td>
+<td><a href="https://github.com/git/git/commit/fc56361f5">git@fc56361f5</a></td>
+<td><code>git worktree add</code>: one repository, many working trees.</td>
+</tr>
+<tr>
+<td>2017-09-22</td>
+<td><a href="https://github.com/git/git/commit/883e248b8">git@883e248b8</a></td>
+<td>fsmonitor: ask the filesystem which paths changed instead of scanning all of them.</td>
+</tr>
+<tr>
+<td>2019-11-21</td>
+<td><a href="https://github.com/git/git/commit/94c0956b6">git@94c0956b6</a></td>
+<td>Sparse checkout becomes a builtin with <code>list/init/set</code>.</td>
+</tr>
+<tr>
+<td>2019-11-21</td>
+<td><a href="https://github.com/git/git/commit/879321eb0">git@879321eb0</a></td>
+<td>Cone mode: restrict sparse patterns to directory cones, making the common case cheap.</td>
+</tr>
+<tr>
+<td>2021-03-30</td>
+<td><a href="https://github.com/git/git/commit/3964fc2aa">git@3964fc2aa</a></td>
+<td>Sparse-index: the index itself can omit out-of-cone directories.</td>
+</tr>
+<tr>
+<td>2022-04-22</td>
+<td><a href="https://github.com/git/git/commit/a8defed07c">git@a8defed07c</a></td>
+<td>Non-cone mode is marked deprecated; the general mechanism gives way to the tractable subset.</td>
+</tr>
+<tr>
+<td>2026-04-15</td>
+<td><a href="https://github.com/git/git/commit/ce48de8b2">git@ce48de8b2</a></td>
+<td>A native Linux fsmonitor listener; platform coverage catches up years later.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>The staging area and the first sparse checkout (2005–2009)</h3>
+<p>The index starts as a list of entries with path, mode, object ID, and stat data. It is both a staging area and a cache: the stat data lets <code>status</code> avoid reading file contents. Sparse checkout arrives in 2009 as a pattern file in <code>.git/info/sparse-checkout</code>; it limits which paths are materialized but does not change the index representation. The first version is general and slow: arbitrary patterns require walking the whole tree and evaluating each path.</p>
+<h3>Caches for status and index writes (2014–2017)</h3>
+<p>Three caches arrive in this period. Split-index shares unchanged entries between index writes, reducing the cost of writing a large index. The untracked cache remembers directory and <code>.gitignore</code> state so that <code>status</code> does not rescan every directory. fsmonitor asks an external filesystem monitor which paths changed, so <code>status</code> can skip even the stat calls. Each cache has a validity protocol: a generation number, a token, or a set of invalidation rules. Each protocol is a new source of subtle bugs.</p>
+<h3>Worktrees split the private state (2015)</h3>
+<p><code>git worktree add</code> creates a second working tree that shares the object store and most refs but has its own index, <code>HEAD</code>, and per-worktree refs. The design has an explicit shared/private table; the private state lives under <code>.git/worktrees/&lt;name&gt;/</code>. This is a namespace and ownership change, not just a checkout feature: every command that assumed one index or one <code>HEAD</code> has to learn about the table.</p>
+<h3>Sparse checkout becomes a product (2019)</h3>
+<p>The 2009 mechanism becomes a builtin with <code>list</code>, <code>init</code>, and <code>set</code>. Cone mode restricts the patterns to directory prefixes, which makes the common case cheap and the implementation tractable. The general non-cone mode is marked deprecated in 2022. The sequence is a reusable product move: take a general mechanism, find the subset that covers most users, optimize that subset, and deprecate the general path rather than pretending both are equally supported.</p>
+<h3>Sparse-index changes the representation (2021)</h3>
+<p>Sparse-index lets the index itself omit entire directories outside the cone, instead of listing every file and marking it skip-worktree. This is a representation change, not just a faster algorithm: every consumer of the index must handle a directory entry that stands for a missing subtree. Checkout, <code>ls-files</code>, <code>rm</code>, and <code>diff</code> all needed changes, and the feature arrived with a guard that keeps a full index until the caller opts in.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Every performance feature adds a validity protocol.</strong> Split index, untracked cache, fsmonitor, and sparse-index each answer "when is this cache stale?", and each answer is a new source of bugs.</li>
+<li><strong>General mechanism first, tractable subset second.</strong> Sparse checkout's arbitrary patterns were too hard to optimize; cone mode made the common case fast, and non-cone was deprecated.</li>
+<li><strong>Index format extensions are additive.</strong> The base index format stays readable; new capabilities arrive as extensions and optional files.</li>
+<li><strong>Multi-worktree changes ownership.</strong> After 2015, "the index" and "the worktree" are per-worktree, while objects and most refs are shared.</li>
+<li><strong>A representation change is larger than an algorithm change.</strong> Sparse-index touched every index consumer; it is not a drop-in optimization.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Write the invalidation rule before the cache.</strong> A cache without a stated validity condition is a correctness bug waiting for a filesystem that behaves differently.</li>
+<li><strong>Make caches optional and detectable.</strong> A missing or untrusted cache should fall back to a full scan, not produce a wrong answer.</li>
+<li><strong>Constrain the general case to make the common case fast.</strong> Cone mode is a deliberate restriction; a system that refuses to restrict its pattern language pays for it in every operation.</li>
+<li><strong>When not to copy sparse-index:</strong> a repository that fits in memory and checks out quickly does not need a sparse index; the extra representation is a maintenance cost.</li>
+<li><strong>When not to trust fsmonitor:</strong> network filesystems and containers may not deliver change events; the monitor must be validated and bypassed.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-index-and-worktree">Index extensions, safe checkout, and multiple worktrees</a> — the current index format, checkout safety, and worktrees.</li>
+<li><a class="xref" href="#ch-sparse-checkout-and-cone">Materialize only part</a> — the cone mode and sparse-index mechanisms.</li>
+<li><a class="xref" href="#ch-fsmonitor-and-untracked-cache">Ask what changed instead of scanning everything</a> — the change-detection caches.</li>
+<li><a class="xref" href="#ch-worktrees-shared-repo">One repository, many working sessions</a> — the shared/private boundary.</li>
+<li><a class="xref" href="#ch-evolution-pack-gc">Evolution of packfiles, delta, and garbage collection</a> — the other large cache family, on the storage side.</li>
+</ul></section><section class="chapter" id="ch-evolution-dag-merge"><h1 data-run="Chapter 75. Evolution of the commit DAG, merge, and sequencer"><span class="cn">Chapter 75</span>Evolution of the commit DAG, merge, and sequencer</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-VER-001">GIT-VER-001</a> · <a class="gene-ref" href="#gene-GIT-VER-002">GIT-VER-002</a> · <a class="gene-ref" href="#gene-GIT-TXN-001">GIT-TXN-001</a> · <a class="gene-ref" href="#gene-GIT-QRY-005">GIT-QRY-005</a> · <a class="gene-ref" href="#gene-GIT-EVOL-005">GIT-EVOL-005</a></p><div class="abstract">The commit DAG has been Git&#x27;s history model since 2005. The merge implementation changed three times: recursive merge in C (2006), merge-ort (2020), ort as default (2021), and the deletion of merge-recursive (2025). The sequencer unified revert, cherry-pick, and rebase. The evolution is the clearest example of staged replacement: new implementation behind the old interface, separate default switch, shadow period, then deletion.</div><p>The commit DAG is the one part of Git that has never been replaced. Commits point to parents, merges have multiple parents, and history is a directed acyclic graph. What changed is how a merge is computed and how multi-step history operations are sequenced. The merge implementation went through three generations in twenty years, and the last transition is the book's best example of a staged rewrite.</p>
+<h2>The problem this part solves</h2>
+<p>A versioned system needs to combine divergent histories. The combination must be deterministic enough to reproduce, conservative enough to leave conflicts for a human, and fast enough for large trees. It also needs to continue a multi-step operation (revert, cherry-pick, rebase) across interruptions. The design problem is to replace the merge algorithm without changing the history model or breaking the commands that depend on it.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-04-18</td>
+<td><a href="https://github.com/git/git/commit/175785e5f">git@175785e5f</a></td>
+<td>Commit parsing; the DAG is the history model from the start.</td>
+</tr>
+<tr>
+<td>2006-07-08</td>
+<td><a href="https://github.com/git/git/commit/6d297f813">git@6d297f813</a></td>
+<td><code>merge-recursive</code> in C: the recursive merge strategy replaces the shell/script era.</td>
+</tr>
+<tr>
+<td>2008-02-07</td>
+<td><a href="https://github.com/git/git/commit/e1b3a2cad">git@e1b3a2cad</a></td>
+<td>Merge-recursive becomes a builtin, removing the fork/exec boundary.</td>
+</tr>
+<tr>
+<td>2012-01-11</td>
+<td><a href="https://github.com/git/git/commit/043a4492b3">git@043a4492b3</a></td>
+<td>The sequencer is factored out of <code>revert</code>: one state machine for revert, cherry-pick, and later rebase.</td>
+</tr>
+<tr>
+<td>2020-10-27</td>
+<td><a href="https://github.com/git/git/commit/17e5574b0">git@17e5574b0</a></td>
+<td><code>merge-ort</code> barebones API: a new strategy starts behind the old interface, with an empty implementation.</td>
+</tr>
+<tr>
+<td>2021-08-04</td>
+<td><a href="https://github.com/git/git/commit/6a5fb96672">git@6a5fb96672</a></td>
+<td>Default merge backend switches from <code>recursive</code> to <code>ort</code>.</td>
+</tr>
+<tr>
+<td>2021-08-30</td>
+<td><a href="https://github.com/git/git/commit/8778fa8b4f">git@8778fa8b4f</a></td>
+<td>Merge of <code>en/ort-becomes-the-default</code>: the switch is a topic, reviewable and revertible.</td>
+</tr>
+<tr>
+<td>2025-04-08</td>
+<td><a href="https://github.com/git/git/commit/75cd9ae05f">git@75cd9ae05f</a></td>
+<td>Recursive merges in merge/sequencer switch over to ort.</td>
+</tr>
+<tr>
+<td>2025-04-08</td>
+<td><a href="https://github.com/git/git/commit/ad45b327c0">git@ad45b327c0</a></td>
+<td><code>merge-recursive.[ch]</code> deleted (4,080 lines removed); the old design is retired, not kept as a fallback.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Recursive merge in C (2006–2008)</h3>
+<p>The first merge strategies were scripts or external programs. <code>merge-recursive</code> in C (2006) moved the recursive strategy into the main binary, and the builtin conversion (2008) removed the fork/exec boundary. The recursive strategy handles multiple merge bases by recursively merging them first; it is the behavior most users associate with <code>git merge</code>. The cost is complexity: the implementation is thousands of lines and has many conflict cases.</p>
+<h3>The sequencer (2012)</h3>
+<p>The sequencer factors the state machine out of <code>revert</code>. It records the operation, the current step, and the original head in <code>.git/sequencer/</code>, so an interrupted revert or cherry-pick can continue or abort. Rebase later reuses the same machinery. This is a reusable design: a multi-step operation that can be interrupted writes its plan and progress to disk, and checks the scene before abandoning.</p>
+<h3>merge-ort: a new implementation behind the old interface (2020)</h3>
+<p><code>merge-ort</code> begins as an empty implementation of the existing merge API. The point is not that it is empty; the point is that it is callable through the same interface, so the existing tests and callers can exercise it while it grows. This is the first stage of a staged replacement: bring the new implementation up behind the old contract, and compare it against the old behavior.</p>
+<h3>The default switch as its own step (2021)</h3>
+<p>The switch from <code>recursive</code> to <code>ort</code> is a separate topic (<code>en/ort-becomes-the-default</code>), not a side effect of the rewrite. A user or script that names <code>recursive</code> explicitly still gets the old behavior; only the default changes. The switch can be reverted independently if a regression appears. This separation is what makes the transition reviewable.</p>
+<h3>Shadow period and deletion (2021–2025)</h3>
+<p>The old <code>merge-recursive</code> implementation survives for four years after the default switch. During that period, both implementations are tested and bugs can be compared. In 2025 the remaining internal callers switch to ort, and <code>merge-recursive.[ch]</code> is deleted in one commit that removes 4,080 lines. The deletion is the final stage: keeping the old path forever would double the test surface and let the old path drift.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Rewrite behind the same interface.</strong> <code>merge-ort</code> began as an empty implementation of the existing merge API, so it could be tested against the old strategy before it was trusted.</li>
+<li><strong>Default switches are separate, reversible events.</strong> The 2021 switch is its own topic, not a side effect of the rewrite.</li>
+<li><strong>Delete the old path after a shadow period.</strong> The old strategy survived four years after the default switch, then was removed in one commit.</li>
+<li><strong>A state machine shared by many commands is a leverage point.</strong> The sequencer let revert, cherry-pick, and rebase share conflict and continuation semantics.</li>
+<li><strong>A history model can be stable while its algorithms change.</strong> The DAG did not change; the merge implementation changed three times.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>A correctness-critical rewrite needs a differential test suite and a long shadow period.</strong> Switching the default on day one would have made every merge a beta test.</li>
+<li><strong>Keeping the old implementation forever is not safety.</strong> It is an untested fallback that drifts; once the new path is trusted, delete the old one.</li>
+<li><strong>Separate the operation state machine from the operation.</strong> The sequencer's plan/progress format is reusable across revert, cherry-pick, and rebase.</li>
+<li><strong>When not to stage a replacement:</strong> a small, self-contained algorithm with one caller does not need a years-long shadow period; one differential test and a switch are enough.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-dag-and-merge">The commit DAG, merge bases, and ort merging</a> — the current DAG, merge base, and ort.</li>
+<li><a class="xref" href="#ch-merge-and-conflict-resolution">Merge drivers, conflict classification, and rerere</a> — merge drivers, conflict classes, and rerere.</li>
+<li><a class="xref" href="#ch-resumable-operations-sequencer">Interruptible, resumable multi-step operations</a> — the sequencer's on-disk state machine.</li>
+<li><a class="xref" href="#ch-pattern-causal-history-dag">Pattern: Causal History DAG and Compute-Then-Apply Merging</a> — the reusable DAG pattern.</li>
+<li><a class="xref" href="#ch-evolution-refs">Evolution of refs, reflog, and reftable</a> — the other part with a staged backend replacement.</li>
+</ul></section><section class="chapter" id="ch-evolution-pack-gc"><h1 data-run="Chapter 76. Evolution of packfiles, delta, and garbage collection"><span class="cn">Chapter 76</span>Evolution of packfiles, delta, and garbage collection</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-STOR-001">GIT-STOR-001</a> · <a class="gene-ref" href="#gene-GIT-ARCH-002">GIT-ARCH-002</a> · <a class="gene-ref" href="#gene-GIT-PERF-001">GIT-PERF-001</a> · <a class="gene-ref" href="#gene-GIT-EVOL-003">GIT-EVOL-003</a> · <a class="gene-ref" href="#gene-GIT-EVOL-005">GIT-EVOL-005</a></p><div class="abstract">Delta and pack arrived in 2005, thin packs and a documented format in 2006, pack index v2 in 2007. The policy layer then evolved: geometric repacking (2021), cruft packs (2022) as the default (2023), cruft compaction (2025), and geometric maintenance as the default (2026). The base pack format stayed stable while side data and policy changed around it.</div><p>Git stores immutable objects, so deleting one is a policy decision rather than an edit. The pack layer is where storage density, transfer size, and deletion policy meet. The pack format itself stabilized early; most of the later evolution is about side data and about when to repack or delete. The history is a case study in keeping a base format stable while adding layers around it.</p>
+<h2>The problem this part solves</h2>
+<p>A content-addressed store accumulates objects, many of which are similar. Storing each object separately wastes space and slows transfer. The system needs a compact representation (packs and deltas), a way to find objects inside it (indexes), and a policy for removing unreachable objects without breaking a concurrent reader. Each of these is a different problem, and each change to the base representation breaks every reader.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-05-20</td>
+<td><a href="https://github.com/git/git/commit/d1af002dc6">git@d1af002dc6</a></td>
+<td>Deltification library: objects can be stored as differences.</td>
+</tr>
+<tr>
+<td>2005-06-25</td>
+<td><a href="https://github.com/git/git/commit/c323ac7d9">git@c323ac7d9</a></td>
+<td><code>git-pack-objects</code>: a packed representation becomes a first-class output.</td>
+</tr>
+<tr>
+<td>2006-02-19</td>
+<td><a href="https://github.com/git/git/commit/7a979d99ba">git@7a979d99ba</a></td>
+<td>Thin packs: a pack may omit delta bases that the receiver already has.</td>
+</tr>
+<tr>
+<td>2006-04-07</td>
+<td><a href="https://github.com/git/git/commit/9760662f1">git@9760662f1</a></td>
+<td>Pack-format design doc; the format becomes a documented contract.</td>
+</tr>
+<tr>
+<td>2007-04-09</td>
+<td><a href="https://github.com/git/git/commit/c553ca25b">git@c553ca25b</a></td>
+<td>Pack index v2: the <code>.idx</code> side file gets a new version.</td>
+</tr>
+<tr>
+<td>2021-02-22</td>
+<td><a href="https://github.com/git/git/commit/0fabafd0b">git@0fabafd0b</a></td>
+<td><code>repack --geometric</code>: repack by geometric progression instead of all-or-nothing.</td>
+</tr>
+<tr>
+<td>2022-05-20</td>
+<td><a href="https://github.com/git/git/commit/3d89a8c11">git@3d89a8c11</a></td>
+<td>Cruft-packs design doc; unreachable objects get a durable pack instead of loose files.</td>
+</tr>
+<tr>
+<td>2022-05-20</td>
+<td><a href="https://github.com/git/git/commit/94cd775a6">git@94cd775a6</a></td>
+<td>Pack mtimes: cruft packs need per-object mtime side data.</td>
+</tr>
+<tr>
+<td>2023-04-18</td>
+<td><a href="https://github.com/git/git/commit/e3e24de1bf">git@e3e24de1bf</a></td>
+<td><code>gc.cruftPacks</code> becomes the default.</td>
+</tr>
+<tr>
+<td>2025-03-19</td>
+<td><a href="https://github.com/git/git/commit/484d7adcda">git@484d7adcda</a></td>
+<td><code>--combine-cruft-below-size</code>: cruft packs get their own compaction policy.</td>
+</tr>
+<tr>
+<td>2026-02-24</td>
+<td><a href="https://github.com/git/git/commit/452b12c2e0">git@452b12c2e0</a></td>
+<td>Geometric maintenance becomes the default strategy.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Delta, pack, and the documented contract (2005–2006)</h3>
+<p>Deltification and <code>git-pack-objects</code> arrive within a month of each other in 2005. A pack is a single file containing many objects, some stored as deltas against others. Thin packs (2006) let a sender omit delta bases that the receiver already has, which reduces transfer size but requires the receiver to complete the deltas locally. The pack-format design document (2006) turns the byte layout into a contract. From this point on, changing the base format would break every reader and every stored repository.</p>
+<h3>Pack index v2 (2007)</h3>
+<p>The <code>.idx</code> side file maps object IDs to offsets inside the pack. Version 2 changes the index layout to support large offsets and faster lookup. The important pattern is that the index is a separate, versioned side file: the pack format did not have to change to improve lookup. Later indexes (multi-pack-index, bitmaps, reverse indexes) follow the same pattern.</p>
+<h3>Geometric repacking (2021)</h3>
+<p><code>repack --geometric</code> replaces the all-or-nothing repack with a geometric progression: packs are combined in a way that keeps the number and size of packs bounded. This is a policy change, not a format change. It makes repacking cheaper and more incremental, at the cost of a more complex pack layout and more files to manage.</p>
+<h3>Cruft packs (2022–2023)</h3>
+<p>Unreachable objects used to be exploded into loose files before deletion, which created a burst of small files and lost the object's mtime. Cruft packs keep unreachable objects in a pack with per-object mtimes, so the grace period can be enforced without exploding them. The design needs new side data (<code>.mtimes</code>) and a new repack policy. It becomes the default in 2023, but remains configurable with <code>gc.cruftPacks</code>.</p>
+<h3>Cruft compaction and geometric maintenance (2025–2026)</h3>
+<p>Once cruft packs exist, they need their own compaction policy. <code>--combine-cruft-below-size</code> (2025) combines small cruft packs, and geometric maintenance becomes the default strategy in 2026. The evolution shows a policy layer that keeps growing: the base pack format is stable, but the number of knobs and side files increases.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Keep the base format stable; add side data.</strong> Bitmaps, multi-pack-index, cruft mtimes, and reverse indexes are separate files or entries. The pack itself changed far less than the ecosystem around it.</li>
+<li><strong>GC is policy, not format.</strong> Prune, cruft packs, geometric repacking, and combine-below-size are different answers to "what should be deleted, and when?", implemented on the same pack machinery.</li>
+<li><strong>A grace period needs storage.</strong> Cruft packs exist because "delete unreachable objects immediately" loses data that a concurrent reader may still want.</li>
+<li><strong>Each policy change has a default switch and a config knob.</strong> <code>cruftPacks</code> became default in 2023 but remains configurable; geometric maintenance became default in 2026.</li>
+<li><strong>Side files multiply.</strong> Every new index or side data adds a file that must be written, read, invalidated, and tested.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Do not change the base pack format casually.</strong> It is read by every clone and every stored repository; add a side file or an optional chunk instead.</li>
+<li><strong>Make deletion a policy with a grace period.</strong> A concurrent reader may still need an object that is unreachable from the current refs; cruft packs are one way to keep it.</li>
+<li><strong>When not to use cruft packs:</strong> a repository with no long-lived readers and no need for a grace period can prune aggressively; cruft packs add files and policy for a problem it does not have.</li>
+<li><strong>When not to use geometric repacking:</strong> a small repository with one pack does not benefit; the geometric layout is for repositories with many packs and frequent incremental fetches.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-packfile-and-delta">Packfile, delta chains, bitmap, and gc</a> — the current pack format, delta chains, and bitmaps.</li>
+<li><a class="xref" href="#ch-gc-and-repack">gc, repack, and maintenance</a> — the current garbage-collection and repacking policy.</li>
+<li><a class="xref" href="#ch-pattern-derived-indexes">Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)</a> — why the side data is a derived layer.</li>
+<li><a class="xref" href="#ch-multi-pack-index">Multi-pack index</a> — the index over many packs.</li>
+<li><a class="xref" href="#ch-evolution-derived-indexes">Evolution of derived indexes and reachability accelerators</a> — the other half of the side-data story.</li>
+</ul></section><section class="chapter" id="ch-evolution-derived-indexes"><h1 data-run="Chapter 77. Evolution of derived indexes and reachability accelerators"><span class="cn">Chapter 77</span>Evolution of derived indexes and reachability accelerators</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-ARCH-002">GIT-ARCH-002</a> · <a class="gene-ref" href="#gene-GIT-QRY-001">GIT-QRY-001</a> · <a class="gene-ref" href="#gene-GIT-QRY-003">GIT-QRY-003</a> · <a class="gene-ref" href="#gene-GIT-PERF-002">GIT-PERF-002</a> · <a class="gene-ref" href="#gene-GIT-DATA-002">GIT-DATA-002</a></p><div class="abstract">This part did not exist before 2013. Bitmaps arrived first, then commit-graph and multi-pack-index (2018), bloom filters (2020), corrected commit dates (2021), pseudo-merge bitmaps (2024), and incremental multi-pack-index chains (2024–2025). Every index is optional, versioned, and rebuildable; the evolution is the clearest example of a disposable derived layer.</div><p>Derived indexes are Git's answer to "the data is too large to answer this query from scratch". They store a summary of the pack, the commit graph, or the changed-path history, and they can be deleted and rebuilt. The part did not exist in 2005; it began with bitmaps in 2013 and has been growing since. The current code shows several independent indexes; the history shows how each one was added without changing the base data.</p>
+<h2>The problem this part solves</h2>
+<p>A repository with millions of commits and objects cannot afford to walk the whole graph for every <code>fetch</code>, <code>log</code>, or reachability check. The system needs precomputed answers: which objects are reachable, which commits are ancestors, which paths changed in a commit, which packs contain an object. Each answer is a derived index, and each index must be invalidated when the underlying data changes. The design problem is to add these accelerators without making them the only copy of a fact.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013-11-14</td>
+<td><a href="https://github.com/git/git/commit/e1273106f">git@e1273106f</a></td>
+<td>EWAH compressed bitmap implementation.</td>
+</tr>
+<tr>
+<td>2013-12-21</td>
+<td><a href="https://github.com/git/git/commit/fff42755e">git@fff42755e</a></td>
+<td>Pack bitmaps: reachability answers become a stored index.</td>
+</tr>
+<tr>
+<td>2018-04-02</td>
+<td><a href="https://github.com/git/git/commit/08fd81c9b">git@08fd81c9b</a></td>
+<td>Commit-graph write: commit metadata and generation numbers get a separate file.</td>
+</tr>
+<tr>
+<td>2018-07-12</td>
+<td><a href="https://github.com/git/git/commit/a34077302">git@a34077302</a></td>
+<td>Multi-pack-index write: one index over many packs.</td>
+</tr>
+<tr>
+<td>2020-03-30</td>
+<td><a href="https://github.com/git/git/commit/f52207a45">git@f52207a45</a></td>
+<td>Bloom filters for changed-path queries.</td>
+</tr>
+<tr>
+<td>2021-01-16</td>
+<td><a href="https://github.com/git/git/commit/c1a09119f6">git@c1a09119f6</a></td>
+<td>Corrected commit date (generation number v2) is implemented.</td>
+</tr>
+<tr>
+<td>2024-05-23</td>
+<td><a href="https://github.com/git/git/commit/0d41b18317">git@0d41b18317</a></td>
+<td>Pseudo-merge bitmaps: compress repeated merge traversals.</td>
+</tr>
+<tr>
+<td>2024-08-06</td>
+<td><a href="https://github.com/git/git/commit/fcb2205b77">git@fcb2205b77</a></td>
+<td>Incremental MIDX chains can be written.</td>
+</tr>
+<tr>
+<td>2025-03-20</td>
+<td><a href="https://github.com/git/git/commit/27afc272c4">git@27afc272c4</a></td>
+<td>Incremental MIDX bitmaps.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Bitmaps (2013)</h3>
+<p>Reachability bitmaps store, for a set of commits, a compressed bitmap of the objects reachable from them. A <code>fetch</code> or <code>rev-list</code> can answer many reachability questions by combining bitmaps instead of walking the graph. The implementation uses EWAH compression. The cost is that a bitmap is tied to a pack and must be regenerated when the pack changes; it is a cache, not a source of truth.</p>
+<h3>Commit-graph and multi-pack-index (2018)</h3>
+<p>The commit-graph stores commit metadata, parent pointers, and generation numbers in a separate file, so a history walk does not have to parse every commit object. The multi-pack-index stores one index over many packs, so an object lookup does not have to consult every <code>.idx</code>. Both are derived, both are optional, and both have a format document. They arrive in the same year because the repository scale problem was the same: too many objects and packs for the old lookup paths.</p>
+<h3>Bloom filters (2020)</h3>
+<p>Bloom filters answer "did this commit change this path?" without reading the commit's trees. They are stored in the commit-graph and used by <code>git log -- &lt;path&gt;</code> and <code>git blame</code>. The filter is probabilistic: a false positive means reading the commit, a false negative would be a correctness bug, so the implementation must guarantee no false negatives. This is a different contract from a bitmap: a bitmap is exact, a Bloom filter is one-sided.</p>
+<h3>Generation number v2 (2021)</h3>
+<p>The first generation numbers were topological levels, which are correct but coarse. Corrected commit dates (generation number v2) give a tighter lower bound and make reachability queries faster. The change is a format change inside the commit-graph: the file carries a chunk version so a reader can tell which generation scheme it has. Old readers must either understand the new chunk or fall back to a full walk.</p>
+<h3>Pseudo-merge and incremental MIDX (2024–2025)</h3>
+<p>Pseudo-merge bitmaps compress repeated merge traversals into a single bitmap, reducing the cost of reachability queries on merge-heavy histories. Incremental multi-pack-index chains let a new MIDX reference an older one instead of rewriting the whole index. Both are scale features: they make the derived layer grow incrementally instead of rebuilding it from scratch. Both also add format versions and compatibility rules.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Derived data must be optional, versioned, and rebuildable.</strong> Every index here has a format document and a fallback path; a missing or stale index changes performance, not semantics.</li>
+<li><strong>Generations are a compatibility problem.</strong> Topological levels (v1) were replaced by corrected commit dates (v2); the file format carries a chunk version so readers can tell which they have.</li>
+<li><strong>Indexes compose.</strong> MIDX, bitmaps, commit-graph, and bloom filters are separate accelerators that can be present independently; incremental MIDX lets the composition grow without rewriting everything.</li>
+<li><strong>A derived index is a cache with a contract.</strong> It must be invalidated when packs or commits change, and it must never be the only copy of a fact.</li>
+<li><strong>Different indexes have different error contracts.</strong> A bitmap is exact; a Bloom filter may have false positives but must not have false negatives.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Add an index only when the query is measured to be hot.</strong> The commit-graph and bloom filters arrived after history walks were a measured bottleneck, not before.</li>
+<li><strong>Make the index rebuildable from the base data.</strong> If the index is the only place a fact lives, it is not derived data; it is a second source of truth.</li>
+<li><strong>Version the index format and carry a fallback.</strong> An old reader should be able to ignore an unknown chunk or fall back to a full walk.</li>
+<li><strong>When not to add an index:</strong> a small repository or a cold query does not benefit; the invalidation and testing cost is real.</li>
+<li><strong>When not to use a probabilistic index for correctness:</strong> a Bloom filter is fine for "maybe changed"; it is not fine for "definitely unchanged" unless the no-false-negative property is guaranteed.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-commit-graph-reachability">commit-graph</a> — the current commit-graph and generation numbers.</li>
+<li><a class="xref" href="#ch-multi-pack-index">Multi-pack index</a> — the current multi-pack index.</li>
+<li><a class="xref" href="#ch-packfile-and-delta">Packfile, delta chains, bitmap, and gc</a> — the pack and bitmap layer.</li>
+<li><a class="xref" href="#ch-pattern-derived-indexes">Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)</a> — the reusable pattern.</li>
+<li><a class="xref" href="#ch-evolution-pack-gc">Evolution of packfiles, delta, and garbage collection</a> — the storage side that these indexes accelerate.</li>
+</ul></section><section class="chapter" id="ch-evolution-transport-interop"><h1 data-run="Chapter 78. Evolution of transport, protocol, bundles, and interop"><span class="cn">Chapter 78</span>Evolution of transport, protocol, bundles, and interop</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-DIST-001">GIT-DIST-001</a> · <a class="gene-ref" href="#gene-GIT-DIST-002">GIT-DIST-002</a> · <a class="gene-ref" href="#gene-GIT-COMM-001">GIT-COMM-001</a> · <a class="gene-ref" href="#gene-GIT-API-001">GIT-API-001</a> · <a class="gene-ref" href="#gene-GIT-API-002">GIT-API-002</a> · <a class="gene-ref" href="#gene-GIT-PERF-001">GIT-PERF-001</a> · <a class="gene-ref" href="#gene-GIT-SEC-004">GIT-SEC-004</a></p><div class="abstract">Fetch and push began as receive-pack and upload-pack in 2005, gained a transport abstraction and bundles in 2007, remote helpers and smart HTTP in 2009, partial clone in 2017, protocol v2 in 2018 (default 2020), promisor remotes in 2019, and bundle-uri in 2022. The evolution shows protocol change by capability negotiation and a new transport feature that changed a core invariant.</div><p>Transport is how Git moves objects and refs between repositories. It is the largest part by author count because it includes fetch, push, clone, bundles, submodules, fast-import, archive, and remote helpers. The current protocol is version 2 by default; the history explains how v0 stayed alive, how v2 was introduced, and how partial clone changed the assumption that every object is local.</p>
+<h2>The problem this part solves</h2>
+<p>Two repositories may have different subsets of history. A fetch must agree on what the receiver has and what the sender should send, efficiently and without trusting either side blindly. A push must update refs atomically and reject non-fast-forward updates by default. The protocol must evolve without breaking old clients, and it must support new modes (partial clone, bundles, CDN distribution) without redesigning the wire format each time.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-06-29</td>
+<td><a href="https://github.com/git/git/commit/575f49745">git@575f49745</a></td>
+<td><code>git-receive-pack</code>: push gets a server-side protocol.</td>
+</tr>
+<tr>
+<td>2005-07-04</td>
+<td><a href="https://github.com/git/git/commit/def88e9af">git@def88e9af</a></td>
+<td><code>git-fetch-pack</code> / upload-pack: fetch gets its own negotiation.</td>
+</tr>
+<tr>
+<td>2007-09-10</td>
+<td><a href="https://github.com/git/git/commit/9b288516e">git@9b288516e</a></td>
+<td>Transport library: push and fetch share a transport abstraction.</td>
+</tr>
+<tr>
+<td>2007-09-10</td>
+<td><a href="https://github.com/git/git/commit/30415d50c">git@30415d50c</a></td>
+<td>Bundle format: a pack plus refs in one file.</td>
+</tr>
+<tr>
+<td>2009-09-13</td>
+<td><a href="https://github.com/git/git/commit/cd03eebbf">git@cd03eebbf</a></td>
+<td>Remote helpers: foreign VCSes plug into the transport layer.</td>
+</tr>
+<tr>
+<td>2009-11-20</td>
+<td><a href="https://github.com/git/git/commit/905bf7742">git@905bf7742</a></td>
+<td>Smart HTTP: the protocol runs over HTTP without a dumb-file fallback.</td>
+</tr>
+<tr>
+<td>2017-11-21</td>
+<td><a href="https://github.com/git/git/commit/25ec7bcac">git@25ec7bcac</a></td>
+<td>List-objects filters: fetch can ask for a subset of objects.</td>
+</tr>
+<tr>
+<td>2017-12-14</td>
+<td><a href="https://github.com/git/git/commit/637fc4467">git@637fc4467</a></td>
+<td>Partial-clone design doc.</td>
+</tr>
+<tr>
+<td>2018-03-15</td>
+<td><a href="https://github.com/git/git/commit/ed10cb952">git@ed10cb952</a></td>
+<td>Protocol v2 (<code>git-serve</code>): command multiplexing and <code>ls-refs</code>.</td>
+</tr>
+<tr>
+<td>2019-06-25</td>
+<td><a href="https://github.com/git/git/commit/48de31581">git@48de31581</a></td>
+<td>Multiple promisor remotes: lazy object fetch becomes configurable.</td>
+</tr>
+<tr>
+<td>2019-12-23</td>
+<td><a href="https://github.com/git/git/commit/684ceae32">git@684ceae32</a></td>
+<td>Protocol v2 becomes the default for fetch.</td>
+</tr>
+<tr>
+<td>2022-08-09</td>
+<td><a href="https://github.com/git/git/commit/53a50892b">git@53a50892b</a></td>
+<td>Bundle-URI: a clone can bootstrap from pre-seeded bundles.</td>
+</tr>
+<tr>
+<td>2022-12-22</td>
+<td><a href="https://github.com/git/git/commit/8b8d9a2298">git@8b8d9a2298</a></td>
+<td>Bundle-URI over protocol v2.</td>
+</tr>
+<tr>
+<td>2025-02-18</td>
+<td><a href="https://github.com/git/git/commit/d460267613">git@d460267613</a></td>
+<td><code>promisor-remote</code> capability in protocol v2.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Receive-pack, upload-pack, and the transport abstraction (2005–2007)</h3>
+<p>Push and fetch get separate server-side programs in 2005. The transport library (2007) unifies them behind an abstraction, so a new URL scheme or a new protocol can be added without rewriting every command. Bundles (2007) make a pack plus refs into a file, which turns synchronization into something that can be copied offline.</p>
+<h3>Remote helpers and smart HTTP (2009)</h3>
+<p>Remote helpers let a foreign version-control system act as a remote by speaking a line protocol to a helper process. Smart HTTP runs the Git protocol over HTTP, so a server can support fetch and push without exposing a dumb file tree. Both are interop moves: Git's own protocol stays the same, but the transport can terminate in another system or in a web server.</p>
+<h3>Partial clone (2017–2019)</h3>
+<p>List-objects filters let a fetch ask for a subset of objects (for example, blobs above a size, or blobs not needed for the current checkout). The partial-clone design document describes the consequences: the repository no longer contains every object, so a missing object must be fetched from a promisor remote on demand. Promisor remotes (2019) make the lazy fetch configurable, including multiple promisors. This is the clearest case of a transport feature changing a core invariant: "all objects are local" becomes "objects may be missing, and a read may trigger a network fetch".</p>
+<h3>Protocol v2 (2018–2020)</h3>
+<p>Protocol v2 replaces the single <code>upload-pack</code> conversation with a command-oriented protocol: the client sends a command such as <code>ls-refs</code> or <code>fetch</code>, and the server replies with a capability advertisement and a response. The old v0 protocol remains supported. The default switches in 2020, after two years of dual support. The design lesson is capability negotiation: new behavior is advertised, not assumed by version number.</p>
+<h3>Bundle-URI and promisor capability (2022–2025)</h3>
+<p>Bundle-URI lets a clone bootstrap from pre-seeded bundles, which is useful for large repositories and CDN distribution. It is added to protocol v2 as a server-side skeleton in 2022 and becomes a client capability later. The promisor-remote capability (2025) lets a v2 server tell the client which promisor remotes it can use. Both extend the protocol without breaking v0 or earlier v2 clients.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Evolve protocols by capability negotiation, not by breaking the version.</strong> v0 stayed readable while capabilities and then v2 added behavior; v2 became default only after years of dual support.</li>
+<li><strong>A new transport feature can change a core invariant.</strong> Partial clone breaks "all objects are local"; promisor remotes turn object access into a network operation.</li>
+<li><strong>Interop is a first-class design goal.</strong> fast-import, remote helpers, bundles, and archive exist so Git can exchange data with systems that do not speak its protocol.</li>
+<li><strong>Bootstrap paths matter.</strong> Bundle-URI exists because a full clone over a slow link is a different problem from an incremental fetch.</li>
+<li><strong>The transport layer is where old and new clients meet.</strong> Every change has to answer "what does an old client do?" before it can be deployed.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Do not assume a partial clone is a normal repository.</strong> Commands that walk all objects, check connectivity, or repack must know about promisors; otherwise they fail or fetch unexpectedly.</li>
+<li><strong>Keep the old protocol alive longer than you think.</strong> A protocol v2-only client loses access to old servers that speak only v0.</li>
+<li><strong>When not to use partial clone:</strong> a repository that fits on every client and has no slow-link problem does not need the extra promisor configuration and failure modes.</li>
+<li><strong>When not to add a new protocol version:</strong> if the change can be expressed as a capability, add a capability; a version bump multiplies the compatibility matrix.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-transport-protocol">Transport protocol</a> — the current pkt-line, capability, and have/want protocol.</li>
+<li><a class="xref" href="#ch-push-concurrency-control">Push concurrency control</a> — the compare-and-swap semantics of push.</li>
+<li><a class="xref" href="#ch-partial-clone-promisor">Partial clone</a> — the current partial-clone and promisor design.</li>
+<li><a class="xref" href="#ch-bundles-offline-transport">bundle and bundle-uri</a> — bundle and bundle-uri.</li>
+<li><a class="xref" href="#ch-pattern-set-reconciliation-sync">Pattern: Replica Sync by Set-Difference Negotiation</a> — the reusable synchronization pattern.</li>
+</ul></section><section class="chapter" id="ch-evolution-layout-config"><h1 data-run="Chapter 79. Evolution of repository layout, config, discovery, and attributes"><span class="cn">Chapter 79</span>Evolution of repository layout, config, discovery, and attributes</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-CFG-001">GIT-CFG-001</a> · <a class="gene-ref" href="#gene-GIT-CFG-002">GIT-CFG-002</a> · <a class="gene-ref" href="#gene-GIT-SEC-007">GIT-SEC-007</a> · <a class="gene-ref" href="#gene-GIT-ARCH-001">GIT-ARCH-001</a> · <a class="gene-ref" href="#gene-GIT-ARCH-003">GIT-ARCH-003</a></p><div class="abstract">Discovery and the config parser arrived in 2005, the repository format version gate in 2005, attributes in 2007, conditional includes and the repository object in 2017, ownership checks and safe.directory in 2022, and leading-path globs in 2024. The evolution shows configuration as a long-lived public API and discovery as a trust decision.</div><p>This part is the environment around the data: where the repository is, which config files apply, how paths are treated, and who is allowed to read the repository. It is easy to overlook because it has no dramatic algorithm, but it is where compatibility and trust boundaries are set. The history is a sequence of additions to a public contract that has to keep working for decades.</p>
+<h2>The problem this part solves</h2>
+<p>A command run in a subdirectory must find the repository, layer global/system/local config, decide whether the repository is trusted, and apply per-path attributes. Each of these decisions is a policy that can change behavior without changing code. The design problem is to make configuration expressive enough for many environments while keeping old keys and old repositories working, and to decide when finding a repository is also a security decision.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-08-16</td>
+<td><a href="https://github.com/git/git/commit/d288a7003">git@d288a7003</a></td>
+<td>Setup/discovery: commands can run from a subdirectory.</td>
+</tr>
+<tr>
+<td>2005-10-10</td>
+<td><a href="https://github.com/git/git/commit/17712991a">git@17712991a</a></td>
+<td><code>.git/config</code> parser: behavior becomes configurable without recompiling.</td>
+</tr>
+<tr>
+<td>2005-11-25</td>
+<td><a href="https://github.com/git/git/commit/ab9cb76f6">git@ab9cb76f6</a></td>
+<td>Repository format version check: the on-disk layout gets a compatibility gate.</td>
+</tr>
+<tr>
+<td>2007-04-12</td>
+<td><a href="https://github.com/git/git/commit/d0bfd026a">git@d0bfd026a</a></td>
+<td>Attributes: per-path policy (text/binary, merge driver, filters).</td>
+</tr>
+<tr>
+<td>2017-03-01</td>
+<td><a href="https://github.com/git/git/commit/3efd0bedc">git@3efd0bedc</a></td>
+<td>Conditional includes: config can depend on path or remote.</td>
+</tr>
+<tr>
+<td>2017-06-22</td>
+<td><a href="https://github.com/git/git/commit/359efeffc">git@359efeffc</a></td>
+<td><code>struct repository</code>: the repo becomes an object, not a global.</td>
+</tr>
+<tr>
+<td>2022-03-02</td>
+<td><a href="https://github.com/git/git/commit/8959555ce">git@8959555ce</a></td>
+<td>Ownership check for the top-level directory (the <code>safe.directory</code> response).</td>
+</tr>
+<tr>
+<td>2022-04-13</td>
+<td><a href="https://github.com/git/git/commit/0f85c4a30">git@0f85c4a30</a></td>
+<td><code>safe.directory=*</code> opt-out: the security check gets an explicit escape hatch.</td>
+</tr>
+<tr>
+<td>2024-05-29</td>
+<td><a href="https://github.com/git/git/commit/313eec177">git@313eec177</a></td>
+<td><code>safe.directory</code> learns leading-path globs.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Discovery, config, and the format gate (2005)</h3>
+<p>Setup and the config parser arrive within two months of each other. Discovery lets a command run from a subdirectory; the config parser lets behavior be changed without recompiling. The repository format version check is the first compatibility gate: a repository declares a format version, and a reader that does not understand it refuses to open the repository. This is the same "refuse what you do not know" rule that later protects new extensions.</p>
+<h3>Attributes (2007)</h3>
+<p>Attributes add per-path policy: whether a path is text or binary, which merge driver applies, which filter converts it, whether export ignores it. The rules are a stack: system, global, repository, and per-directory files, with the nearer file winning. Attributes are configuration for paths, and they travel with the repository, which makes them powerful and dangerous: a repository can change how its content is interpreted.</p>
+<h3>Conditional includes and the repository object (2017)</h3>
+<p>Conditional includes let config depend on the path or remote, so one global config can have different settings for work and personal repositories. The <code>struct repository</code> refactor turns the repository from a global into an object that can be passed, which is a prerequisite for multi-repository operations and for testing. Both changes are about making context explicit.</p>
+<h3>Ownership and safe.directory (2022)</h3>
+<p>A repository can be owned by a different user, and Git used to trust the config it found. The ownership check makes discovery a trust decision: if the repository is not owned by the current user, Git refuses to operate unless the path is explicitly allowed. The immediate opt-out (<code>safe.directory=*</code>) is a recognition that the check broke legitimate CI and container workflows. The later leading-path glob support narrows the escape hatch. The lesson is that a security default needs a diagnostic and a narrow, auditable exception.</p>
+<h3>Leading-path globs (2024)</h3>
+<p><code>safe.directory</code> learns to match a leading path with a wildcard, so an administrator can allow a directory tree without listing every repository. This is a small feature with a large lesson: a security exception tends to grow, and each growth has to be checked against the trust model.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Configuration is a public API with a long tail.</strong> Keys added in 2005 are still read in 2026; new keys must be namespaced and backward compatible.</li>
+<li><strong>Format versions are gates, not suggestions.</strong> <code>core.repositoryFormatVersion</code> let Git add extensions while refusing unknown layouts.</li>
+<li><strong>Trust belongs in discovery.</strong> Finding a repository is also deciding whose repository it is; <code>safe.directory</code> is an ownership check, not a config feature.</li>
+<li><strong>Attributes are config for paths.</strong> They generalize "how to treat this path" without adding per-file commands.</li>
+<li><strong>A security default needs an escape hatch.</strong> The check that broke workflows gained an explicit opt-out; the hard part is keeping the opt-out narrow.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Put a version number on the on-disk layout from day one.</strong> Without it, a new field or a new backend cannot be introduced safely.</li>
+<li><strong>Make discovery and trust two steps.</strong> Locate the repository, then decide whether it is trusted; do not let a directory that happens to contain a <code>.git</code> file become a config source automatically.</li>
+<li><strong>When not to copy <code>safe.directory=*</code>:</strong> it disables a security check; it is appropriate for a controlled CI account, not for a shared host.</li>
+<li><strong>When not to use conditional includes:</strong> if the condition is business logic rather than environment, put it in the application, not in the config layer.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-repository-layout">Repository layout</a> — the current <code>.git</code> layout and config layers.</li>
+<li><a class="xref" href="#ch-config-system">The Configuration System</a> — the current config parser and precedence.</li>
+<li><a class="xref" href="#ch-attributes-per-path-policy">Declaring Policy per Path</a> — the current attribute stack.</li>
+<li><a class="xref" href="#ch-repository-discovery-trust">&quot;Which repository am I in&quot; is also a trust decision</a> — the trust boundary in discovery.</li>
+<li><a class="xref" href="#ch-evolution-security">Evolution of security and trust boundaries</a> — the incident-driven side of the same history.</li>
+</ul></section><section class="chapter" id="ch-evolution-history-query"><h1 data-run="Chapter 80. Evolution of history query: walk, bisect, blame, rename, patch-id"><span class="cn">Chapter 80</span>Evolution of history query: walk, bisect, blame, rename, patch-id</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-QRY-001">GIT-QRY-001</a> · <a class="gene-ref" href="#gene-GIT-QRY-002">GIT-QRY-002</a> · <a class="gene-ref" href="#gene-GIT-QRY-003">GIT-QRY-003</a> · <a class="gene-ref" href="#gene-GIT-QRY-004">GIT-QRY-004</a> · <a class="gene-ref" href="#gene-GIT-QRY-005">GIT-QRY-005</a> · <a class="gene-ref" href="#gene-GIT-VER-005">GIT-VER-005</a></p><div class="abstract">Rename detection and the revision walker arrived early, blame and libified revwalk in 2006, patch-id in 2007, a bisect subsystem in 2009, ref-filter in 2015, and sparse-index cooperation in 2021. The evolution shows queries moving from command-specific code to shared engines, and heuristics becoming part of the contract.</div><p>Once history exists, the system has to answer questions about it: what changed, who touched this line, which commit introduced a bug, is this the same change after a rebase, which refs match a pattern. Git's answer evolved from command-specific code to shared query engines. The history of this part is mostly a history of libification and of learning to live with heuristics.</p>
+<h2>The problem this part solves</h2>
+<p>A history query has to traverse a DAG, filter by path or commit, and present a result that a human or a script can use. The same traversal is needed by <code>log</code>, <code>rev-list</code>, <code>blame</code>, <code>bisect</code>, <code>describe</code>, and <code>for-each-ref</code>. The design problem is to build one traversal engine that can serve many queries, to keep the query semantics stable when the engine changes, and to make the cost acceptable on large histories.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-05-21</td>
+<td><a href="https://github.com/git/git/commit/427dcb4bc">git@427dcb4bc</a></td>
+<td>Diff overhaul with copy/rename detection groundwork.</td>
+</tr>
+<tr>
+<td>2006-02-21</td>
+<td><a href="https://github.com/git/git/commit/cbfb73d73">git@cbfb73d73</a></td>
+<td><code>git-blame</code>: line attribution becomes a first-class query.</td>
+</tr>
+<tr>
+<td>2006-02-25</td>
+<td><a href="https://github.com/git/git/commit/ae563542b">git@ae563542b</a></td>
+<td>Revision walking is libified; the walker becomes a reusable engine.</td>
+</tr>
+<tr>
+<td>2007-04-09</td>
+<td><a href="https://github.com/git/git/commit/5d23e133d">git@5d23e133d</a></td>
+<td>Patch-id is factored out of cherry/format-patch: a stable change identity.</td>
+</tr>
+<tr>
+<td>2009-03-26</td>
+<td><a href="https://github.com/git/git/commit/a2ad79ced">git@a2ad79ced</a></td>
+<td>Bisect code moves into its own file: history search gets a subsystem.</td>
+</tr>
+<tr>
+<td>2015-06-14</td>
+<td><a href="https://github.com/git/git/commit/c95b758587">git@c95b758587</a></td>
+<td><code>ref-filter</code> moves out of <code>for-each-ref</code>: one ref query engine for many commands.</td>
+</tr>
+<tr>
+<td>2021-06-29</td>
+<td><a href="https://github.com/git/git/commit/1ba5f4513">git@1ba5f4513</a></td>
+<td>Checkout stops expanding sparse indexes: queries cooperate with sparse-index.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Rename detection and the first queries (2005–2006)</h3>
+<p>Rename detection arrives with the diff overhaul in 2005. It is a heuristic: compare file contents and paths, and infer a rename when the similarity is high enough. Blame (2006) attributes each line to the commit that last changed it, and the revision walker is libified in the same year. The early design establishes a pattern: the query is computed at read time, not stored in the object.</p>
+<h3>Patch-id and bisect (2007–2009)</h3>
+<p>Patch-id gives a change a stable identity independent of its base, so a rebased commit can be recognized as "the same change". Bisect turns "which commit introduced this bug?" into a binary search over history, with a good/bad predicate supplied by the user or a script. Both are queries that build on the walker: patch-id needs a diff, bisect needs a traversal order.</p>
+<h3>ref-filter (2015)</h3>
+<p><code>ref-filter</code> moves the formatting and filtering of refs out of <code>for-each-ref</code> into a shared engine, so <code>branch</code>, <code>tag</code>, and other commands can use the same query language. This is a libification move: the command becomes a thin wrapper over a reusable query engine. The cost is that the query language and its edge cases become a public contract.</p>
+<h3>Sparse-index cooperation (2021)</h3>
+<p>Checkout stops expanding sparse indexes, which means queries that used to assume a fully materialized index must learn about sparse directory entries. This is a late example of a representation change rippling into the query layer: the query engine is not isolated from the storage representation.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Queries start as porcelain and become libraries.</strong> Revwalk, bisect, blame, and ref-filter all moved from command-specific code to shared engines.</li>
+<li><strong>Heuristics are part of the contract.</strong> Rename detection, blame, and patch-id are similarity-based; their thresholds and fallbacks change results, so they need documentation and tests, not just an algorithm.</li>
+<li><strong>Queries need indexes to stay fast.</strong> Blame, reachability, and <code>--contains</code> increasingly depend on commit-graph, bitmaps, and generation numbers.</li>
+<li><strong>A query engine must respect storage modes.</strong> Sparse-index forced checkout-related queries to stop assuming a fully materialized index.</li>
+<li><strong>A query result can be an identity.</strong> Patch-id turns a diff into a name, which is what <code>range-diff</code> and cherry-pick detection need.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Do not build correctness-critical logic on a similarity heuristic without a fallback.</strong> <code>--follow</code> follows one path and stops at a rename it cannot detect; blame and rename detection are best-effort.</li>
+<li><strong>Make the query language a documented contract.</strong> Once scripts depend on <code>for-each-ref</code> formatting or <code>rev-list</code> ordering, changing it breaks users.</li>
+<li><strong>When not to libify:</strong> a query used by one command and unlikely to be reused does not need a shared engine; the abstraction cost may exceed the benefit.</li>
+<li><strong>When not to trust bisect:</strong> if versions cannot be reproduced independently or the problem is intermittent, a binary search over history gives an unreliable answer.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-revision-walk-and-pathspec">The history query engine</a> — the current traversal engine.</li>
+<li><a class="xref" href="#ch-rename-detection">Rename detection</a> — the current rename heuristic.</li>
+<li><a class="xref" href="#ch-blame-line-attribution">blame: line-by-line attribution is computed, not stored</a> — the current line attribution.</li>
+<li><a class="xref" href="#ch-bisect-debugging-as-query">bisect: which change introduced the problem, as a binary search over history</a> — the current bisect workflow.</li>
+<li><a class="xref" href="#ch-patch-id-change-identity">Change identity: patch-id and range-diff</a> — the current change identity.</li>
+</ul></section><section class="chapter" id="ch-evolution-history-records"><h1 data-run="Chapter 81. Evolution of history records: identity, notes, replace, tags, trailers"><span class="cn">Chapter 81</span>Evolution of history records: identity, notes, replace, tags, trailers</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-VER-003">GIT-VER-003</a> · <a class="gene-ref" href="#gene-GIT-VER-004">GIT-VER-004</a> · <a class="gene-ref" href="#gene-GIT-VER-006">GIT-VER-006</a> · <a class="gene-ref" href="#gene-GIT-VER-007">GIT-VER-007</a> · <a class="gene-ref" href="#gene-GIT-VER-008">GIT-VER-008</a> · <a class="gene-ref" href="#gene-GIT-SEC-003">GIT-SEC-003</a></p><div class="abstract">Tags and ident arrived in 2005, mailmap in 2007, notes in 2008, replace refs in 2009, the GPG interface in 2011, trailers in 2014, and a trailer tightening in 2026. The evolution shows how to correct or annotate immutable history without rewriting it: overlays, display-time normalization, and structured metadata inside an unstructured field.</div><p>Git's history is immutable, but people need to correct identity, attach review comments, mark errata, replace a bad object, and add structured metadata. Git's answer is a set of layers around the immutable record: mailmap changes display, notes and replace refs attach data through refs, trailers parse structure out of the commit message, and tags give a name to a release. The history of this part is the history of those layers.</p>
+<h2>The problem this part solves</h2>
+<p>A record must stay immutable for integrity, but the facts around it change: an author changes their email, a commit needs a review note, a bad object needs a replacement, a release needs a stable name. Rewriting the record would change its identity and break every reference to it. The design problem is to add corrections and annotations without changing the object, and to keep those additions shareable and auditable.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-04-28</td>
+<td><a href="https://github.com/git/git/commit/2636f6143">git@2636f6143</a></td>
+<td>Tag object parser: annotated tags become part of the object model.</td>
+</tr>
+<tr>
+<td>2005-07-12</td>
+<td><a href="https://github.com/git/git/commit/6aa33f403">git@6aa33f403</a></td>
+<td><code>ident.c</code>: author/committer name, email, and date handling is factored out.</td>
+</tr>
+<tr>
+<td>2007-04-27</td>
+<td><a href="https://github.com/git/git/commit/7c1c6782e">git@7c1c6782e</a></td>
+<td>Mailmap: display-time identity normalization without rewriting history.</td>
+</tr>
+<tr>
+<td>2008-12-20</td>
+<td><a href="https://github.com/git/git/commit/879ef2485">git@879ef2485</a></td>
+<td>Commit notes: annotations stored outside the commit object.</td>
+</tr>
+<tr>
+<td>2009-01-23</td>
+<td><a href="https://github.com/git/git/commit/680955702">git@680955702</a></td>
+<td>Replace refs: an object can be shadowed by another at read time.</td>
+</tr>
+<tr>
+<td>2011-09-07</td>
+<td><a href="https://github.com/git/git/commit/2f47eae2a">git@2f47eae2a</a></td>
+<td>GPG interface split out: signatures get a helper layer.</td>
+</tr>
+<tr>
+<td>2014-10-13</td>
+<td><a href="https://github.com/git/git/commit/9385b5d70">git@9385b5d70</a></td>
+<td>Trailers: structured metadata inside commit messages gets a parser.</td>
+</tr>
+<tr>
+<td>2026-08-21</td>
+<td><a href="https://github.com/git/git/commit/d122e37976">git@d122e37976</a></td>
+<td>Trailers stop recognizing URLs: the parser is tightened after real-world ambiguity.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Tags and identity (2005)</h3>
+<p>Annotated tags are objects: they carry a tagger, a date, a message, and a target. They give a release a stable name that is separate from a branch. <code>ident.c</code> factors out the "name <email> date" format, so author and committer identity are handled in one place. The early design already separates the record's identity from the person's current identity: the commit stores what the author wrote, not what a later system thinks the author should be.</p>
+<h3>Mailmap (2007)</h3>
+<p>Mailmap is a mapping file that normalizes names and emails at display time. It does not change the commit; it changes how <code>shortlog</code>, <code>blame</code>, and other commands present the author. The design is a deliberate overlay: the original value is still retrievable, and the mapping can be versioned and shared. The lesson is that identity normalization is a display concern unless the requirement is to change the record itself.</p>
+<h3>Notes and replace refs (2008–2009)</h3>
+<p>Notes attach arbitrary text to an object, stored under a notes ref with its own commit history. Replace refs let an object be shadowed by another at read time, so a bad object can be replaced without rewriting history. Both are ref-based overlays: they can be fetched and pushed independently, and a reader who does not fetch them sees the original history. The cost is that the overlay is not universal: notes and replace refs are not transferred by every workflow, and a reader must know to look for them.</p>
+<h3>GPG interface and trailers (2011–2014)</h3>
+<p>The GPG interface splits signature creation and verification into a helper layer, so the signature format can change without touching every caller. Trailers add structured key/value metadata to commit messages, parsed by a dedicated layer. Both are examples of extending the record's semantics without changing the object format: the signature is in a header, the trailer is in the message body.</p>
+<h3>Trailer tightening (2026)</h3>
+<p>The trailer parser stops recognizing URLs as trailers after real-world ambiguity. This is a small change with a large lesson: a permissive parser accumulates edge cases, and a format that is "just text" eventually needs a stricter grammar. The cost of tightening is that some existing messages parse differently, so the change needs tests and a migration story.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Do not rewrite history to correct metadata.</strong> Mailmap (display), notes (annotations), and replace (read-time shadowing) are three different non-destructive answers to "the recorded history is not what I want to show".</li>
+<li><strong>Annotations belong in refs, not in objects.</strong> Notes and replace refs can be fetched and pushed independently; the commit object stays immutable.</li>
+<li><strong>Structured metadata can live in an unstructured field.</strong> Trailers add key/value semantics to commit messages without changing the commit format.</li>
+<li><strong>Parsers need tightening over time.</strong> A permissive format accumulates ambiguity; a parser is an evolving contract too.</li>
+<li><strong>Tags are records, not labels.</strong> An annotated tag carries its own identity, time, and message, which is why it can serve as a release record.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Notes and replace refs are not transferred by default in every workflow.</strong> A reader who does not fetch them sees the original history; an audit process must fetch and verify the overlays separately.</li>
+<li><strong>Mailmap changes display, not object identity.</strong> Do not use it where the requirement is a corrected record; rewrite the record or add an explicit correction record.</li>
+<li><strong>When not to use replace refs:</strong> they are local by default and can hide a bad object from a reader; for a shared correction, use a new commit or an explicit errata record.</li>
+<li><strong>When not to parse trailers:</strong> business-critical fields should not live in heuristically parsed message text; put them in a structured record.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-ident-and-time-recording">Recording &quot;who, when&quot;</a> — the current author/committer and time model.</li>
+<li><a class="xref" href="#ch-tags-as-release-records">Tags: giving a moment a name that no longer moves</a> — the current tag design.</li>
+<li><a class="xref" href="#ch-notes-and-replace">notes and replace</a> — the current overlay mechanisms.</li>
+<li><a class="xref" href="#ch-trailers-structured-metadata">trailer: structured metadata inside an immutable record</a> — the current trailer parser.</li>
+<li><a class="xref" href="#ch-mailmap-identity-normalization">mailmap: normalizing identities without changing history</a> — the current identity mapping.</li>
+</ul></section><section class="chapter" id="ch-evolution-hooks-extensions"><h1 data-run="Chapter 82. Evolution of hooks, run-command, and credential helpers"><span class="cn">Chapter 82</span>Evolution of hooks, run-command, and credential helpers</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-SEC-002">GIT-SEC-002</a> · <a class="gene-ref" href="#gene-GIT-SEC-006">GIT-SEC-006</a> · <a class="gene-ref" href="#gene-GIT-CFG-001">GIT-CFG-001</a></p><div class="abstract">Hooks began as ad-hoc child processes in 2005, gained a credential helper API in 2011, a hook subsystem and git hook run in 2021, config-based hooks in 2022, and stdin support in 2023. The evolution shows extension points moving from convention to a uniform runner, and credentials becoming a process protocol rather than a config value.</div><p>Git's extension points are not a plugin API in the usual sense. They are child processes at fixed lifecycle points (hooks), a line protocol for authentication helpers (credentials), and a process protocol for foreign transports (remote helpers). The history of this part is the history of turning conventions into a uniform API without breaking the old conventions.</p>
+<h2>The problem this part solves</h2>
+<p>A long-lived tool needs to let other programs participate without linking them into the binary: run a check before a push, authenticate to a remote, fetch through a foreign system. The extension must be able to do arbitrary things, which means it is also a security boundary. The design problem is to provide stable invocation points and a stable protocol, while keeping the trust decision explicit.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-07-31</td>
+<td><a href="https://github.com/git/git/commit/b1bf95bba">git@b1bf95bba</a></td>
+<td>The first hook in <code>receive-pack</code>: server-side extension by child process.</td>
+</tr>
+<tr>
+<td>2011-12-10</td>
+<td><a href="https://github.com/git/git/commit/abca927db">git@abca927db</a></td>
+<td>Credentials API: authentication helpers get a uniform protocol.</td>
+</tr>
+<tr>
+<td>2021-09-26</td>
+<td><a href="https://github.com/git/git/commit/5e3aba33d">git@5e3aba33d</a></td>
+<td><code>hook.c</code> splits out of <code>run-command.c</code>: hooks become their own subsystem.</td>
+</tr>
+<tr>
+<td>2021-12-22</td>
+<td><a href="https://github.com/git/git/commit/96e7225b3">git@96e7225b3</a></td>
+<td><code>git hook run</code>: a uniform way to invoke a hook.</td>
+</tr>
+<tr>
+<td>2022-02-09</td>
+<td><a href="https://github.com/git/git/commit/c70bc338e">git@c70bc338e</a></td>
+<td>Config-based hooks merge: hook behavior can be declared in config.</td>
+</tr>
+<tr>
+<td>2023-02-08</td>
+<td><a href="https://github.com/git/git/commit/917e08024">git@917e08024</a></td>
+<td>Hook API supports stdin, converting <code>am</code>'s <code>post-rewrite</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>The first hook (2005)</h3>
+<p><code>receive-pack</code> gains a hook that runs a child process at a lifecycle point. The model is simple: a script with a fixed name in <code>.git/hooks</code> is executed with arguments and environment, and its exit status decides whether the operation continues. The model is also powerful and dangerous: the hook is arbitrary code, and a repository that can control hook paths can execute code.</p>
+<h3>Credentials API (2011)</h3>
+<p>The credential helper API turns authentication into a line protocol between Git and a helper process. Git asks for a credential by protocol/host, the helper answers with a username/password, and Git can approve or reject the result. The main program does not hold the secret; it delegates. This design outlived many authentication mechanisms because the protocol is narrow and the helper is replaceable.</p>
+<h3>Hook subsystem and git hook run (2021)</h3>
+<p><code>hook.c</code> splits hooks out of <code>run-command.c</code>, and <code>git hook run</code> gives a uniform invocation path. Before this, each hook call site had its own argument and environment conventions. The subsystem makes the conventions explicit and testable, and it gives a place to implement config-based hooks.</p>
+<h3>Config-based hooks (2022)</h3>
+<p>Config-based hooks let a hook be declared in config rather than found at a fixed path. This is necessary for tool-managed and multi-tenant repositories, where the hook path may not be writable or may need to be composed from several sources. The cost is a more complex lookup and a larger configuration surface.</p>
+<h3>stdin support (2023)</h3>
+<p>The hook API learns to pass stdin to a hook, and <code>am</code>'s <code>post-rewrite</code> is converted. This is a small change that shows the API is still growing: the uniform runner is not complete until it covers the ways hooks actually receive data.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Extension points start ad hoc and get a runner.</strong> Hooks were shell conventions for 16 years before <code>hook.c</code> and <code>git hook run</code> gave them a uniform API.</li>
+<li><strong>Configuration can replace convention.</strong> Config-based hooks let a hook be declared, not just found at a fixed path, which is necessary for tool-managed repositories.</li>
+<li><strong>Credentials are an extension protocol, not a config value.</strong> The credential helper API outlived many authentication mechanisms because it is a process protocol.</li>
+<li><strong>Child-process boundaries are security boundaries.</strong> Hooks and helpers run arbitrary code; the trust decision is separate from the invocation API.</li>
+<li><strong>A uniform API can arrive late without being useless.</strong> The 2021 subsystem did not change what hooks do; it made them testable and configurable.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Do not treat hooks as a sandbox.</strong> A repository that can control hook paths or helper commands can execute code; ownership and discovery checks exist because of that.</li>
+<li><strong>Keep the invocation protocol narrow and line-oriented.</strong> A credential helper is replaceable because its protocol is small and documented.</li>
+<li><strong>When not to use hooks for business logic:</strong> hooks are local to a repository and may not run on every server; a server-side policy belongs in the server's admission path.</li>
+<li><strong>When not to use config-based hooks:</strong> a single trusted repository with a fixed hook script does not need the extra configuration layer.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-hooks">Hooks: Lifecycle Callbacks, Isolation, and the Trust Boundary</a> — the current hook lifecycle, isolation, and trust boundary.</li>
+<li><a class="xref" href="#ch-credential-helpers">Credential helpers</a> — the current credential protocol.</li>
+<li><a class="xref" href="#ch-remote-helpers">remote helper</a> — the transport-side process protocol.</li>
+<li><a class="xref" href="#ch-repository-discovery-trust">&quot;Which repository am I in&quot; is also a trust decision</a> — why running code from a repository is a trust decision.</li>
+<li><a class="xref" href="#ch-evolution-security">Evolution of security and trust boundaries</a> — the incident-driven side of extension trust.</li>
+</ul></section><section class="chapter" id="ch-evolution-security"><h1 data-run="Chapter 83. Evolution of security and trust boundaries"><span class="cn">Chapter 83</span>Evolution of security and trust boundaries</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-SEC-001">GIT-SEC-001</a> · <a class="gene-ref" href="#gene-GIT-SEC-003">GIT-SEC-003</a> · <a class="gene-ref" href="#gene-GIT-SEC-004">GIT-SEC-004</a> · <a class="gene-ref" href="#gene-GIT-SEC-005">GIT-SEC-005</a> · <a class="gene-ref" href="#gene-GIT-SEC-007">GIT-SEC-007</a> · <a class="gene-ref" href="#gene-GIT-SEC-008">GIT-SEC-008</a> · <a class="gene-ref" href="#gene-GIT-EVOL-004">GIT-EVOL-004</a></p><div class="abstract">Git&#x27;s security posture evolved by incident and boundary discovery: collision-detecting SHA-1 in 2017, compile-time banning in 2018, ownership checks and safe.directory in 2022, ownership checks for local clones and hook trust refinement in 2024, and credential and bundle-URI hardening in 2024–2025. Each fix names a trust boundary that was implicit.</div><p>Security is not a part of the code in the way storage or transport is; it is a property of every boundary. Git's security history is a sequence of discovered boundaries: the repository owner, the hook path, the credential protocol, the bundle-URI writer, the path parser. The current code shows the checks; the history shows which incident or design review produced each one.</p>
+<h2>The problem this part solves</h2>
+<p>A version-control system reads untrusted paths, URLs, object streams, and configuration from repositories that may belong to someone else. It also executes extension code (hooks, helpers) and writes files based on names supplied by the repository. The design problem is to decide, at each boundary, what is trusted, what is validated, and what is refused; and to add those checks without breaking legitimate workflows.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017-03-16</td>
+<td><a href="https://github.com/git/git/commit/28dc98e343">git@28dc98e343</a></td>
+<td>Collision-detecting SHA-1 (sha1dc) is adopted after SHAttered.</td>
+</tr>
+<tr>
+<td>2018-07-26</td>
+<td><a href="https://github.com/git/git/commit/c8af66ab8">git@c8af66ab8</a></td>
+<td><code>banned.h</code>: unsafe C string functions are banned at compile time.</td>
+</tr>
+<tr>
+<td>2022-03-02</td>
+<td><a href="https://github.com/git/git/commit/8959555ce">git@8959555ce</a></td>
+<td>Ownership check for the top-level directory (<code>safe.directory</code>).</td>
+</tr>
+<tr>
+<td>2024-04-13</td>
+<td><a href="https://github.com/git/git/commit/9e65df5ea">git@9e65df5ea</a></td>
+<td>Ownership checks extended to local clones.</td>
+</tr>
+<tr>
+<td>2024-05-20</td>
+<td><a href="https://github.com/git/git/commit/873a466ea">git@873a466ea</a></td>
+<td>Clone drops protections where hooks are not run: the trust model is refined, not just tightened.</td>
+</tr>
+<tr>
+<td>2024-11-04</td>
+<td><a href="https://github.com/git/git/commit/b01b9b81d">git@b01b9b81d</a></td>
+<td>Credential protocol rejects carriage returns by default.</td>
+</tr>
+<tr>
+<td>2025-05-28</td>
+<td><a href="https://github.com/git/git/commit/d2bc61fcab">git@d2bc61fcab</a></td>
+<td>Bundle-URI arbitrary-write fix (CVE-driven).</td>
+</tr>
+<tr>
+<td>2025-07-08</td>
+<td><a href="https://github.com/git/git/commit/3f07230844">git@3f07230844</a></td>
+<td><code>open</code>/<code>exec</code> hardening series (CVE-driven).</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>Collision detection and compile-time banning (2017–2018)</h3>
+<p>After SHAttered, Git adopts a collision-detecting SHA-1 implementation and plans the SHA-256 migration. The lesson is that a hash used as an identity is a security primitive, not just a naming function. <code>banned.h</code> then bans unsafe C string functions at compile time, which prevents whole classes of bugs before they reach review. Both are examples of defense in depth: one defends the identity algorithm, the other defends the code that handles input.</p>
+<h3>Ownership and safe.directory (2022)</h3>
+<p>Git used to trust the repository it found. The ownership check makes discovery a trust decision: if the repository is not owned by the current user, Git refuses to operate unless the path is explicitly allowed. The immediate opt-out (<code>safe.directory=*</code>) acknowledges that the check broke CI and container workflows. The later leading-path glob support narrows the exception. The evolution is a template for a security default: check by default, explain the refusal, provide a narrow exception, and iterate on the exception.</p>
+<h3>Clone and hook trust refinement (2024)</h3>
+<p>Ownership checks extend to local clones, and clone drops some protections where hooks are not run. The second change is important: security is not "tighten everything"; it is "check the boundary that actually matters". If a code path does not execute hooks, it does not need the hook protection, and removing it avoids breaking legitimate use.</p>
+<h3>Credential and bundle-URI hardening (2024–2025)</h3>
+<p>The credential protocol rejects carriage returns by default, closing a class of injection through helper output. Bundle-URI fixes an arbitrary-write path. The <code>open</code>/<code>exec</code> hardening series reduces the ways a repository can influence which program is executed. These are CVE-driven changes: each one names a specific boundary and adds a check, rather than redesigning the whole system.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>Security evolves by incident and boundary.</strong> Each fix names a trust boundary that was implicit: repository ownership, hook execution, credential input, bundle-URI writes.</li>
+<li><strong>Default-on hardening needs an escape hatch.</strong> <code>safe.directory</code> broke some workflows and immediately gained an explicit opt-out; the escape hatch must be narrow and auditable.</li>
+<li><strong>Defense in depth is layered.</strong> <code>banned.h</code> prevents classes of bugs at compile time; fsck validates data; path checks validate runtime input; no single layer is sufficient.</li>
+<li><strong>Compatibility is a security cost.</strong> Refusing unsafe behavior can break legitimate setups; the design must distinguish "untrusted repository" from "trusted but unusual".</li>
+<li><strong>Refinement is part of security.</strong> The 2024 clone change removes protections where they are not needed; a security model that only tightens becomes unusable.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Identify the trust boundary before adding a check.</strong> "Untrusted repository" and "untrusted network peer" are different boundaries; a check for one may be irrelevant to the other.</li>
+<li><strong>Make the refusal diagnosable.</strong> A security check that fails silently is an operational risk; say what was checked and how to allow it deliberately.</li>
+<li><strong>When not to copy <code>safe.directory=*</code>:</strong> it disables the check; it is for a controlled CI account, not a shared host.</li>
+<li><strong>When not to add a runtime check:</strong> if a class of bug can be banned at compile time or by the type system, do that first; runtime checks are for boundaries the compiler cannot see.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-repository-discovery-trust">&quot;Which repository am I in&quot; is also a trust decision</a> — the ownership and discovery trust boundary.</li>
+<li><a class="xref" href="#ch-path-and-input-security">Untrusted input</a> — path and input validation.</li>
+<li><a class="xref" href="#ch-resource-limits-untrusted-input">Resource ceilings</a> — bounding format-legal but unbounded input.</li>
+<li><a class="xref" href="#ch-signatures-and-trust">Signatures and trust</a> — signatures, validity, and trust.</li>
+<li><a class="xref" href="#ch-credential-helpers">Credential helpers</a> — the credential protocol.</li>
+<li><a class="xref" href="#ch-evolution-layout-config">Evolution of repository layout, config, discovery, and attributes</a> — the config and discovery side of the same history.</li>
+</ul></section><section class="chapter" id="ch-evolution-practice"><h1 data-run="Chapter 84. Evolution of engineering practice: portability, build, tests, tracing"><span class="cn">Chapter 84</span>Evolution of engineering practice: portability, build, tests, tracing</h1><p class="chapter-genes"><span class="glabel">Genes:</span> <a class="gene-ref" href="#gene-GIT-TEST-001">GIT-TEST-001</a> · <a class="gene-ref" href="#gene-GIT-PRAC-001">GIT-PRAC-001</a> · <a class="gene-ref" href="#gene-GIT-PRAC-002">GIT-PRAC-002</a> · <a class="gene-ref" href="#gene-GIT-PRAC-003">GIT-PRAC-003</a> · <a class="gene-ref" href="#gene-GIT-OBS-001">GIT-OBS-001</a> · <a class="gene-ref" href="#gene-GIT-API-001">GIT-API-001</a> · <a class="gene-ref" href="#gene-GIT-API-002">GIT-API-002</a></p><div class="abstract">The test framework arrived in 2005, CodingGuidelines in 2007, trace2 in 2019, CMake in 2020, scalar in 2022, Meson in 2024, Rust infrastructure in 2025, and geometric maintenance as the default in 2026. This part has the most commits because it is the substrate every other part depends on; its evolution is about adding build systems and languages incrementally, not replacing them.</div><p>This part is the least glamorous and the most consequential. Tests, portability, build systems, tracing, and diagnostics are what allow the other parts to be rewritten. The commit count is 35,640, 43% of the history, because almost every change touches a test or a portability shim. The history is not a sequence of dramatic algorithms; it is a sequence of investments that made the dramatic changes possible.</p>
+<h2>The problem this part solves</h2>
+<p>A long-lived C project has to build on many platforms, run tests in a reproducible sandbox, diagnose performance and failures in the field, and adopt new tools without a flag day. The design problem is to keep the substrate stable enough that the rest of the system can change, while adding new build systems, languages, and observability without doubling the maintenance burden.</p>
+<h2>Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005-05-13</td>
+<td><a href="https://github.com/git/git/commit/e1970ce43">git@e1970ce43</a></td>
+<td>Test framework (take two): shell-based tests become the norm.</td>
+</tr>
+<tr>
+<td>2007-11-08</td>
+<td><a href="https://github.com/git/git/commit/6d0618a82">git@6d0618a82</a></td>
+<td><code>CodingGuidelines</code>: conventions become a reviewed document.</td>
+</tr>
+<tr>
+<td>2019-02-22</td>
+<td><a href="https://github.com/git/git/commit/ee4512ed4">git@ee4512ed4</a></td>
+<td>trace2: a combined tracing facility for performance and diagnostics.</td>
+</tr>
+<tr>
+<td>2020-06-12</td>
+<td><a href="https://github.com/git/git/commit/061c2240b">git@061c2240b</a></td>
+<td>CMake support: a second build system is added, not substituted.</td>
+</tr>
+<tr>
+<td>2022-09-02</td>
+<td><a href="https://github.com/git/git/commit/7b5c93c6c">git@7b5c93c6c</a></td>
+<td>Scalar is included in the standard build: opinionated defaults for large repositories.</td>
+</tr>
+<tr>
+<td>2024-12-06</td>
+<td><a href="https://github.com/git/git/commit/904339edb">git@904339edb</a></td>
+<td>Meson build system.</td>
+</tr>
+<tr>
+<td>2025-10-02</td>
+<td><a href="https://github.com/git/git/commit/c184795fc">git@c184795fc</a></td>
+<td>Rust infrastructure, starting with a varint test balloon.</td>
+</tr>
+<tr>
+<td>2026-02-24</td>
+<td><a href="https://github.com/git/git/commit/452b12c2e0">git@452b12c2e0</a></td>
+<td>Geometric maintenance becomes the default strategy.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turning points</h2>
+<h3>The test framework (2005)</h3>
+<p>The shell-based test framework arrives in May 2005, one month after the initial revision. It gives every change a reproducible sandbox and a way to encode a bug as a test. The framework grows into thousands of test scripts, and it is the reason Git can rewrite core algorithms (merge-ort, reftable, sparse-index) with confidence. The cost is a large, slow test suite and a test harness that is itself a program to maintain.</p>
+<h3>CodingGuidelines (2007)</h3>
+<p><code>CodingGuidelines</code> turns conventions into a reviewed document: naming, memory ownership, error handling, and portability rules. It is not enforced by the compiler, but it gives reviewers a shared reference. The evolution is a move from tacit style to explicit policy, which is necessary when the contributor base grows.</p>
+<h3>trace2 (2019)</h3>
+<p>trace2 provides a structured event stream for performance and diagnostics, with a session lineage and multiple output targets. It replaces ad hoc tracing with a common facility. The lesson is that observability is a feature: a system this large cannot be debugged from the outside without a stable event model and privacy boundaries.</p>
+<h3>Build systems: CMake, Meson, Rust (2020–2025)</h3>
+<p>CMake arrives in 2020 as an alternative to Make, Meson in 2024, and Rust infrastructure in 2025. None of them replaces Make immediately; they are added incrementally, with CI coverage. Rust begins as a varint test balloon, not a rewrite. The pattern is the same as the other parts: bring the new tool up beside the old one, prove it on a small surface, and only then expand.</p>
+<h3>Scalar and geometric maintenance (2022–2026)</h3>
+<p>Scalar packages opinionated defaults for large repositories: partial clone, sparse checkout, fsmonitor, and background maintenance. Geometric maintenance becomes the default in 2026. These are product-level changes built on the mechanisms in other parts; they show that the practice layer is not only tests and build, but also the delivery of recommended defaults.</p>
+<h2>What the evolution teaches</h2>
+<ul>
+<li><strong>The test harness is a force multiplier.</strong> Shell tests, test helpers, and a large <code>t/</code> suite let Git rewrite core algorithms with confidence.</li>
+<li><strong>Portability is an explicit layer.</strong> <code>compat/</code> isolates platform differences; new platforms add code there, not scattered <code>#ifdef</code>s.</li>
+<li><strong>Build systems are added incrementally.</strong> Make remained; CMake and Meson arrived as alternatives. Rust is being introduced as a test balloon, not a flag-day rewrite.</li>
+<li><strong>Observability is a feature.</strong> trace2 made performance and failure diagnosis a first-class output, which is necessary for a system this large.</li>
+<li><strong>The substrate has the most commits because it is touched by everything.</strong> Do not mistake volume for importance, but do not underestimate the substrate either.</li>
+</ul>
+<h2>Design lessons and boundaries</h2>
+<ul>
+<li><strong>Multiple build systems drift.</strong> Every new build path must be kept in CI, or it becomes a stale second source. Git pays this cost with CMake, Meson, and Make in parallel.</li>
+<li><strong>A new language adds toolchain and portability cost.</strong> Git's incremental Rust approach limits the cost but does not eliminate it.</li>
+<li><strong>When not to add a build system:</strong> if the existing build works on all target platforms and the new system does not unlock a required platform or tool, it is maintenance without a payoff.</li>
+<li><strong>When not to rewrite in a new language:</strong> a test balloon is cheap; a flag-day rewrite of a twenty-year-old C codebase is not.</li>
+<li><strong>When not to trust the test suite alone:</strong> tests encode known cases; security and compatibility need adversarial review and real-world deployment.</li>
+</ul>
+<h2>Related chapters</h2>
+<ul>
+<li><a class="xref" href="#ch-test-harness">The test system</a> — the current test framework and its checks.</li>
+<li><a class="xref" href="#ch-portability-compat-layer">Portability</a> — the current compatibility layer.</li>
+<li><a class="xref" href="#ch-observability-trace2">Observability</a> — the current tracing facility.</li>
+<li><a class="xref" href="#ch-c-api-hygiene">Coding discipline</a> — the current code-level discipline.</li>
+<li><a class="xref" href="#ch-scalar-opinionated-defaults">scalar: Packaging the Best Practices for Large Repositories into One Tool</a> — the current packaged defaults for large repositories.</li>
+</ul></section><section class="part"><div class="part-title">Epilogue and Appendix</div><div class="part-why">Bring the book back to the reader&#x27;s actions: the ledger design playbook as the epilogue and the audit checklist as the appendix.</div><ol><li>Chapter 85. Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process</li><li>Chapter 86. Auditable ledger checklist: what Git provides and what it lacks</li></ol></section><section class="chapter" id="ch-ledger-design-playbook"><h1 data-run="Chapter 85. Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process"><span class="cn">Chapter 85</span>Ledger design playbook: reading Git&#x27;s lessons through the ledger&#x27;s own process</h1><div class="abstract">Every page on this dossier ends with a section on using it for a ledger; this chapter rearranges those sections by the ledger&#x27;s own process: how a record takes shape, how it is ingested, where the current state lives, how to reconcile and sync, how to correct, how to close the books and publish, how to archive and organize, how to migrate from an old system and interoperate with external ones, and how to operate and troubleshoot; each step has three columns: practices that can be copied from Git as is, things that must change, and things Git does not provide that the ledger must add itself, with links to the chapters that expand them.</div><p>Git is a chain ledger that has been used for twenty years: records are immutable, named by content, and each record writes the hash of the previous one. But it was designed for source-code collaboration, and many of its choices do not suit financial transaction flows, operation logs, or compliance records. <a class="xref" href="#ch-git-inspired-architecture">An Architect&#x27;s Guide</a> summarizes the lessons by Git's layers, <a class="xref" href="#ch-design-question-index">Design Question Navigator</a> gives reading paths by target system, and <a class="xref" href="#ch-auditability-checklist">Auditable ledger checklist</a> starts from the auditor's questions; this chapter switches to <strong>the bookkeeper's and ledger designer's point of view</strong>, walking through the whole process of one record from creation to archiving. Each step has three columns: <strong>copy as is</strong> (Git's approach can be used directly), <strong>needs change</strong> (the idea works but the rules must be tightened), <strong>add yourself</strong> (Git does not provide it). It is an index; the evidence and cost of every conclusion live in the linked pages.</p>
 <h2>The problem it solves</h2>
 <ul>
 <li>People building a ledger do not care about Git's subsystem boundaries; they care how each step of their own process should be designed.</li>
@@ -5920,7 +7337,7 @@ cas_update(pointers, expected_old, new)      # see the pointer pattern
 <li><a class="xref" href="#ch-auditability-checklist">Auditable ledger checklist</a>: a checklist that starts from the auditor's seven questions.</li>
 <li>The six pattern chapters: <a class="xref" href="#ch-pattern-content-addressed-store">Pattern: Content-Addressed Immutable Storage</a>, <a class="xref" href="#ch-pattern-causal-history-dag">Pattern: Causal History DAG and Compute-Then-Apply Merging</a>, <a class="xref" href="#ch-pattern-immutable-core-mutable-pointers">Pattern: Immutable Core + Mutable Pointers (CAS and Append-Only Journal)</a>, <a class="xref" href="#ch-pattern-derived-indexes">Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)</a>, <a class="xref" href="#ch-pattern-set-reconciliation-sync">Pattern: Replica Sync by Set-Difference Negotiation</a>, <a class="xref" href="#ch-pattern-format-as-contract">Pattern: Format as Contract (Evolution, Layered Interfaces, and Trust Boundaries)</a>.</li>
 <li><a class="xref" href="#ch-batch-interfaces-for-machines">Batch Interfaces for Machines</a>: shapes a batch ingestion interface can borrow: whole-batch atomicity, a prior state per entry, and separate prepare and commit.</li>
-</ul></section><section class="chapter" id="ch-auditability-checklist"><h1 data-run="Chapter 72. Auditable ledger checklist: what Git provides and what it lacks"><span class="cn">Chapter 72</span>Auditable ledger checklist: what Git provides and what it lacks</h1><div class="abstract">Collects Git&#x27;s audit-related mechanisms into one checklist: content integrity (hashing, fsck), history integrity (the parent-pointer chain), provenance (signatures, push certificates), state-change records (compare-and-swap, reflog, ref-transaction hooks), admission (quarantine, receive-side checks), notes and errata (notes, replace), runtime evidence (trace2 session lineage), and retention and deletion (the gc grace period); and points out item by item what Git does not provide and a ledger system must add itself: trusted time, total order, mandatory signing, and a server-side tamper-resistant change log.</div><p>This is a summary page, written for people designing an "auditable ledger" and for the agents working for them. Earlier chapters separately cover Git's content addressing, signatures, refs, hooks, observability, and other mechanisms, and each mentions auditing only from its own angle. This chapter takes a different angle: <strong>which questions an auditor will ask, which Git mechanism answers each, how far the answer goes, and where you must fill the gap yourself</strong>. Use it by walking your own system row by row: every row either has a corresponding mechanism, or explicitly records "not provided, because ...".</p>
+</ul></section><section class="chapter" id="ch-auditability-checklist"><h1 data-run="Chapter 86. Auditable ledger checklist: what Git provides and what it lacks"><span class="cn">Chapter 86</span>Auditable ledger checklist: what Git provides and what it lacks</h1><div class="abstract">Collects Git&#x27;s audit-related mechanisms into one checklist: content integrity (hashing, fsck), history integrity (the parent-pointer chain), provenance (signatures, push certificates), state-change records (compare-and-swap, reflog, ref-transaction hooks), admission (quarantine, receive-side checks), notes and errata (notes, replace), runtime evidence (trace2 session lineage), and retention and deletion (the gc grace period); and points out item by item what Git does not provide and a ledger system must add itself: trusted time, total order, mandatory signing, and a server-side tamper-resistant change log.</div><p>This is a summary page, written for people designing an "auditable ledger" and for the agents working for them. Earlier chapters separately cover Git's content addressing, signatures, refs, hooks, observability, and other mechanisms, and each mentions auditing only from its own angle. This chapter takes a different angle: <strong>which questions an auditor will ask, which Git mechanism answers each, how far the answer goes, and where you must fill the gap yourself</strong>. Use it by walking your own system row by row: every row either has a corresponding mechanism, or explicitly records "not provided, because ...".</p>
 <h2>The problem it solves</h2>
 <p>An auditor facing a ledger usually asks seven questions:</p>
 <ol>
@@ -6092,7 +7509,7 @@ cas_update(pointers, expected_old, new)      # see the pointer pattern
 <li><a class="xref" href="#ch-design-question-index">Design Question Navigator</a>: choose a reading path by the type of system you are designing.</li>
 <li><a class="xref" href="#ch-ledger-design-playbook">Ledger design playbook</a>: a playbook that starts from the ledger designer's process; this chapter refines it along the audit dimension.</li>
 </ul></section>
-<section class="appendix" id="appendix-genes"><h1 class="appendix-title" data-run="Appendix: Git Design Genes"><span class="cn">Appendix</span>Git Design Genes<span class="en"></span></h1><p class="appendix-intro">This appendix collects the 59 Git design genes, grouped by the shared topic code and ordered by number within each group. Each gene corresponds to one row of the review checklist in the prologue and gives the design question, Git's answer, the code evidence, the cost, and when not to copy it, followed by the chapters in this book that discuss it. Every chapter's Genes line links here.</p><h2 class="gene-topic" id="genes-ARCH">ARCH &middot; Architecture and layering <span class="cnt">(3)</span></h2><section class="gene" id="gene-GIT-ARCH-001"><h3 class="gene-id"><span class="g">GIT-ARCH-001</span>Where the current state lives</h3><h2>The design question</h2>
+<section class="appendix" id="appendix-genes"><h1 class="appendix-title" data-run="Appendix: Git Design Genes"><span class="cn">Appendix</span>Git Design Genes<span class="en"></span></h1><p class="appendix-intro">This appendix collects the 60 Git design genes, grouped by the shared topic code and ordered by number within each group. Each gene corresponds to one row of the review checklist in the prologue and gives the design question, Git's answer, the code evidence, the cost, and when not to copy it, followed by the chapters in this book that discuss it. Every chapter's Genes line links here.</p><h2 class="gene-topic" id="genes-ARCH">ARCH &middot; Architecture and layering <span class="cnt">(3)</span></h2><section class="gene" id="gene-GIT-ARCH-001"><h3 class="gene-id"><span class="g">GIT-ARCH-001</span>Where the current state lives</h3><h2>The design question</h2>
 <p>A versioned system has to answer "what is the current version" while its facts never change. If the current version is copied into every record, switching versions is a mass rewrite that cannot be atomic. Where should the mutable part live, and how large should it be?</p>
 <h2>Git's answer</h2>
 <p>The only mutable things in Git are refs and the index. A branch is a pointer file holding one object ID, sometimes symbolic (<code>ref: refs/heads/...</code>). "Switch state" is therefore an O(1) pointer write; branches, tags, and rollback are nearly free. Every pointer move is a compare-and-swap that declares the expected old value and is rejected on mismatch, and every successful move appends one journal line recording old value, new value, actor, and reason. Readers are lock-free: the new value is written to a lockfile and renamed onto the real name, so a reader sees either the complete old value or the complete new value.</p>
@@ -7547,7 +8964,7 @@ cas_update(pointers, expected_old, new)      # see the pointer pattern
 <li><a href="#gene-GIT-EVOL-002">GIT-EVOL-002</a> — format switches let one suite exercise old and new formats.</li>
 <li><a href="#gene-GIT-PRAC-003">GIT-PRAC-003</a> — the other half of quality control: errors caught before tests run.</li>
 <li><a href="#gene-GIT-ARCH-002">GIT-ARCH-002</a> — running with a derived structure on and off verifies that it agrees with the slow path.</li>
-</ul><p class="gene-chapters"><span class="glabel">Related chapters:</span> <a class="xref" href="#ch-test-harness">The test system</a></p></section><h2 class="gene-topic" id="genes-EVOL">EVOL &middot; Evolution <span class="cnt">(4)</span></h2><section class="gene" id="gene-GIT-EVOL-001"><h3 class="gene-id"><span class="g">GIT-EVOL-001</span>Swappable hash algorithm</h3><h2>The design question</h2>
+</ul><p class="gene-chapters"><span class="glabel">Related chapters:</span> <a class="xref" href="#ch-test-harness">The test system</a></p></section><h2 class="gene-topic" id="genes-EVOL">EVOL &middot; Evolution <span class="cnt">(5)</span></h2><section class="gene" id="gene-GIT-EVOL-001"><h3 class="gene-id"><span class="g">GIT-EVOL-001</span>Swappable hash algorithm</h3><h2>The design question</h2>
 <p>A content-addressed store makes the hash function the name of every record, and every record that refers to another embeds that name. The algorithm will eventually weaken, but replacing it renames all of history at once, while peers, servers, and tools migrate on their own schedules. Can the identity algorithm be swapped later without requiring the whole world to change on the same day?</p>
 <h2>Git's answer</h2>
 <p>The algorithm is an entry in a function table. <code>struct git_hash_algo</code> holds the name, a four-byte format ID, the raw and hex lengths, the init/update/final pointers, and the well-known IDs of the empty tree and empty object under that algorithm; <code>struct object_id</code> is sized for the longest algorithm and carries an algorithm number. Hard-coded 20-byte and 40-hex assumptions are replaced by an abstract length. One algorithm is used per repository, declared as repository format version 1 plus <code>extensions.objectFormat</code>, and <code>extensions.compatObjectFormat</code> when interoperability is wanted, so older software refuses the repository instead of misreading a 64-bit name.</p>
@@ -7660,7 +9077,40 @@ cas_update(pointers, expected_old, new)      # see the pointer pattern
 <li><a href="#gene-GIT-DATA-001">GIT-DATA-001</a> — why the algorithm is baked into every ID and every internal reference.</li>
 <li><a href="#gene-GIT-ARCH-002">GIT-ARCH-002</a> — the old-to-new mapping is recomputable derived data, not trusted state.</li>
 <li><a href="#gene-GIT-EVOL-003">GIT-EVOL-003</a> — the same staged-switch discipline applied to an internal representation.</li>
-</ul><p class="gene-chapters"><span class="glabel">Related chapters:</span> <a class="xref" href="#ch-hash-function-transition">Replacing the identity algorithm</a></p></section><h2 class="gene-topic" id="genes-PRAC">PRAC &middot; Engineering practice <span class="cnt">(3)</span></h2><section class="gene" id="gene-GIT-PRAC-001"><h3 class="gene-id"><span class="g">GIT-PRAC-001</span>Error reporting conventions</h3><h2>The design question</h2>
+</ul><p class="gene-chapters"><span class="glabel">Related chapters:</span> <a class="xref" href="#ch-hash-function-transition">Replacing the identity algorithm</a></p></section><section class="gene" id="gene-GIT-EVOL-005"><h3 class="gene-id"><span class="g">GIT-EVOL-005</span>Staged replacement of a core algorithm or storage backend</h3><h2>The design question</h2>
+<p>A long-lived system eventually has to replace something central: the merge algorithm, the ref storage backend, the object store, the default garbage-collection policy. A flag-day rewrite makes every user a beta tester; keeping both implementations forever doubles the bug and test surface. How do you move the installed base from the old design to the new one without a flag day and without maintaining two designs indefinitely?</p>
+<h2>Git's answer</h2>
+<p>Git separates the replacement into stages, and makes each stage independently reviewable and reversible.</p>
+<p>First, the new implementation is brought up <strong>behind the old interface</strong>. <code>merge-ort</code> began as an empty implementation of the existing merge API, so the same callers and the same test suite could exercise it while it grew. The strategy table still lists both <code>recursive</code> and <code>ort</code>; the caller selects one name.</p>
+<p>Second, the <strong>default switch is its own step</strong>. The switch from <code>recursive</code> to <code>ort</code> was a separate merge topic (<code>en/ort-becomes-the-default</code>), not a side effect of the rewrite. A user or a script that names <code>recursive</code> explicitly still gets the old behavior; only the default changes.</p>
+<p>Third, the old path stays through a <strong>shadow period</strong>. <code>merge-recursive</code> survived for years after <code>ort</code> became the default, so regressions could be compared and, if necessary, worked around. Only when the old path is no longer needed is it deleted, in one commit that removes thousands of lines.</p>
+<p>The same shape appears elsewhere. The reftable library was merged years before the reftable ref backend became selectable, and the backend is selected by a repository extension, so old repositories keep the files backend. Cruft packs became the default only after the mechanism and its mtime side data had shipped, and <code>gc.cruftPacks</code> remains a config knob. Breaking changes that cannot be staged this way are registered in <code>Documentation/BreakingChanges.adoc</code>, implemented behind <code>WITH_BREAKING_CHANGES</code>, and exercised by CI; a command slated for removal can ask users to confirm with <code>--i-still-use-this</code>, which measures real usage before the deletion is made final.</p>
+<h2>Evidence</h2>
+<ul>
+<li><code>git@03b4152:builtin/merge.c#L101-L109</code> — the strategy table keeps <code>recursive</code> and <code>ort</code> side by side; the new implementation is selectable by name.</li>
+<li><code>git@03b4152:builtin/merge.c#L178-L185</code> — when the configured default is <code>ort</code>, an explicit request for <code>recursive</code> is redirected to <code>ort</code>: the default and the explicit name are separate decisions.</li>
+<li><code>git@03b4152:builtin/merge.c#L800-L834</code> — the two-head merge path calls <code>merge_ort_recursive</code> while preserving the old call shape.</li>
+<li><code>git@03b4152:builtin/gc.c#L123-L143</code> — <code>cruft_packs</code> defaults to 1, but remains a field read from <code>gc.cruftPacks</code>, so the policy can be turned off.</li>
+<li><code>git@03b4152:setup.c#L690-L706</code> — ref storage is a repository extension (<code>extensions.refStorage</code>), so a repository opts into the new backend instead of being migrated by the binary alone.</li>
+<li><code>git@03b4152:Documentation/BreakingChanges.adoc#L62-L78</code> — breaking changes are guarded by <code>WITH_BREAKING_CHANGES</code> and exercised by a CI job, so the eventual break is prepared over time.</li>
+<li><code>git@03b4152:Documentation/BreakingChanges.adoc#L243-L268</code> — a command nominated for removal first warns, then dies unless the user passes <code>--i-still-use-this</code>: usage is measured before deletion.</li>
+</ul>
+<h2>Cost</h2>
+<p>Keeping two implementations alive for years doubles the test matrix and lets the old path drift; a bug fixed in one may not be fixed in the other. Every extra config knob multiplies the states users can be in, and the default switch has to be explained in release notes and advice messages for a long time. Deletion is itself a breaking change: scripts that named the old strategy or the old command stop working, so the removal needs a major-version boundary or a long warning period. The shadow period also costs reviewer attention: every change to the shared interface must be checked against both paths.</p>
+<h2>When not to</h2>
+<ul>
+<li>A young system with no installed base and no third-party scripts: one switch and a migration note are enough; a years-long shadow period is pure overhead.</li>
+<li>A small, well-tested algorithm where the old and new versions can be compared by one differential test: keep the old version only in the test, not in production.</li>
+<li>A security fix: it is the explicit exception to "wait for a major-version boundary"; the unsafe path must be removed now.</li>
+<li>A change that cannot be made behavior-compatible behind the old interface: then it is a format or protocol change, and the versioning rules of GIT-EVOL-002 apply instead.</li>
+</ul>
+<h2>Related genes</h2>
+<ul>
+<li><a href="#gene-GIT-EVOL-002">GIT-EVOL-002</a> — versioning formats and registering breaking changes.</li>
+<li><a href="#gene-GIT-EVOL-003">GIT-EVOL-003</a> — changing a representation one case at a time.</li>
+<li><a href="#gene-GIT-ARCH-002">GIT-ARCH-002</a> — why the new backend can be optional and rebuildable.</li>
+<li><a href="#gene-GIT-API-001">GIT-API-001</a> — which interface is promised stable during the transition.</li>
+</ul><p class="gene-chapters"><span class="glabel">Related chapters:</span> <a class="xref" href="#ch-evolution-dag-merge">Evolution of the commit DAG, merge, and sequencer</a>, <a class="xref" href="#ch-evolution-refs">Evolution of refs, reflog, and reftable</a>, <a class="xref" href="#ch-evolution-pack-gc">Evolution of packfiles, delta, and garbage collection</a></p></section><h2 class="gene-topic" id="genes-PRAC">PRAC &middot; Engineering practice <span class="cnt">(3)</span></h2><section class="gene" id="gene-GIT-PRAC-001"><h3 class="gene-id"><span class="g">GIT-PRAC-001</span>Error reporting conventions</h3><h2>The design question</h2>
 <p>A low-level function is called both by a command that should exit on failure and by one that should try another path, a script needs exit codes that distinguish a usage mistake from a runtime failure and a crash, and messages may carry untrusted data. Who is allowed to report an error, who decides whether the process ends, and how do you keep messages safe and machine-filterable?</p>
 <h2>Git's answer</h2>
 <p>Git classifies a failure by whose fault it is and fixes the outcome per class: <code>BUG</code> for an internal defect (carries file and line, aborts), <code>die</code> for a fatal application error (<code>fatal:</code>, exit 128), <code>usage</code> for a command-line mistake (exit 129), <code>error</code> for a non-fatal library error (prints, returns -1), <code>warning</code> for a workable-around anomaly, and <code>advice</code> as separately turn-off-able hints. Every level funnels through one exit point that assembles a fixed-size buffer, replaces control characters with <code>?</code>, records the same content into trace2, and writes once.</p>

@@ -141,7 +141,7 @@ Every gene is also a Markdown file under [`gene/`](../gene/).
 |---|---|---|
 | [`GIT-TEST-001`](../gene/GIT-TEST-001-test-matrix-pinned-inputs.md) — A test matrix over pinned inputs | 57 | [The test system: reproducible sandboxes, a switch matrix, and checks on the tests themselves](chapters/test-harness.md) |
 
-## EVOL — Evolution and compatibility (4)
+## EVOL — Evolution and compatibility (5)
 
 | Gene | Checklist row | Chapters |
 |---|---|---|
@@ -149,6 +149,7 @@ Every gene is also a Markdown file under [`gene/`](../gene/).
 | [`GIT-EVOL-002`](../gene/GIT-EVOL-002-format-versioning-evolution.md) — Format versioning and evolution | 12 | [Pattern: Format as Contract (Evolution, Layered Interfaces, and Trust Boundaries)](chapters/pattern-format-as-contract.md), [Evolution and deprecation: how a long-lived system changes defaults and retires old interfaces](chapters/evolution-and-deprecation.md), [Repository layout: the .git directory, configuration layering, alternates, and shallow/partial clones](chapters/repository-layout.md) |
 | [`GIT-EVOL-003`](../gene/GIT-EVOL-003-gradual-representation-change.md) — Gradual representation change | 33 | [Materialize only part: sparse-checkout's cone mode and the sparse index](chapters/sparse-checkout-and-cone.md) |
 | [`GIT-EVOL-004`](../gene/GIT-EVOL-004-weak-hash-migration.md) — Weak-hash migration | 37 | [Replacing the identity algorithm: a migration design from SHA-1 to SHA-256](chapters/hash-function-transition.md) |
+| [`GIT-EVOL-005`](../gene/GIT-EVOL-005-staged-replacement.md) — Staged replacement of a core algorithm or storage backend | 60 | [Evolution of the commit DAG, merge, and sequencer](chapters/evolution-dag-merge.md), [Evolution of refs, reflog, and reftable](chapters/evolution-refs.md), [Evolution of packfiles, delta, and garbage collection](chapters/evolution-pack-gc.md) |
 
 ## PRAC — Engineering practice (3)
 

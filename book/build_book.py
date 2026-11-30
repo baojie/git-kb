@@ -85,6 +85,14 @@ PARTS = [
       "attributes-per-path-policy", "hooks", "error-handling-conventions", "c-api-hygiene",
       "portability-compat-layer", "test-harness", "observability-trace2",
       "diagnostics-supportability", "evolution-and-deprecation"]),
+    ("Part IX. Evolution",
+     "How Git's own parts changed over twenty years: the timeline of each subsystem, the turning points with commit evidence, and the lessons about replacing a core design without a flag day.",
+     ["evolution-overview", "evolution-object-store", "evolution-refs",
+      "evolution-index-worktree", "evolution-dag-merge", "evolution-pack-gc",
+      "evolution-derived-indexes", "evolution-transport-interop",
+      "evolution-layout-config", "evolution-history-query",
+      "evolution-history-records", "evolution-hooks-extensions",
+      "evolution-security", "evolution-practice"]),
     ("Epilogue and Appendix",
      "Bring the book back to the reader's actions: the ledger design playbook as the epilogue and the audit checklist as the appendix.",
      ["ledger-design-playbook", "auditability-checklist"]),
@@ -99,8 +107,10 @@ each one solves, why it was made that way, what it cost, and when you should not
 <p><strong>Evidence boundary.</strong> Every conclusion in the book is supported by the Git source or
 by documentation inside the source tree. All code references point to the same version: Git v2.56.1
 (commit 03b4152). A marker of the form <code>path#L10-L20</code> in the text is a clickable link to
-the corresponding lines of that version. The source is a shallow clone, so historical questions such
-as "when was a mechanism introduced" are outside this book's scope. Where Git does not provide
+the corresponding lines of that version. The source for the mechanism chapters is a shallow clone, so historical questions such
+as "when was a mechanism introduced" are outside their scope. Part IX, "Evolution", is the
+exception: it uses a separate full-history clone of the same repository, and every commit
+citation there is checked to be an ancestor of the pinned commit. Where Git does not provide
 something a ledger may need — trusted time, a total order, compliant deletion — the book names the
 boundary instead of inventing a design.</p>
 
@@ -266,7 +276,7 @@ def build_appendix(labels):
     genes = load_genes()
     kicker, name = "Appendix", "Git Design Genes"
     intro = (
-        '<p class="appendix-intro">This appendix collects the 59 Git design genes, grouped by '
+        '<p class="appendix-intro">This appendix collects the 60 Git design genes, grouped by '
         'the shared topic code and ordered by number within each group. Each gene corresponds to '
         'one row of the review checklist in the prologue and gives the design question, Git\'s '
         'answer, the code evidence, the cost, and when not to copy it, followed by the chapters '
@@ -350,13 +360,13 @@ def main():
 
     appendix_html = build_appendix(labels)
     toc_html.append('<div class="toc-part">Appendix</div><ol><li>'
-                    '<a href="#appendix-genes">Git Design Genes (59)</a></li></ol>')
+                    '<a href="#appendix-genes">Git Design Genes (60)</a></li></ol>')
 
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Git: The Design of a Chained Ledger</title><style>{CSS}</style></head><body>
 <section class="cover"><h1>Git: The Design of a Chained Ledger</h1><div class="rule"></div>
 <div class="sub">Architectural lessons distilled from the Git source,<br>for people designing ledgers and versioned systems</div>
-<div class="meta">Evidence version: Git v2.56.1 (03b4152)<br>{n} chapters &middot; 59 genes &middot; English edition &middot; {today}</div></section>
+<div class="meta">Evidence version: Git v2.56.1 (03b4152)<br>{n} chapters &middot; 60 genes &middot; English edition &middot; {today}</div></section>
 <section class="front"><h1>Preface</h1>{PREFACE}</section>
 <section class="front toc"><h1>Contents</h1>{"".join(toc_html)}</section>
 {"".join(parts_html)}

@@ -9,7 +9,7 @@ The dossier is written for people who need to design a ledger, a versioned store
 ```
 .
 ├── book/
-│   ├── chapters/            # 72 chapters in English Markdown
+│   ├── chapters/            # 86 chapters in English Markdown
 │   ├── INDEX.md             # chapters grouped by knowledge-entry topic code
 │   ├── build_book.py        # assembles chapters into book.html (then PDF)
 │   ├── GLOSSARY.md          # terminology used throughout the book
@@ -18,7 +18,7 @@ The dossier is written for people who need to design a ledger, a versioned store
 │   └── git-design-dossier.en.html
 ├── gene/
 │   ├── README.md            # what a gene is and how the IDs are numbered
-│   ├── GIT-<TOPIC>-<NNN>-<slug>.md   # 59 design genes, one per checklist row
+│   ├── GIT-<TOPIC>-<NNN>-<slug>.md   # 60 design genes, one per checklist row
 │   └── tools/gene_map.py    # chapter to gene map, and a self-check
 ├── LICENSE                  # CC BY 4.0 for the text and the book
 └── LICENSE-MIT              # MIT for the scripts
@@ -26,11 +26,11 @@ The dossier is written for people who need to design a ledger, a versioned store
 
 ## How to read the book
 
-The book has a fixed shape: a prologue and reading guide, six cross-cutting patterns, seven parts of mechanism chapters, and an epilogue that turns the whole book into an actionable ledger design playbook plus an audit checklist.
+The book has a fixed shape: a prologue and reading guide, six cross-cutting patterns, eight parts of mechanism chapters, and an epilogue that turns the whole book into an actionable ledger design playbook plus an audit checklist.
 
 1. Start with **Chapter 1, "An Architect's Guide"**, and **Chapter 2, "Design Question Navigator"**. They give the six-layer structure, six invariants, and a review checklist, then map a target system to the chapters that matter for it.
 2. Read **Part I** (the six patterns). It is the conceptual frame for everything else; each pattern is short.
-3. Read **Parts II–VIII** as needed. Each chapter stands alone and follows the same sections: the problem, code map, key design decisions, reusable conclusions, when not to copy this, for ledger systems, comparison with AOSA, and related chapters.
+3. Read **Parts II–IX** as needed. Each chapter stands alone and follows the same sections: the problem, code map, key design decisions, reusable conclusions, when not to copy this, for ledger systems, comparison with AOSA, and related chapters.
 4. Finish with the **Ledger Design Playbook** (the epilogue) and the **Auditability Checklist** (the appendix).
 
 Every code reference has the form `git@03b4152:path#Lx-Ly` and links to the exact lines in the pinned Git tree. The pin matters: line numbers are valid only for that commit.
@@ -39,11 +39,11 @@ Every code reference has the form `git@03b4152:path#Lx-Ly` and links to the exac
 
 Every design question in the review checklist has one agent-readable *gene*, with an ID of the form `GIT-<topic>-<sequence>`. The prefix is the software segment (`GIT`); the topic code comes from a shared topic-code scheme; the sequence is zero-padded and counted within the topic. For example, `GIT-DATA-001` is the first data-model gene and `GIT-SEC-008` the eighth security gene.
 
-Chapters do not own these IDs. Each chapter frontmatter has a `genes:` list naming the genes that draw on it, plus the navigation `topic` code inherited from the earlier edition. `book/INDEX.md` groups all 59 genes by topic and links each gene to its chapters.
+Chapters do not own these IDs. Each chapter frontmatter has a `genes:` list naming the genes that draw on it, plus the navigation `topic` code inherited from the earlier edition. `book/INDEX.md` groups all 60 genes by topic and links each gene to its chapters.
 
 ## What is `gene/`
 
-`gene` holds Git's own design knowledge in the form an agent can reuse: 59 files, one per row of the review checklist. Each gene states the design question, Git's answer, the exact code evidence, the price Git paid, when not to copy it, and the related genes. They are also the map between the book's chapters and the reusable decisions.
+`gene` holds Git's own design knowledge in the form an agent can reuse: 60 files, one per row of the review checklist. Each gene states the design question, Git's answer, the exact code evidence, the price Git paid, when not to copy it, and the related genes. They are also the map between the book's chapters and the reusable decisions.
 
 The IDs use a shared topic-code scheme maintained outside this repository. `gene/tools/gene_map.py` maps chapters to genes and lints the set (ID and file name agree, topic codes are legal, every checklist row is covered, chapters exist, the body is English, citations are well-formed).
 
@@ -62,9 +62,9 @@ The script needs `markdown` and `PyYAML`; WeasyPrint produces the PDF.
 The book is published in two editions:
 
 - **English** — the primary edition, `book/git-design-dossier.en.pdf` and `book/git-design-dossier.en.html`. The chapter sources in `book/chapters/` are English.
-- **Chinese** — a translation of the same 72 chapters, `book/git-design-dossier.zh.pdf`. The Chinese PDF is the only non-English artifact in this repository; everything else — file names, README, `gene/`, chapter Markdown, scripts, commit messages — is in English.
+- **Chinese** — the same 72 mechanism chapters plus a Chinese overview of the Evolution chapter (73 chapters), `book/git-design-dossier.zh.pdf`. The Chinese PDF is the only non-English artifact in this repository; everything else — file names, README, `gene/`, chapter Markdown, scripts, commit messages — is in English.
 
-The two editions share the same pinned Git version, chapter order, code references, and conclusions. The English edition is the reference for terminology; `book/GLOSSARY.md` records the choices.
+The two editions share the same pinned Git version, chapter order, code references, and conclusions; the Chinese edition summarizes the fourteen English Evolution pages in one overview chapter. The English edition is the reference for terminology; `book/GLOSSARY.md` records the choices.
 
 ## Evidence boundary
 
