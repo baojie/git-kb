@@ -110,3 +110,4 @@ description: "Validating the format of input only answers \"is it legal\", not \
 - [[config-system]]: configuration includes.
 - [[c-api-hygiene]]: overflow checks in size arithmetic.
 - [[portability-compat-layer]]: another example of a ceiling that varies by platform.
+- Redis code-level dossier: [Pattern: Bounded Buffers and Backpressure](https://redis.memify.wiki/#/wiki/pattern-bounded-buffer-backpressure) — per-class output limits and client eviction under memory pressure.

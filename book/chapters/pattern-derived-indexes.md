@@ -102,3 +102,4 @@ The key here is that the slow path must remain available and be covered by tests
 - [[pattern-content-addressed-store]]: why compression does not affect identity.
 - [[pattern-causal-history-dag]]: how generations prune graph queries.
 - [[multi-pack-index]]: a clean sample of a derived index: deletable, rebuildable, and only a performance loss when behind.
+- Redis code-level dossier: [Pattern: Append-Only Log Plus Compaction](https://redis.memify.wiki/#/wiki/pattern-append-only-log-compaction) — the base-plus-increment form in AOF rewrite and RDB snapshots.

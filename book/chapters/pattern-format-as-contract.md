@@ -97,3 +97,4 @@ When designing a contract for a new system, it is advisable to write the followi
 - [[plumbing-porcelain]], [[transport-protocol]], [[repository-layout]], [[hooks]]: the details of each contract in Git.
 - [[pattern-content-addressed-store]]: algorithm prefixes and canonical encoding.
 - [[pattern-set-reconciliation-sync]]: where capability negotiation sits in the sync protocol.
+- Redis code-level dossier: [Pattern: The Stored Format Is a Contract](https://redis.memify.wiki/#/wiki/pattern-format-as-contract) — the same contract pattern applied to RDB, AOF, RESP, and module data.
