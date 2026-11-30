@@ -21,7 +21,25 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHAPTERS = os.path.join(HERE, "chapters")
 OUT = os.path.join(HERE, "git-design-dossier.en.html")
+GENES = os.path.join(os.path.dirname(HERE), "gene")
 PIN = "03b4152"
+
+# Genes are grouped by the shared topic code; order follows the topic-code
+# specification, and each group is ordered by gene number.
+TOPIC_ORDER = ["GUID", "ARCH", "DATA", "STOR", "TXN", "VER", "QRY", "EXEC", "CONC",
+               "MEM", "COMM", "DIST", "PERF", "RELY", "SEC", "API", "EXT", "CFG",
+               "OBS", "TEST", "EVOL", "PRAC"]
+TOPIC_NAME = {
+    "GUID": "Identity and identifiers", "ARCH": "Architecture and layering",
+    "DATA": "Data and identity", "STOR": "Storage and durability",
+    "TXN": "Transactions", "VER": "History and versions", "QRY": "Querying history",
+    "EXEC": "Execution", "CONC": "Concurrency", "MEM": "Runtime memory",
+    "COMM": "Composition and interop", "DIST": "Distribution and synchronization",
+    "PERF": "Scale and performance", "RELY": "Reliability", "SEC": "Security and trust",
+    "API": "Interfaces and contracts", "EXT": "Extensibility",
+    "CFG": "Configuration and policy", "OBS": "Observability", "TEST": "Testing",
+    "EVOL": "Evolution", "PRAC": "Engineering practice",
+}
 
 PARTS = [
     ("Prologue and Reading Guide",
@@ -165,6 +183,26 @@ blockquote { margin: .8em 0; padding: .1em 1em; border-left: 3px solid #c2410c; 
 h2 { font-size: 13.5pt; margin: 1.6em 0 .5em; padding-bottom: .15em; border-bottom: 0.5pt solid #ccc; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 1.3em 0 .35em; break-after: avoid; }
 h4 { font-size: 10.5pt; margin: 1em 0 .3em; break-after: avoid; }
+
+.chapter-genes { font-size: 9.2pt; color: #555; margin: -.2em 0 1em; }
+.chapter-genes .glabel { font-weight: 600; color: #9a3412; margin-right: .4em; }
+a.gene-ref { color: #9a3412; text-decoration: none; }
+a.gene-ref::after { content: " (p. " target-counter(attr(href), page) ")"; color: #999; font-size: .85em; }
+.appendix { break-before: page; }
+.appendix-title { font-size: 19pt; line-height: 1.3; margin: 0 0 .5em; string-set: chapter attr(data-run); }
+.appendix-title .cn { display: block; font-size: 10.5pt; color: #9a3412; font-weight: 600; margin-bottom: .4em; letter-spacing: .05em; }
+.appendix-title .en { display: block; font-size: 11pt; color: #777; margin-top: .25em; font-weight: 400; }
+.appendix-intro { font-size: 9.6pt; color: #444; background: #f7f5f2; border-left: 3px solid #c2410c; padding: .7em 1em; margin: .8em 0 1.2em; line-height: 1.6; }
+.gene-topic { font-size: 14pt; color: #9a3412; margin: 1.4em 0 .4em; padding-bottom: .12em; border-bottom: 1pt solid #c2410c; break-after: avoid; }
+.gene-topic .cnt { font-size: 10pt; color: #777; font-weight: 400; }
+.gene { margin: 0 0 1em; padding-bottom: .7em; border-bottom: 0.5pt solid #ddd; }
+.gene-id { font-size: 12pt; margin: .7em 0 .3em; break-after: avoid; }
+.gene-id .g { display: inline-block; margin-right: .6em; color: #9a3412; font-family: "DejaVu Sans Mono",monospace; font-size: 10pt; }
+.gene h2 { font-size: 10pt; margin: .7em 0 .2em; padding: 0; border-bottom: none; color: #444; letter-spacing: .02em; break-after: avoid; }
+.gene p, .gene li { font-size: 9.7pt; line-height: 1.55; }
+.gene code { font-size: 0.8em; }
+.gene-chapters { font-size: 9.2pt; color: #555; margin-top: .5em; }
+.gene-chapters .glabel { font-weight: 600; color: #444; }
 """
 
 
@@ -203,6 +241,67 @@ def short(label):
     return head if len(label) > 40 and len(head) >= 8 else label
 
 
+def load_genes():
+    """Read gene/GIT-*.md, ordered by (topic order, gene number)."""
+    genes = []
+    for f in glob.glob(os.path.join(GENES, "GIT-*.md")):
+        text = open(f, encoding="utf-8").read()
+        _, fm, body = text.split("---", 2)
+        genes.append((yaml.safe_load(fm), body.strip()))
+    genes.sort(key=lambda g: (
+        TOPIC_ORDER.index(g[0]["topic"]) if g[0].get("topic") in TOPIC_ORDER else 99,
+        g[0].get("id", "")))
+    return genes
+
+
+def gene_body_html(body):
+    """Render a gene body; turn Related genes' relative .md links into appendix anchors."""
+    body = re.sub(r"\]\((GIT-[A-Z]+-\d{3})-[a-z0-9-]+\.md\)",
+                  lambda m: "](#gene-%s)" % m.group(1), body)
+    return markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
+
+
+def build_appendix(labels):
+    """The book's final appendix: 59 genes, grouped by topic code, ordered by number."""
+    genes = load_genes()
+    kicker, name = "Appendix", "Git Design Genes"
+    intro = (
+        '<p class="appendix-intro">This appendix collects the 59 Git design genes, grouped by '
+        'the shared topic code and ordered by number within each group. Each gene corresponds to '
+        'one row of the review checklist in the prologue and gives the design question, Git\'s '
+        'answer, the code evidence, the cost, and when not to copy it, followed by the chapters '
+        'in this book that discuss it. Every chapter\'s Genes line links here.</p>')
+    relabel, reljoin = "Related chapters", ", "
+    out = [f'<section class="appendix" id="appendix-genes">'
+           f'<h1 class="appendix-title" data-run="{html.escape(kicker)}: {html.escape(name)}">'
+           f'<span class="cn">{html.escape(kicker)}</span>{html.escape(name)}'
+           f'<span class="en"></span></h1>{intro}']
+    by_topic = {}
+    for meta, body in genes:
+        by_topic.setdefault(meta.get("topic"), []).append((meta, body))
+    for topic in TOPIC_ORDER:
+        items = by_topic.get(topic)
+        if not items:
+            continue
+        out.append(f'<h2 class="gene-topic" id="genes-{topic}">{topic} &middot; '
+                   f'{html.escape(TOPIC_NAME.get(topic, topic))} '
+                   f'<span class="cnt">({len(items)})</span></h2>')
+        for meta, body in items:
+            gid = meta["id"]
+            out.append(f'<section class="gene" id="gene-{gid}">')
+            out.append(f'<h3 class="gene-id"><span class="g">{html.escape(gid)}</span>'
+                       f'{html.escape(str(meta.get("title", "")))}</h3>')
+            out.append(gene_body_html(body))
+            rel = [f'<a class="xref" href="#ch-{s}">{html.escape(short(labels[s]))}</a>'
+                   for s in meta.get("chapters") or [] if s in labels]
+            if rel:
+                out.append(f'<p class="gene-chapters"><span class="glabel">{relabel}:</span> '
+                           f'{reljoin.join(rel)}</p>')
+            out.append('</section>')
+    out.append('</section>')
+    return "".join(out)
+
+
 def main():
     pages = load_pages()
     order = [s for _, _, ss in PARTS for s in ss]
@@ -229,9 +328,18 @@ def main():
                 f'<li><span class="num">{n}</span><a href="#ch-{s}">{html.escape(label)}</a></li>')
             items.append(f"<li>Chapter {n}. {html.escape(label)}</li>")
             desc = html.escape(str(meta.get("description", "")))
+            gene_ids = meta.get("genes") or []
+            gene_line = ""
+            if gene_ids:
+                links = " · ".join(
+                    f'<a class="gene-ref" href="#gene-{g}">{html.escape(g)}</a>'
+                    for g in gene_ids)
+                gene_line = (f'<p class="chapter-genes"><span class="glabel">Genes:</span> '
+                             f'{links}</p>')
             chapters.append(
                 f'<section class="chapter" id="ch-{s}"><h1 data-run="{html.escape(run)}. {html.escape(label)}">'
                 f'<span class="cn">{html.escape(run)}</span>{html.escape(label)}</h1>'
+                + gene_line
                 + (f'<div class="abstract">{desc}</div>' if desc else "")
                 + convert(body, labels) + "</section>")
         toc_html.append("</ol>")
@@ -240,14 +348,19 @@ def main():
             f'<div class="part-why">{html.escape(why)}</div><ol>{"".join(items)}</ol></section>'
             + "".join(chapters))
 
+    appendix_html = build_appendix(labels)
+    toc_html.append('<div class="toc-part">Appendix</div><ol><li>'
+                    '<a href="#appendix-genes">Git Design Genes (59)</a></li></ol>')
+
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Git: The Design of a Chained Ledger</title><style>{CSS}</style></head><body>
 <section class="cover"><h1>Git: The Design of a Chained Ledger</h1><div class="rule"></div>
 <div class="sub">Architectural lessons distilled from the Git source,<br>for people designing ledgers and versioned systems</div>
-<div class="meta">Evidence version: Git v2.56.1 (03b4152)<br>{n} chapters &middot; English edition &middot; {today}</div></section>
+<div class="meta">Evidence version: Git v2.56.1 (03b4152)<br>{n} chapters &middot; 59 genes &middot; English edition &middot; {today}</div></section>
 <section class="front"><h1>Preface</h1>{PREFACE}</section>
 <section class="front toc"><h1>Contents</h1>{"".join(toc_html)}</section>
 {"".join(parts_html)}
+{appendix_html}
 </body></html>"""
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(doc)
