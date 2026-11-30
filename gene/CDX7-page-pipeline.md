@@ -40,9 +40,9 @@ origin: Migrated into the shared gene library on 2026-11-30.
   shared by all projects, with no copy stored separately at each site.
 - **Each open-source repository's own knowledge entries** stay in that repository, using a three-part number `<software>-<topic>-<sequence>`:
   the first part is the software's uppercase short name, the second is the shared topic code, the third a zero-padded three-digit sequence.
-  Example form: `ACME-TOPIC-001` (the actual topic codes come from the shared specification).
+  Examples: `GIT-ARCH-001`, `REDIS-STOR-003`, `K8S-DIST-002`.
 - **The single authoritative definition of the topic code table, how the software part is chosen, the boundary decision rules and the maintenance process**
-  lives in the shared specification. This gene only references it; it does not copy the code table.
+  lives in the shared topic-code specification, reproduced in [`TOPIC-CODES.md`](TOPIC-CODES.md). This gene references it; the table is maintained in one place.
 - A knowledge entry has only one primary code; a number is never reused once published; additions and deletions only append at the end.
 
 ## Cautions

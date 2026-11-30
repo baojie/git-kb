@@ -18,7 +18,8 @@ The dossier is written for people who need to design a ledger, a versioned store
 ├── gene/
 │   ├── README.md            # index of the CDX methods
 │   ├── CDX1..CDX8*.md       # methods for distilling design knowledge from source code
-│   └── tools/               # helper scripts (reference checker, skill map)
+│   ├── TOPIC-CODES.md       # shared topic codes for per-project knowledge entries
+│   └── tools/               # helper scripts (code-reference checker)
 ├── LICENSE                  # CC BY 4.0 for the text and the book
 └── LICENSE-MIT              # MIT for the scripts
 ```
@@ -39,6 +40,8 @@ Every code reference has the form `git@03b4152:path#Lx-Ly` and links to the exac
 `gene` is the method layer. Building the book meant repeatedly asking *how* to turn source code into design knowledge, and recording the reusable answers. The `CDX` files are those methods, from pinning a source version and locating evidence, through verifying references and writing decision cards, to lifting a dossier into architecture patterns.
 
 They are written for both people and agents: an agent that has to produce the same kind of dossier on another codebase can follow them as a procedure.
+
+Per-project knowledge entries use a separate scheme, `<software>-<topic>-<sequence>` (for example `GIT-ARCH-001`). `gene/TOPIC-CODES.md` reproduces the shared topic-code table and the boundary rules; the CDX methods keep their own `CDX<N>` numbering.
 
 ## Building the book yourself
 
