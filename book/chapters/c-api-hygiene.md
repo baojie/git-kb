@@ -1,6 +1,8 @@
 ---
 id: c-api-hygiene
 type: practice
+kb_id: GIT-PRAC-003
+topic: PRAC
 label: "Coding discipline: turning \"don't write it that way\" into compile errors and CI checks"
 description: "Git constrains a large C codebase with a set of mechanical devices: banned.h turns easily misused standard functions into compile errors; strbuf replaces raw character arrays with explicit invariants; size arithmetic goes through the overflow-checked st_add/st_mult; a formatting buffer that would truncate is a BUG; BUG, die, and error each have a purpose and format rules; replacements for common idioms are expressed as Coccinelle semantic patches, and CI fails when a replaceable one is found; leak checking is a routine CI task as well."
 ---

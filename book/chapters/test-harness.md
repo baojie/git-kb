@@ -1,6 +1,8 @@
 ---
 id: test-harness
 type: practice
+kb_id: GIT-TEST-001
+topic: TEST
 label: "The test system: reproducible sandboxes, a switch matrix, and checks on the tests themselves"
 description: "Git's test suite is more than a thousand shell scripts plus a set of C unit tests: each script runs in its own \"trash directory\", with identity, time, language, and configuration all pinned down; a batch of GIT_TEST_* environment variables forces rare paths and new formats (SHA-256, reftable, split index, commit-graph) to be on, letting the same suite cover the whole matrix; and the tests themselves are checked too: &&-chain lint, only git commands allowed to fail, and hash-independent OID placeholders."
 ---

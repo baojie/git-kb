@@ -1,6 +1,8 @@
 ---
 id: fast-import-interop
 type: sync
+kb_id: GIT-DATA-009
+topic: DATA
 label: "Moving history between systems: the fast-import / fast-export stream format"
 description: "When migrating history from another version-control system (or another ledger) into Git, the hardest problems are \"how to cross-reference objects whose IDs do not exist yet\" and \"what to do when a tens-of-GB import fails midway\". fast-import's answer is a plain-text command stream: blob, commit, tag, reset and other commands arrive in order, and integer \"marks\" chosen by the frontend stand in for object IDs not yet computed; the marks table can be exported and re-imported for incremental migration; checkpoint writes the imported data and refs to disk; branches by default allow only fast-forwards; features that read or write files must be explicitly authorized; on error it writes a crash report with the most recent commands. fast-export emits the same stream in reverse, with a policy for signatures: commit signatures are stripped by default and signed tags abort by default."
 ---

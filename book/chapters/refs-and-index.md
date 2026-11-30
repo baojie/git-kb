@@ -1,6 +1,8 @@
 ---
 id: refs-and-index
 type: storage
+kb_id: GIT-DATA-004
+topic: DATA
 label: "Refs, HEAD, and the staging area"
 description: "Git compresses all mutable state into two things: refs, which point at object IDs, and a flat index with a stat cache; the former is updated by a lockfile plus compare-and-swap, and the latter is the buffer layer between the working tree and the object database."
 ---

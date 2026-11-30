@@ -1,6 +1,8 @@
 ---
 id: object-model
 type: storage
+kb_id: GIT-DATA-001
+topic: DATA
 label: "Object Model and Object Database"
 description: "Git stores everything as four kinds of immutable objects, where an object ID is the hash of \"type + length + content\"; writes are naturally idempotent, and both history and directories are built from references between objects."
 ---

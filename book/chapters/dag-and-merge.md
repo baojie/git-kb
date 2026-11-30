@@ -1,6 +1,8 @@
 ---
 id: dag-and-merge
 type: history
+kb_id: GIT-VER-001
+topic: VER
 label: "The commit DAG, merge bases, and ort merging"
 description: "Git's history is a DAG of commits linked by parent pointers; a merge first finds common ancestors on the graph, recursively combines several ancestors into one virtual ancestor, then does a three-way tree merge in memory, and only at the end touches the working tree."
 ---

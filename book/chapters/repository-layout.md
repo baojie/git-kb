@@ -1,6 +1,8 @@
 ---
 id: repository-layout
 type: storage
+kb_id: GIT-STOR-001
+topic: STOR
 label: "Repository layout: the .git directory, configuration layering, alternates, and shallow/partial clones"
 description: "Git uses a set of recognizable files to agree 'this is a repository', searching upward from the current directory and stopping at a ceiling, a filesystem boundary, or an owner mismatch; configuration layers five deep across system, global, repository, worktree, and command line; alternates, shallow, and promisor each loosen one hole in the assumption that 'the local copy owns all history', without changing the object model."
 ---

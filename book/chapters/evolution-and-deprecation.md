@@ -1,6 +1,8 @@
 ---
 id: evolution-and-deprecation
 type: practice
+kb_id: GIT-EVOL-001
+topic: EVOL
 label: "Evolution and deprecation: how a long-lived system changes defaults and retires old interfaces"
 description: "Git manages breaking changes with a documented, switched, tested process: every pending break is registered in the BreakingChanges document (even the \"decided not to deprecate\" ones), the implementation is written ahead behind the compile-time switch WITH_BREAKING_CHANGES and continuously verified by dedicated CI jobs; a command slated for removal first refuses to run and asks the user to confirm explicitly, in order to measure real usage; a default about to change is announced in advance through advice; and a new default is first packaged into feature.* for users to try."
 ---

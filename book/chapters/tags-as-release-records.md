@@ -1,6 +1,8 @@
 ---
 id: tags-as-release-records
 type: history
+kb_id: GIT-VER-004
+topic: VER
 label: "Tags: giving a moment a name that no longer moves"
 description: "A branch is a pointer that moves; a tag is a name that should not move. Git turns 'what was released' into a separate object: an annotated tag object records the tagged object, its type, the tag name, the tagger and time, a message, and an optional signature, and is itself immutable; at the ref level, tags and branches use different update rules, and an existing tag is by default not overwritten when created, fetched, or pushed; the documentation states outright that changing a published tag is a security problem, and the right move is to use a different name; fetch automatically brings back only tags that point into history I already have; describe by default accepts only annotated tags. A lightweight tag is merely a pointer, used as a private bookmark."
 ---

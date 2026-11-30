@@ -1,6 +1,8 @@
 ---
 id: ref-namespaces-multitenancy
 type: security
+kb_id: GIT-SEC-006
+topic: SEC
 label: "Multitenancy: ref namespaces, hidden refs, and the security boundary of a shared object database"
 description: "One physical repository can be split into several logical repositories with `GIT_NAMESPACE`: each has its refs under `refs/namespaces/<name>/`, `upload-pack` and `receive-pack` see only their own namespace, and the object database is shared for deduplication. Hidden refs are excluded from advertisement by prefix rules, and objects that were not advertised are not directly requestable by default. But the official documentation says outright that namespaces cannot be used for read access control; with a shared object database plus have negotiation and delta transfer, a malicious party can induce the other side to send objects that should not be shared."
 ---

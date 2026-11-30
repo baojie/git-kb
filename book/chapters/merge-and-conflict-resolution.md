@@ -1,6 +1,8 @@
 ---
 id: merge-and-conflict-resolution
 type: history
+kb_id: GIT-VER-002
+topic: VER
 label: "Merge drivers, conflict classification, and rerere"
 description: "[[dag-and-merge]] covers merging at the tree level; this chapter covers how a single file is merged, how conflicts are classified and expressed when it cannot be merged, and how Git remembers a manual resolution to replay it automatically next time: merge drivers are selected through gitattributes, binary and oversized files are downgraded automatically, conflicts are normalized and hashed into an ID, and the preimage/postimage pairs are stored in rr-cache."
 ---

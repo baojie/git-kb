@@ -1,6 +1,8 @@
 ---
 id: background-maintenance-scheduling
 type: scale
+kb_id: GIT-CONC-004
+topic: CONC
 label: "Who Triggers Background Maintenance: Do It Opportunistically, Borrow the System Scheduler, Never Stay Resident"
 description: "Git has no daemon, yet it needs to pack, collect garbage, and refresh indexes periodically. It covers this with two kinds of trigger: a foreground command checks once as it finishes (doing the small part that must complete synchronously, then detaching from the terminal to do the rest in the background), or records a job with the operating system's own scheduler (launchd, systemd timers, cron, Windows Task Scheduler), which fires hourly, daily, and weekly and runs over every registered repository; enabling scheduled maintenance turns off the foreground trigger; a per-repository lock file keeps only one maintenance run at a time and silently skips when the lock is held; the trigger minute is chosen at random to spread the peak; when writing into someone else's schedule configuration, Git touches only the section it marked."
 ---

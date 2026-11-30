@@ -1,6 +1,8 @@
 ---
 id: diagnostics-supportability
 type: practice
+kb_id: GIT-OBS-002
+topic: OBS
 label: "Supportability: collecting diagnostic information without leaking content"
 description: "Git offers two commands for asking for help: bugreport generates a text report and automatically attaches the version, system, compiler, libc, shell, and the names of enabled hooks, and the template tells the user to review it line by line and delete anything they do not want to share; diagnose generates a zip diagnostic bundle that by default contains only size and shape information (pack names and sizes, loose object counts, disk space), and only an explicit --mode=all adds some directories under .git, with the documentation warning that these are enough to reconstruct the whole repository; the bundle is packed against an empty tree and contains no working tree content; report files are created with O_EXCL and never overwrite an older report; everything writes only local files, and the user decides whom to send them to."
 ---

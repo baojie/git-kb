@@ -1,6 +1,8 @@
 ---
 id: credential-helpers
 type: security
+kb_id: GIT-SEC-005
+topic: SEC
 label: "Credential helpers: hand the secret to an external process over a line protocol"
 description: "Git does not keep passwords itself: when it needs credentials it calls one or more external helpers in configuration order, exchanging fields such as protocol, host, path, username, and password over a minimal line-oriented \"key=value\" protocol; a helper has the three actions get, store, and erase, called when credentials are needed, after successful authentication, and after failed authentication; configuration is matched by URL, and http does not use the path as a key by default; any value containing a newline is rejected, a carriage return is rejected by default, and a request missing host or protocol is refused; credentials can carry an expiry time, and a helper can ask Git to stop."
 ---

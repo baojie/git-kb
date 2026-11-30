@@ -10,6 +10,7 @@ The dossier is written for people who need to design a ledger, a versioned store
 .
 ├── book/
 │   ├── chapters/            # 72 chapters in English Markdown
+│   ├── INDEX.md             # chapters grouped by knowledge-entry topic code
 │   ├── build_book.py        # assembles chapters into book.html (then PDF)
 │   ├── GLOSSARY.md          # terminology used throughout the book
 │   ├── git-design-dossier.en.pdf   # English edition
@@ -34,6 +35,12 @@ The book has a fixed shape: a prologue and reading guide, six cross-cutting patt
 4. Finish with the **Ledger Design Playbook** (the epilogue) and the **Auditability Checklist** (the appendix).
 
 Every code reference has the form `git@03b4152:path#Lx-Ly` and links to the exact lines in the pinned Git tree. The pin matters: line numbers are valid only for that commit.
+
+## Knowledge entry IDs
+
+Every chapter carries a knowledge-entry ID of the form `GIT-<topic>-<sequence>` and a `topic` code. The prefix is the software segment (`GIT`); the topic code comes from the 22-code table in `gene/TOPIC-CODES.md`; the sequence is zero-padded and counted within the topic. For example, `GIT-ARCH-001` is the first architecture entry and `GIT-DATA-004` is the fourth data-model entry.
+
+In the chapter frontmatter the fields are `kb_id` and `topic`. The `id` field remains the chapter slug because the wiki tooling that maintains the source pages requires `id` to match the file name. `book/INDEX.md` lists all 72 entries grouped by topic code.
 
 ## What is `gene/`
 

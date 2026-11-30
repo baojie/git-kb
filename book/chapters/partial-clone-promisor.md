@@ -1,6 +1,8 @@
 ---
 id: partial-clone-promisor
 type: sync
+kb_id: GIT-DIST-002
+topic: DIST
 label: "Partial clone: promisor and on-demand backfill"
 description: "Partial clone opens a controlled hole in the assumption that every copy has the full history: at clone time a filter skips some objects, the packs fetched from the promisor remote carry a .promisor marker, and everything referenced by objects in those packs is treated as the remote promises to provide it; reading a missing object starts a child process that backfills in a batch, and fsck, rev-list and others treat promised objects differently."
 ---

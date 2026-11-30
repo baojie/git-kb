@@ -1,6 +1,8 @@
 ---
 id: rename-detection
 type: query
+kb_id: GIT-QRY-004
+topic: QRY
 label: "Rename detection: not stored, inferred afterwards, with limits on the inference"
 description: "Git's snapshot model does not record 'a rename'; a rename is inferred when comparing two trees: first find identical files by hash, then find same-named files, and only then compute a similarity matrix among the remaining candidates; similarity is approximated by counting hashes of chunks split by line or 64 bytes, with a cheap size-difference filter first; when the matrix size exceeds a limit (1000 for diff, 7000 for merge) it gives up and suggests raising it; directory renames are inferred from exact file-level renames. This is a typical approach of 'do not store what can be inferred, but give the inference a budget'."
 ---

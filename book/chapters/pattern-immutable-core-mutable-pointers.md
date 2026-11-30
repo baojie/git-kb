@@ -1,6 +1,8 @@
 ---
 id: pattern-immutable-core-mutable-pointers
 type: pattern
+kb_id: GIT-ARCH-003
+topic: ARCH
 label: "Pattern: Immutable Core + Mutable Pointers (CAS and Append-Only Journal)"
 description: "Compress all the state that \"changes\" into a small set of pointers from names to immutable IDs; every move is a compare-and-swap that declares the old value, followed by one appended journal line; make pointer storage a replaceable backend, and let the transaction layer provide hooks and quarantine checks uniformly."
 ---

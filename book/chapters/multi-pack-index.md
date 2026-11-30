@@ -1,6 +1,8 @@
 ---
 id: multi-pack-index
 type: storage
+kb_id: GIT-QRY-001
+topic: QRY
 label: "Multi-pack index: merge the catalog, not the data"
 description: "A large repository cannot afford to merge all packs into one, and once there are many packs, an object-ID lookup must flip through each pack's index; the multi-pack index writes a separate unified catalog spanning all packs without touching the data files: one ordered table of object IDs, each entry recording which pack it is in and where, so lookup is back to O(log N); it is purely derived data: every per-pack index is kept as is, deleting it loses no information, packs not registered in it keep working, a deterministic rule keeps one entry when the same object is in several packs, a hit still confirms the pack exists, and when writing a full index is too expensive it can become an append-only chain of indexes instead."
 ---

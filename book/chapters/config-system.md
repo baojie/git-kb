@@ -1,6 +1,8 @@
 ---
 id: config-system
 type: practice
+kb_id: GIT-CFG-002
+topic: CFG
 label: "The Configuration System: Layering, Conditional Includes, and Protected Configuration"
 description: "Git's configuration is a series of INI-style files read in a fixed order plus command-line arguments, with single-valued keys taking the last one seen and every value carrying its origin; include and includeIf assemble configuration by directory, branch, and remote URL conditions; security-sensitive keys are read only from the protected configuration; when writing back, a lock file plus an event parser replaces only the target lines and preserves the user's comments and layout."
 ---

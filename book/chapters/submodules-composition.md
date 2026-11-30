@@ -1,6 +1,8 @@
 ---
 id: submodules-composition
 type: history
+kb_id: GIT-ARCH-007
+topic: ARCH
 label: "Submodules: composing repositories and pinning versions"
 description: "A submodule turns 'reference a specific commit of another repository' into a special tree entry (a gitlink, mode 160000): the parent repository only pins the commit ID, does not own the other side's objects, and traversal and packing skip it; metadata such as name, path, and URL lives in the versioned .gitmodules, is cached by blob ID, can be read for any historical commit, and is copied into local config at initialization for the user to override; a submodule's git directory is kept under the parent's modules/; recursive fetch pulls only submodules whose record changed; merging submodule pointers accepts only fast-forward."
 ---

@@ -1,6 +1,8 @@
 ---
 id: batch-interfaces-for-machines
 type: practice
+kb_id: GIT-API-002
+topic: API
 label: "Batch Interfaces for Machines: One Process, a Stream of Commands, Explicit Transaction Verbs"
 description: "When scripts and services call Git, starting a process per operation is too slow and gives no atomicity across several operations. Git's low-level commands therefore offer a batch mode that reads a stream of commands from standard input: on the read side (`cat-file --batch-command`) one line is one request and one stretch of output is one answer, a miss returns one fixed-format missing line instead of failing, and a batch can be queued and answered with flush; on the write side (`update-ref --stdin`) every command carries an expected old value, the whole batch takes effect atomically by default, and start, prepare, commit, and abort put a two-phase commit in the caller's hands, each step answering ok, with an interrupted session aborting automatically; both have NUL-separated modes and dispatch through a command table."
 ---

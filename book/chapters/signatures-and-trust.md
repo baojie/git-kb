@@ -1,6 +1,8 @@
 ---
 id: signatures-and-trust
 type: security
+kb_id: GIT-SEC-004
+topic: SEC
 label: "Signatures and trust: adding \"who wrote it\" to immutable records"
 description: "A content hash only proves \"it was not changed\", not \"who wrote it\"; Git puts the signature into the commit object itself as a header field (the signature covers everything except itself), handles signature formats through a pluggable backend table (OpenPGP, X.509, SSH), and reports the verification result separately from the trust level; a push certificate uses an HMAC-bearing nonce against replay, and the result is left to a hook to decide."
 ---

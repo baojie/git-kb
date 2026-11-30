@@ -1,6 +1,8 @@
 ---
 id: blame-line-attribution
 type: query
+kb_id: GIT-QRY-005
+topic: QRY
 label: "blame: line-by-line attribution is computed, not stored"
 description: "Git does not record who wrote a line; it stores only the full content of each version, so per-line attribution is derived from history at query time. Starting from the final version it charges every line to the newest commit, then repeatedly compares the lines under a commit with its parent version and hands responsibility for every line already present in the parent to the parent commit, leaving only the lines that cannot be handed off; with several parents it tries each in turn, for renames it looks under the old name first and only then by rename, it lets an ignore list carry responsibility through formatting commits and marks lines it cannot pass, it can find moved or copied lines in other files of the same commit, and it streams results out as soon as they are determined."
 ---

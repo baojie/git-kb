@@ -1,6 +1,8 @@
 ---
 id: worktrees-shared-repo
 type: scale
+kb_id: GIT-CONC-002
+topic: CONC
 label: "One repository, many working sessions: the shared and private boundary of worktrees"
 description: "One repository can mount several working areas, each a parallel working session. Git uses a path table to specify item by item which things under `.git` are shared (objects, most refs, configuration, hooks) and which are private to each worktree (HEAD, the index (staging area), `refs/worktree`, temporary refs of bisect and rebase), and ref names themselves are shared or private by prefix; a branch can be checked out in only one worktree at a time; gc treats the HEAD and index of every worktree as roots of reachability; a worktree that no longer exists is cleaned up safely by \"lock marker + back-pointer file + three-month grace period\"; and per-worktree configuration requires a repository format extension first, together with moving settings that would break other worktrees."
 ---

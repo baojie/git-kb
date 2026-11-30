@@ -1,6 +1,8 @@
 ---
 id: refs-reftable-transactions
 type: storage
+kb_id: GIT-TXN-001
+topic: TXN
 label: "reftable: ref transactions on an immutable stack of tables"
 description: "Loose files plus packed-refs are both slow and hard to update atomically with hundreds of thousands of refs; reftable stores refs and reflogs in sorted immutable binary tables, with the table-name list tables.list as the only mutable point, a transaction as writing one new table plus atomically changing the list, deletion as a tombstone, background compaction by geometric progression, essentially an LSM tree customized for refs."
 ---

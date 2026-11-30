@@ -1,6 +1,8 @@
 ---
 id: pattern-content-addressed-store
 type: pattern
+kb_id: GIT-ARCH-001
+topic: ARCH
 label: "Pattern: Content-Addressed Immutable Storage"
 description: "Define a record's identity as the hash of \"type + length + canonical content\", make writes lock-free and idempotent, and let anyone verify on read; for this to hold, serialization must be unique, the hash algorithm must be replaceable, and storage location must be decoupled from identity."
 ---

@@ -1,6 +1,8 @@
 ---
 id: ident-and-time-recording
 type: history
+kb_id: GIT-VER-003
+topic: VER
 label: "Recording \"who, when\": two identities, time plus zone, and refusing to guess"
 description: "Every commit records two people and two moments: author (who wrote the content, and when) and committer (who wrote this record, and when); when history is rewritten the former is kept and the latter updated; time is stored as epoch seconds plus the time-zone offset at that moment, which both sorts and restores local time; when writing a record, identity goes through strict mode, taking values level by level from environment variables, configuration and finally the system account, refusing and telling the user to configure when the auto-detected value is untrustworthy, and guessing can be forbidden outright; characters that would break the line format are stripped before writing; a timestamp is taken only once per process; and fsck checks the ident line character by character, including zero padding and overflowing times."
 ---

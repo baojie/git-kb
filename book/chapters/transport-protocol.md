@@ -1,6 +1,8 @@
 ---
 id: transport-protocol
 type: sync
+kb_id: GIT-COMM-001
+topic: COMM
 label: "Transport protocol: pkt-line, capability negotiation, and have/want"
 description: "A Git remote sync is two processes talking in length-prefixed frames (pkt-line): the server advertises refs and capabilities, the client reports what it has in batches of want/have, and once the two sides find common commits the server builds a pack on the fly and sends it back; in the push direction receive-pack isolates the objects first, then runs hooks, and only then updates refs."
 ---

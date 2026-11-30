@@ -1,6 +1,8 @@
 ---
 id: side-tables-commit-slab
 type: storage
+kb_id: GIT-MEM-001
+topic: MEM
 label: "Objects in memory: unique instances, side tables, and shared flag bits"
 description: "Git keeps exactly one struct instance in memory per object ID, takes the first bytes of the object ID directly as the hash value, and moves a hit to the first probe position; the extra data various algorithms need is not stuffed into the struct but put into side tables (commit-slab) subscripted by commit sequence number and allocated in chunks; a few boolean states live in the object's shared flag bits, with an allocation table in a header recording which file uses which bits; and objects are allocated in batches by a per-type block allocator."
 ---

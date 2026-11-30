@@ -1,6 +1,8 @@
 ---
 id: human-friendly-ids
 type: storage
+kb_id: GIT-DATA-003
+topic: DATA
 label: "Making hash IDs usable by people: adaptive abbreviation, ambiguity hints, and readable names"
 description: "A 40- or 64-character hex ID is perfect for machines and unfriendly to people. Git's approach: the abbreviation length grows by default with the repository's object count (estimating collisions by the birthday bound, minimum 7 characters) and is guaranteed unique at that moment; when an input short ID is ambiguous, filter by the type the caller expects, and if it is still ambiguous, error out and list the candidates (type, date, title); name resolution checks refs in a fixed priority, and warns when a 40-character hex ID collides with a ref name; describe builds a name that is both readable and reversible from 'nearest tag - distance - abbreviated hash'."
 ---

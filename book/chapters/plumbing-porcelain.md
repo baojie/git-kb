@@ -1,6 +1,8 @@
 ---
 id: plumbing-porcelain
 type: practice
+kb_id: GIT-API-001
+topic: API
 label: "Plumbing and Porcelain: Command Layering and the Library Boundary"
 description: "Git splits its commands into plumbing, which promises a stable interface for scripts, and porcelain, which faces people and may be improved at any time; in v2.56.1 most of both are builtins in the same binary, sharing the same library functions, distinguished by a command table and a classification list."
 ---

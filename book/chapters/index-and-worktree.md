@@ -1,6 +1,8 @@
 ---
 id: index-and-worktree
 type: storage
+kb_id: GIT-DATA-005
+topic: DATA
 label: "Index extensions, safe checkout, and multiple worktrees"
 description: "[[refs-and-index]] covers the basic format of the index; this chapter covers how it grows capabilities such as cache-tree, split index, untracked cache, fsmonitor, and sparse through an extension mechanism where 'a capital first letter means ignorable', how checkout computes the new index in memory first and checks all local changes before touching the working tree only after confirming nothing is lost, and how multiple worktrees share a repository without stepping on each other."
 ---

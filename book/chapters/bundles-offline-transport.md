@@ -1,6 +1,8 @@
 ---
 id: bundles-offline-transport
 type: sync
+kb_id: GIT-DIST-003
+topic: DIST
 label: "bundle and bundle-uri: turning synchronization into files that can be carried offline and put on a CDN"
 description: "A bundle writes a set of refs, prerequisite commits, and one pack into a self-describing file: the header holds the signature line, optional capabilities, prerequisite commits starting with -, and refs, followed by the pack; before import it checks that the prerequisites are present and connected to local history, then hands the pack to index-pack. bundle-uri lets a server or user offer a bundle list so that a clone can download in bulk from static storage first and then top up through the normal protocol; only the new segment is downloaded according to creationToken, and progress is recorded in configuration."
 ---

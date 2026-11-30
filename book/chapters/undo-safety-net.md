@@ -1,6 +1,8 @@
 ---
 id: undo-safety-net
 type: query
+kb_id: GIT-RELY-001
+topic: RELY
 label: "The safety net: why almost everything in Git can be recovered"
 description: "Git has no undo button, but it has a safety net made of several layers: objects are immutable and are deleted only when unreachable and past a grace period; every move of a branch pointer leaves the old value in the reflog, and reflog entries are themselves garbage-collection roots; operations that move HEAD a long way first save the old position in ORIG_HEAD; uncommitted work can be stored as ordinary commit objects (stash); operations that would overwrite uncommitted changes or untracked files check file by file and refuse before touching anything; leaving commits that no branch points to gives a warning and the command to recover them; a truly unrecoverable deletion requires an explicit force; fsck can list and export unreferenced objects; and the chapter is clear about what it does not protect, namely content that never entered the object database."
 ---

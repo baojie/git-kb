@@ -1,6 +1,8 @@
 ---
 id: auditability-checklist
 type: guide
+kb_id: GIT-SEC-007
+topic: SEC
 label: "Auditable ledger checklist: what Git provides and what it lacks"
 description: "Collects Git's audit-related mechanisms into one checklist: content integrity (hashing, fsck), history integrity (the parent-pointer chain), provenance (signatures, push certificates), state-change records (compare-and-swap, reflog, ref-transaction hooks), admission (quarantine, receive-side checks), notes and errata (notes, replace), runtime evidence (trace2 session lineage), and retention and deletion (the gc grace period); and points out item by item what Git does not provide and a ledger system must add itself: trusted time, total order, mandatory signing, and a server-side tamper-resistant change log."
 ---

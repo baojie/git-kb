@@ -1,6 +1,8 @@
 ---
 id: pattern-causal-history-dag
 type: pattern
+kb_id: GIT-ARCH-002
+topic: ARCH
 label: "Pattern: Causal History DAG and Compute-Then-Apply Merging"
 description: "Express \"who is based on whom\" with parent pointers inside immutable records, so history is a DAG; merging first finds common ancestors on the graph, then does a three-way comparison, computes the whole result in memory before applying it at once; a monotonic \"generation\" prunes graph queries."
 ---

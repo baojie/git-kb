@@ -1,6 +1,8 @@
 ---
 id: pattern-set-reconciliation-sync
 type: pattern
+kb_id: GIT-ARCH-005
+topic: ARCH
 label: "Pattern: Replica Sync by Set-Difference Negotiation"
 description: "Replicas do not compare timestamps or exchange full inventories; they swap a few head IDs and report \"what I have\" in batches that double, find their common ancestors, and let the sender pack the differences on the spot; the receiver quarantines first, then validates, then migrates, and finally CASes the pointer. The frame format is minimal, and capabilities are negotiated item by item."
 ---

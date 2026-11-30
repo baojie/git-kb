@@ -1,6 +1,8 @@
 ---
 id: lockfile-discipline
 type: storage
+kb_id: GIT-CONC-001
+topic: CONC
 label: "Lockfile discipline: one update protocol for all mutable files"
 description: "Every mutable file in Git (the index (staging area), refs, packed-refs, configuration, ...) follows the same update protocol: create 'filename.lock' with O_CREAT|O_EXCL as the mutex, write the new content into the lockfile, rename it onto the real name to commit, delete the lockfile to roll back; readers take no lock and only ever see the old or the new version; all uncommitted lockfiles are registered in one linked list and automatically deleted when the process exits normally or is terminated by a signal, and only those created by this process are deleted; when a lock cannot be taken it retries with quadratic backoff and random jitter, and the timeout is decided by the caller; Git never breaks a stale lock automatically, and only uses an optional PID file to tell the user on error that the lock may be stale."
 ---

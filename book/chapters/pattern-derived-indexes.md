@@ -1,6 +1,8 @@
 ---
 id: pattern-derived-indexes
 type: pattern
+kb_id: GIT-ARCH-004
+topic: ARCH
 label: "Pattern: Disposable Derived Layer (Packing, Indexes, Caches, and gc)"
 description: "The fact layer only cares about correctness; all performance is delegated to derived structures that can be deleted and rebuilt: packing compression, lookup indexes, reachability bitmaps, graph generations, and filesystem caches; every derived structure must have verification, a staleness test, and a slow path for when it is missing; reclamation relies on \"unreachable + grace period\"."
 ---

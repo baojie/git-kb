@@ -1,6 +1,8 @@
 ---
 id: patch-id-change-identity
 type: query
+kb_id: GIT-VER-008
+topic: VER
 label: "Change identity: patch-id and range-diff"
 description: "A commit ID depends on its parent commit, so the same change cherry-picked onto another branch gets a new ID; Git defines a second identity for this, patch-id, which hashes the diff content, drops hunk line numbers and whitespace, and hashes each file separately then sums the results so file order does not matter, bucketing by a cheap header-only ID and computing the full ID lazily, treating an uncomputable ID as different; rebase and log --cherry-pick use it to skip changes already applied, and range-diff first pairs exactly by patch-id, then matches rewritten commits with a linear assignment algorithm."
 ---

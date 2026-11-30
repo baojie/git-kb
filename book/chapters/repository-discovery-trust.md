@@ -1,6 +1,8 @@
 ---
 id: repository-discovery-trust
 type: security
+kb_id: GIT-SEC-001
+topic: SEC
 label: "\"Which repository am I in\" is also a trust decision"
 description: "Git commands take no \"which repository to operate on\" argument; they search upward from the current directory for .git. A repository found this way carries its own configuration and hooks, and reading them amounts to executing instructions someone else wrote, so \"found\" and \"trusted\" must be separated: the upward search by default does not cross filesystems and can be given a ceiling directory; once found, the repository owner is checked against the current user, and if it differs the command refuses even to read the configuration; exceptions can only be written in protected configuration the repository itself cannot control; a bare repository hidden inside a working tree is another attack path, so bare repositories can be required to be named explicitly; when refusing, the reason and the command that would allow it are given together."
 ---

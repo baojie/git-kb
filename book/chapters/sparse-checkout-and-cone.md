@@ -1,6 +1,8 @@
 ---
 id: sparse-checkout-and-cone
 type: scale
+kb_id: GIT-PERF-001
+topic: PERF
 label: "Materialize only part: sparse-checkout's cone mode and the sparse index"
 description: "In a large repository, everyone cares about only a small part of the directories. sparse-checkout writes only some paths into the working area; cone mode narrows \"arbitrary gitignore-style patterns\" to \"directory prefixes,\" deciding membership with two hash sets and reducing O(pattern count × path count) matching to something independent of the pattern count; the sparse index then collapses whole directories outside the cone into one directory entry pointing at a tree object, taking index operations from O(HEAD) to O(materialized). Commands that are not yet adapted expand it automatically through a default-on \"needs a full index\" flag, adapting and turning it off one command at a time; when it meets hand-written patterns that do not conform to cone rules, it silently falls back to the full index."
 ---

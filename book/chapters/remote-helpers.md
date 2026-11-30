@@ -1,6 +1,8 @@
 ---
 id: remote-helpers
 type: sync
+kb_id: GIT-EXT-001
+topic: EXT
 label: "remote helper: plug in any remote through a process protocol"
 description: "A remote Git does not know (another version-control system, some cloud storage, a custom protocol) is plugged in through an external program git-remote-<name>: a URL written as \"name::address\" or an unknown protocol name is dispatched to it; the two sides first shake hands with capabilities, where a leading * means \"you must understand this or abort\"; capabilities fall into families for native object transfer (fetch/push), exchanging history as a fast-import stream (import/export), and tunneling the native protocol (connect); imported refs are first mapped into the helper's own private namespace; Git's own http(s) transport is also a remote helper."
 ---

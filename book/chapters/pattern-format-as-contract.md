@@ -1,6 +1,8 @@
 ---
 id: pattern-format-as-contract
 type: pattern
+kb_id: GIT-ARCH-006
+topic: ARCH
 label: "Pattern: Format as Contract (Evolution, Layered Interfaces, and Trust Boundaries)"
 description: "The real interface of a long-lived system is its on-disk format and wire protocol, not some function library: the on-disk format carries a version number and named extensions and is refused when unknown; protocol capabilities are negotiated item by item; the command interface is split into a \"promised stable\" layer and a \"freely changeable\" layer; executable extension points are trusted by owner."
 ---
