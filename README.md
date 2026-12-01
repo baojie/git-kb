@@ -1,6 +1,6 @@
-# Git: A Code-Level Design Dossier
+# Git: Knowledge Distilled from the Code
 
-A code-level study of the design decisions inside Git, pinned to **Git v2.56.1 (commit `03b4152`)**. It is not a Git tutorial and not a source-code walkthrough. Each chapter takes one design decision apart: the problem it solves, the code that implements it, why it was made that way, what it cost, and when you should *not* copy it.
+A study of the design decisions inside Git, distilled from the code and pinned to **Git v2.56.1 (commit `03b4152`)**. It is not a Git tutorial and not a source-code walkthrough. Each chapter takes one design decision apart: the problem it solves, the code that implements it, why it was made that way, what it cost, and when you should *not* copy it.
 
 The dossier is written for people who need to design a ledger, a versioned store, an auditable event log, or a configuration system — and who want to borrow Git's structural choices rather than its command-line surface.
 
