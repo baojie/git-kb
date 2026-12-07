@@ -44,7 +44,7 @@ The lock only blocks writers. The new value is first written to `X.lock`, then `
 
 ### 4. Append one journal line per move
 
-As soon as the pointer moves, the old value disappears from "current state", but the old record is still in the fact layer. The append-only journal records every move ([`git@03b4152:refs/files-backend.c#L1986-L2006`](https://github.com/git/git/blob/03b4152/refs/files-backend.c#L1986-L2006)), so a mistake can be undone, and an audit can answer "when, by whom, and from where to where this pointer moved". The journal is also one of gc's sources of reachability, so it must expire over time ([`git@03b4152:builtin/gc.c#L329-L335`](https://github.com/git/git/blob/03b4152/builtin/gc.c#L329-L335)).
+As soon as the pointer moves, the old value disappears from "current state", but the old record is still in the fact layer. The append-only journal records every move when a log exists for that ref: by default Git creates one for `refs/heads/`, `refs/remotes/`, `refs/notes/`, and `HEAD`, not for arbitrary refs, and deleting a ref can delete its log ([`git@03b4152:refs/files-backend.c#L1986-L2006`](https://github.com/git/git/blob/03b4152/refs/files-backend.c#L1986-L2006), [`git@03b4152:refs/files-backend.c#L3389-L3400`](https://github.com/git/git/blob/03b4152/refs/files-backend.c#L3389-L3400)), so a mistake can be undone and an audit can answer "when, by whom, and from where to where this pointer moved" only within those conditions. The journal is also one of gc's sources of reachability, so it must expire over time ([`git@03b4152:builtin/gc.c#L329-L335`](https://github.com/git/git/blob/03b4152/builtin/gc.c#L329-L335)).
 
 ### 5. Make pointer storage a backend, and put transaction semantics above it
 

@@ -50,7 +50,7 @@ The length prefix lets binary data and text commands share one stream; hexadecim
 
 ### 5. Receiver side: quarantine → validate → migrate → CAS
 
-Objects received from a push are first written into a quarantine area; the `pre-receive` hook can see them, but other readers cannot; if the hook refuses, everything is discarded; only after passing are they migrated into the main repository, and only then are refs CAS-updated one by one ([`git@03b4152:builtin/receive-pack.c#L2081-L2108`](https://github.com/git/git/blob/03b4152/builtin/receive-pack.c#L2081-L2108)). Any ref update inside the quarantine is refused ([`git@03b4152:refs.c#L2702-L2706`](https://github.com/git/git/blob/03b4152/refs.c#L2702-L2706)). This turns "external data entering the system" into a transaction with a clear commit point.
+Objects received from a push are first written into a quarantine area; the `pre-receive` hook can see them, but other readers cannot; if the hook refuses, everything is discarded; only after passing are they migrated into the main repository, and only then are refs CAS-updated one by one ([`git@03b4152:builtin/receive-pack.c#L2081-L2108`](https://github.com/git/git/blob/03b4152/builtin/receive-pack.c#L2081-L2108)). Any ref update inside the quarantine is refused ([`git@03b4152:refs.c#L2702-L2706`](https://github.com/git/git/blob/03b4152/refs.c#L2702-L2706)). This gives external data a clear admission gate, but it is not a single all-or-nothing commit point: after objects are migrated, each ref still runs its `update` hook, server policy, and CAS, so a late rejection can leave unreferenced objects behind; the migration itself moves files one at a time, and fetch has no quarantine at all ([`git@03b4152:builtin/receive-pack.c#L1592-L1656`](https://github.com/git/git/blob/03b4152/builtin/receive-pack.c#L1592-L1656), [`git@03b4152:Documentation/config/transfer.adoc#L39-L60`](https://github.com/git/git/blob/03b4152/Documentation/config/transfer.adoc#L39-L60)).
 
 ## Implementation recipe
 
@@ -69,8 +69,8 @@ send("done")
 pack = recv_pack()
 with quarantine() as q:
     q.ingest(pack); validate(q)              # canonicalization, integrity, policy
-    q.commit()                               # atomic migration
-cas_update(pointers, expected_old, new)      # see the pointer pattern
+    q.commit()                               # migrate objects (per-file, not a multi-ref snapshot)
+cas_update(pointers, expected_old, new)      # separate step; per-ref, may publish a subset
 ```
 
 The sender's "difference" = the set of objects reachable from the wants but not from the common commits, computable by traversal or bitmap and then packed into one stream.
